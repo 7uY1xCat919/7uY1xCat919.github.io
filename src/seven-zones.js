@@ -46,6 +46,25 @@
       || document.documentElement;
 
     var ZONES = data.zones;
+
+    /* ---------- 页数只有一个来源 ----------
+       answer.js 里那串数字是上一次问话时的快照，库每天都在长。
+       这里用 vault-graph 的簇计数覆盖掉，第二屏和第三屏就永远对得上，
+       工具链只需要重生成 vault-graph.json 这一份。 */
+    var GRAPH = opts.graph || window.VAULT_GRAPH;
+    var TOTAL_PAGES = (data.stats && data.stats.pages) || 0;
+    if (GRAPH) {
+      if (GRAPH.clusters) {
+        GRAPH.clusters.forEach(function (c) {
+          var prefix = String(c.name).split('-')[0];
+          ZONES.forEach(function (z) {
+            if (z.num === prefix) z.pages = c.count;
+          });
+        });
+      }
+      if (GRAPH.stats && GRAPH.stats.pages) TOTAL_PAGES = GRAPH.stats.pages;
+    }
+
     var STEPS = ZONES.length + 1;
     var CLOSING_COLOR = 'var(--copper)';
     var CLOSING_INDEX = ZONES.length;
@@ -179,7 +198,7 @@
         window.setTimeout(function () {
           if (token !== ghostToken) return;
           var gz = ZONES[i];
-          ghostNum.textContent = gz ? gz.num : String((data.stats && data.stats.pages) || '');
+          ghostNum.textContent = gz ? gz.num : String(TOTAL_PAGES || '');
           ghost.style.setProperty('--accent', gz ? gz.color : CLOSING_COLOR);
           ghost.classList.remove('is-fading');
         }, 200);

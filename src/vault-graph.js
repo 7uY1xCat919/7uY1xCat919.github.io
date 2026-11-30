@@ -39,6 +39,36 @@
     var hint = q('#scrollhint');
     var live = q('#live');
 
+    /* ---------- 文案里的数字：只有一个来源 ----------
+       模板里写死的 86 / 361 / 25 / 7 只是兜底 —— 库每天都在长，
+       让作者记得回来手改是不现实的。凡是带 data-stat 的元素，
+       一律用此刻的图数据覆盖。工具链只管重生成 vault-graph.json。 */
+    function stat(key) {
+      var s = G.stats || {};
+      var out = 0;
+      if (key === 'pages') out = s.pages;
+      else if (key === 'links') out = s.links;
+      else if (key === 'dangling') out = s.dangling;
+      else if (key === 'isolated') out = s.isolated;
+      else if (key === 'hubOut') out = G.hub ? G.hub.out : 0;
+      else if (key === 'root') {
+        (G.clusters || []).forEach(function (c) { if (c.name === '根') out = c.count; });
+      } else if (key === 'logOut') {
+        (G.nodes || []).forEach(function (n) { if (n.title === '操作日志') out = n.out; });
+      }
+      return out || 0;
+    }
+
+    function fillStats() {
+      var list = shell.querySelectorAll('[data-stat]');
+      for (var i = 0; i < list.length; i += 1) {
+        var v = stat(list[i].getAttribute('data-stat'));
+        if (v) list[i].textContent = String(v);
+      }
+    }
+
+    fillStats();
+
     var TAU = Math.PI * 2;
     var ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

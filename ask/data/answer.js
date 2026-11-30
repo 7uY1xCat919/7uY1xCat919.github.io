@@ -2,13 +2,13 @@
    第三屏的数据：一次真实的 kb-agent 问答
    ------------------------------------------------------------
    问句、答案正文、轮次、工具调用次数、token 数，全部来自
-   kb-agent 的 ask_vault 工具在 2026-12-01 01:10 的实际返回。
+   kb-agent 的 ask_vault 工具在 2026-12-01 02:19 的实际返回。
    分页数（pages）取自 tools/export-vault-graph.mjs 扫库结果。
    一个字都没编 —— 拆成条目只是为了排版。
    ============================================================ */
 
 window.VAULT_ANSWER = {
-  askedAt: '2026-12-01T01:10+08:00',
+  askedAt: '2026-12-01T02:19+08:00',
 
   question: '这个知识库分成哪几个区？每个区是干什么用的？',
 
@@ -19,8 +19,8 @@ window.VAULT_ANSWER = {
   meta: {
     rounds: 6,
     toolCalls: 5,
-    tokensIn: 17842,
-    tokensOut: 848,
+    tokensIn: 17594,
+    tokensOut: 789,
   },
 
   // 全库口径，取自 tools/export-vault-graph.mjs 的扫描结果

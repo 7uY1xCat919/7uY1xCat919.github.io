@@ -40,29 +40,29 @@
             '<article class="beat" data-at="0">' +
               '<p class="beat__k">我的知识库</p>' +
               '<h1 class="beat__h">它不是文件夹<br>是一张网</h1>' +
-              '<p class="beat__p">86 页笔记，361 条双链。<br>下面这些点就是它们。</p>' +
+              '<p class="beat__p"><span data-stat="pages">86</span> 页笔记，<span data-stat="links">361</span> 条双链。<br>下面这些点就是它们。</p>' +
             '</article>' +
             '<article class="beat" data-at="0.22">' +
               '<p class="beat__k">先归位</p>' +
               '<h2 class="beat__h">先聚成七团<br>再各就各位</h2>' +
               '<p class="beat__p">七个区：事务、知识、产出、日志、系统、原始资料，' +
-              '<br>还有两页没归属地躺在根目录。</p>' +
+              '<br>还有 <span data-stat="root">2</span> 页没归属地躺在根目录。</p>' +
             '</article>' +
             '<article class="beat" data-at="0.48">' +
               '<p class="beat__k">再连线</p>' +
-              '<h2 class="beat__h">361 条链<br>一条条长出来</h2>' +
+              '<h2 class="beat__h"><span data-stat="links">361</span> 条链<br>一条条长出来</h2>' +
               '<p class="beat__p">链是我自己写的 <code>[[双链]]</code>，<br>不是我事后画的图。</p>' +
             '</article>' +
             '<article class="beat" data-at="0.76">' +
               '<p class="beat__k">然后你会看见它</p>' +
-              '<h2 class="beat__h">一个索引页<br>吃掉 66 条链</h2>' +
-              '<p class="beat__p">索引用 66 条链串起全库，操作日志 49 条。<br>去掉这两页，网会散掉一半。</p>' +
+              '<h2 class="beat__h">一个索引页<br>吃掉 <span data-stat="hubOut">66</span> 条链</h2>' +
+              '<p class="beat__p">索引用 <span data-stat="hubOut">66</span> 条链串起全库，操作日志 <span data-stat="logOut">49</span> 条。<br>去掉这两页，网会散掉一半。</p>' +
             '</article>' +
           '</div>' +
           '<div class="coda" id="coda">' +
             '<p class="coda__k">还有</p>' +
-            '<p class="coda__h">25 条链<br>指向不存在的页</p>' +
-            '<p class="coda__p">7 页一条链都没有。<br>这就是我接下来要补的。</p>' +
+            '<p class="coda__h"><span data-stat="dangling">25</span> 条链<br>指向不存在的页</p>' +
+            '<p class="coda__p"><span data-stat="isolated">7</span> 页一条链都没有。<br>这就是我接下来要补的。</p>' +
           '</div>' +
           '<p class="sr-only" id="live" aria-live="polite"></p>' +
         '</div>' +

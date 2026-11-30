@@ -96,6 +96,15 @@
   .slot p{color:rgb(239 231 218 / .55);margin:0;font-size:.9rem}
   .slot p + p{margin-top:.55rem}
 
+  .links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1rem}
+  .links a{
+    color:var(--copper);text-decoration:none;font-size:.95rem;
+    border-bottom:1px solid rgb(210 112 63 / .35);padding-bottom:.1rem;
+    transition:border-color .2s ease-out,color .2s ease-out;
+  }
+  .links a:hover{color:var(--bone);border-color:var(--bone)}
+  .links a:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
+
   .back{
     margin-top:clamp(3.5rem,9vh,5.5rem);padding-top:1.6rem;
     border-top:1px solid rgb(239 231 218 / .12);
@@ -191,6 +200,17 @@
       <p>这一栏空着，是有意的。</p>
       <p>关于页最容易写成套话的就是「我是谁」。这一段留给我自己写 —— 写好了，这里就不会再是空的。</p>
     </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>找我</h2>
+    <p class="lead">
+      最直接的地方是 GitHub —— 这个站的源码、kb-agent、还有我做过的别的东西都在那儿。
+    </p>
+    <p class="links">
+      <a href="https://github.com/7uY1xCat919" target="_blank" rel="noopener">github.com/7uY1xCat919 ↗</a>
+      <a href="https://github.com/7uY1xCat919/7uY1xCat919.github.io" target="_blank" rel="noopener">这个站的源码 ↗</a>
+    </p>
   </section>
 
   <div class="back">
