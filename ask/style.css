@@ -1,0 +1,659 @@
+/* ============================================================
+   实验 03 · 七个区
+   滚动 = 翻页。一个区一屏，铜色的光跟着当前区换。
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 滚动轨道 ---------- */
+
+.ask { position: relative; }
+
+/* 8 步（七个区 + 收尾），一步约 0.675 屏 */
+.track { height: calc(100dvh * 5.4); }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 压字暗角：左下压住正文，右上留亮 */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 92% 18%, rgb(7 12 15 / 0) 0%, rgb(7 12 15 / 0.55) 52%, rgb(7 12 15 / 0.9) 100%),
+    linear-gradient(to top, rgb(7 12 15 / 0.88) 0%, rgb(7 12 15 / 0) 46%);
+}
+
+/* ---------- 当前区的光 ---------- */
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  --glow-size: min(104vmax, 1320px);
+}
+
+.glow i {
+  position: absolute;
+  left: 74%;
+  top: 34%;
+  width: var(--glow-size);
+  height: var(--glow-size);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--c) 30%, transparent) 0%,
+    color-mix(in oklab, var(--c) 11%, transparent) 36%,
+    transparent 64%
+  );
+}
+
+/* ---------- 右半边的巨型区号 ---------- */
+
+.ghost {
+  position: absolute;
+  z-index: 4;
+  right: calc(var(--gutter) - 0.08em);
+  top: 46%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  line-height: 0.76;
+}
+
+.ghost b {
+  display: block;
+  font-size: clamp(9rem, 23vw, 21rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent, var(--bone));
+  opacity: 0.1;
+  transition: opacity 200ms linear;
+}
+
+.ghost.is-fading b {
+  opacity: 0;
+}
+
+/* ---------- 底板网格 ---------- */
+
+.plate {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--hairline-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline-soft) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(130% 100% at 60% 40%, #000 0%, rgb(0 0 0 / 0.35) 62%, transparent 100%);
+  mask-image: radial-gradient(130% 100% at 60% 40%, #000 0%, rgb(0 0 0 / 0.35) 62%, transparent 100%);
+}
+
+/* ---------- 角标 ---------- */
+
+.marker {
+  position: absolute;
+  z-index: 5;
+  top: var(--gutter);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--bone-dim);
+}
+
+.marker__no {
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+}
+
+.marker__rule {
+  width: 2.4rem;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.marker__title {
+  color: var(--bone-dim);
+}
+
+/* ---------- 问句（整屏的脊柱） ---------- */
+
+.ask__q {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--gutter) + 2.15rem);
+  left: var(--gutter);
+  max-width: 27ch;
+  margin: 0;
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--bone-dim);
+}
+
+.ask__q b {
+  flex: none;
+  font-weight: 500;
+  color: var(--copper);
+}
+
+/* ---------- 左侧区间轨 ---------- */
+
+.rail {
+  position: absolute;
+  z-index: 5;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+/* 一条竖线把七个区穿起来 */
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.rail li {
+  position: relative;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--bone);
+  opacity: 0.26;
+  transition: opacity 320ms var(--ease-out), color 320ms var(--ease-out);
+}
+
+.rail li::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transition: width 320ms var(--ease-out);
+}
+
+.rail li.is-on {
+  opacity: 1;
+  color: var(--accent, var(--copper));
+}
+
+.rail li.is-on::before {
+  width: 1.1rem;
+  opacity: 1;
+}
+
+.rail li.is-done {
+  opacity: 0.5;
+}
+
+/* ---------- 卡片 ---------- */
+
+.cards {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--gutter) + 5.2rem);
+  right: var(--gutter);
+  top: 44%;
+  max-width: 640px;
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+  transform: translateY(-50%) translateY(18px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 520ms var(--ease-out),
+    visibility 0s linear 520ms;
+}
+
+.card.is-on {
+  transform: translateY(-50%);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 420ms var(--ease-out) 60ms,
+    transform 520ms var(--ease-out) 60ms,
+    visibility 0s;
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--accent) 34%, transparent);
+}
+
+.card__num {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.card__name {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.card__pages {
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone-dim);
+}
+
+.card__text {
+  margin: 0.9rem 0 0;
+  max-width: 42em;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--bone);
+}
+
+.card__items {
+  margin: 0.95rem 0 0;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.card__items > div {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+}
+
+.card__items dt {
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.card__items dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--bone-dim);
+}
+
+/* 收尾那一屏 */
+
+.card__kicker {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--copper);
+}
+
+.layers {
+  margin: 0;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.layers > div {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding-bottom: 0.62rem;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.layers dt {
+  font-size: 1rem;
+  color: var(--bone);
+}
+
+.layers dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--bone-dim);
+}
+
+.layers dd b {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.card--closing .card__text {
+  margin-top: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--bone-dim);
+}
+
+/* ---------- 读数 ---------- */
+
+.hud {
+  position: absolute;
+  z-index: 6;
+  top: var(--gutter);
+  right: var(--gutter);
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--hairline);
+}
+
+.hud__grid {
+  margin: 0;
+  display: flex;
+  gap: 1.15rem;
+}
+
+.hud__grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hud__grid dd {
+  order: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  line-height: 1.2;
+}
+
+.hud__grid dt {
+  order: 2;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--bone-dim);
+  opacity: 0.7;
+}
+
+.hud__unit {
+  margin-left: 0.15em;
+  font-size: 0.7em;
+  opacity: 0.6;
+}
+
+/* ---------- 出处 ---------- */
+
+.credits {
+  position: absolute;
+  z-index: 5;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  color: var(--bone-dim);
+}
+
+.credits__lead {
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.credits__src {
+  padding: 0.12em 0.42em;
+  font-size: 0.74rem;
+  color: var(--bone);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+
+.credits__meta {
+  color: var(--bone-dim);
+  opacity: 0.62;
+}
+
+/* ---------- 底部进度条 ---------- */
+
+.progress {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--hairline-soft);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 860px) {
+  .ghost { display: none; }
+
+  .rail {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: auto;
+    bottom: calc(var(--gutter) + 1.9rem);
+    transform: none;
+    padding: 0;
+    flex-direction: row;
+    gap: 0.9rem;
+  }
+
+  .rail::before {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: -0.55rem;
+    width: auto;
+    height: 1px;
+  }
+
+  .rail li::before {
+    left: 50%;
+    top: auto;
+    bottom: -0.55rem;
+    width: 1px;
+    height: 0.4rem;
+    transform: translateX(-50%);
+    transition: height 320ms var(--ease-out);
+  }
+
+  .rail li.is-on::before {
+    width: 1px;
+    height: 0.55rem;
+  }
+
+  .cards {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: 38%;
+    max-width: none;
+  }
+
+  .card__text {
+    font-size: 0.94rem;
+    line-height: 1.8;
+  }
+
+  .card__items > div {
+    grid-template-columns: 4.6rem 1fr;
+    gap: 0.7rem;
+  }
+
+  .card__items dt { font-size: 0.78rem; }
+  .card__items dd { font-size: 0.86rem; }
+
+  .layers > div { grid-template-columns: 4.2rem 1fr; gap: 0.7rem; }
+
+  .hud {
+    top: auto;
+    right: var(--gutter);
+    bottom: calc(var(--gutter) + 4.4rem);
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hud__grid { gap: 0.9rem; }
+  .hud__grid dd { font-size: 0.82rem; }
+
+  .credits {
+    right: var(--gutter);
+    bottom: calc(var(--gutter) + 4.4rem);
+    max-width: 58%;
+    font-size: 0.68rem;
+  }
+
+  .credits__meta { display: none; }
+
+  .ask__q { max-width: none; font-size: 0.8rem; }
+}
+
+@media (max-height: 700px) and (min-width: 861px) {
+  .cards { top: 48%; }
+  .card__text { font-size: 0.94rem; }
+  .card__items dd { font-size: 0.86rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .rail li,
+  .rail li::before {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   静态模式（prefers-reduced-motion）
+   不玩滚动翻页了 —— 七个区直接竖着排开，全部可读。
+   这一块必须有：main.js 只负责加 class，排布全在这里。
+   ============================================================ */
+
+.is-static .track {
+  height: auto;
+}
+
+.is-static .stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding: var(--gutter) 0 calc(var(--gutter) * 2);
+}
+
+.is-static .stage::after,
+.is-static .glow,
+.is-static .ghost,
+.is-static .plate,
+.is-static .rail,
+.is-static .hud,
+.is-static .progress {
+  display: none;
+}
+
+.is-static .ask__q {
+  position: static;
+  max-width: 40rem;
+  margin: 1rem var(--gutter) 0;
+}
+
+.is-static .cards {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  max-width: none;
+  margin-top: 2.5rem;
+  padding: 0 var(--gutter);
+}
+
+.is-static .card {
+  position: static;
+  margin: 0 0 3.2rem;
+  max-width: 44rem;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.is-static .card__name {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+}
+
+.is-static .credits {
+  position: static;
+  margin-top: 1rem;
+  padding: 0 var(--gutter);
+}
+
+.is-static .marker {
+  position: static;
+  margin: 0 var(--gutter) 0;
+}

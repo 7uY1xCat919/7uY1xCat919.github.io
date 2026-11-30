@@ -1,0 +1,313 @@
+/* 实验 02 · 双链生长
+   令牌全部来自 ../hero/tokens.css（色/字/空间/动四组），这里不写死颜色。 */
+
+.scrolly {
+  position: relative;
+}
+
+/* 轨道高度 = 可滚的距离。400vh 大概是「滚三屏」，节奏刚好不拖。
+   减去 100vh 是因为 sticky 舞台本身占一屏。 */
+.track {
+  position: relative;
+  height: 320vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ink);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 网格 + 暗角，和实验 01 同一套底 */
+.plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(239 231 218 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(239 231 218 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(120% 90% at 50% 45%, #000 30%, transparent 88%);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 20% 50%, rgb(7 12 15 / 0.9) 0%, rgb(7 12 15 / 0) 62%),
+    linear-gradient(to bottom, rgb(7 12 15 / 0.55) 0%, rgb(7 12 15 / 0) 18%);
+  z-index: 1;
+}
+
+/* ---------- 角标 ---------- */
+
+.marker {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-marker);
+  letter-spacing: var(--ls-wide);
+  color: var(--bone-dim);
+}
+
+.marker__n {
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+
+.marker__n::after {
+  content: "";
+  display: inline-block;
+  width: 2.1rem;
+  height: 1px;
+  margin-left: 0.75rem;
+  vertical-align: middle;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+/* ---------- 四拍文案 ---------- */
+
+.beats {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(5rem, 16vh, 9rem);
+  z-index: 3;
+  width: min(30rem, 42vw);
+}
+
+.beat {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 320ms var(--ease-out), transform 420ms var(--ease-out);
+  pointer-events: none;
+}
+
+.beat.is-on {
+  position: relative;
+  opacity: 1;
+  transform: none;
+}
+
+.beat__k {
+  margin: 0 0 0.6rem;
+  font-size: var(--fs-marker);
+  letter-spacing: var(--ls-wide);
+  color: var(--copper);
+}
+
+.beat__h {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  font-weight: 640;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+
+.beat__p {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.05vw, 1rem);
+  line-height: 1.75;
+  color: var(--bone-dim);
+  text-wrap: pretty;
+}
+
+.beat__p code {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  color: var(--sage);
+}
+
+/* 收尾那拍：单独走右侧，靠右对齐，像批注 */
+.coda {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(5rem, 16vh, 9rem);
+  z-index: 3;
+  width: min(22rem, 34vw);
+  text-align: right;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-out), transform 480ms var(--ease-out);
+  pointer-events: none;
+}
+
+.coda.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.coda__k {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-marker);
+  letter-spacing: var(--ls-wide);
+  color: var(--bone-dim);
+}
+
+.coda__h {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 620;
+  line-height: 1.2;
+  color: var(--copper);
+}
+
+.coda__p {
+  margin: 0;
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  line-height: 1.7;
+  color: var(--bone-dim);
+}
+
+/* ---------- 读数 ---------- */
+
+.hud {
+  position: absolute;
+  right: var(--gutter);
+  top: var(--gutter);
+  z-index: 3;
+  display: flex;
+  gap: 1.15rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgb(239 231 218 / 0.14);
+  font-size: 0.72rem;
+  color: var(--bone-dim);
+}
+
+.hud__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 3.2rem;
+}
+
+.hud__cell b {
+  order: -1;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  line-height: 1.1;
+}
+
+/* ---------- 顶部提示 ---------- */
+
+.scrollhint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  z-index: 3;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  letter-spacing: var(--ls-wide);
+  color: var(--bone-dim);
+  transition: opacity 400ms var(--ease-out);
+}
+
+.scrollhint.is-gone {
+  opacity: 0;
+}
+
+/* ---------- 轨道之后 ---------- */
+
+.after {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: var(--ink);
+  text-align: center;
+}
+
+.after p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--bone-dim);
+}
+
+.after a {
+  color: var(--copper);
+  text-underline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 860px) {
+  .track { height: 280vh; }
+
+  .beats {
+    width: auto;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(4.5rem, 13vh, 7rem);
+  }
+
+  .beat__h { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
+
+  .coda {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    text-align: left;
+    bottom: clamp(4.5rem, 13vh, 7rem);
+  }
+
+  /* 窄屏：读数挪到角标下面一行，别跟「实验 02 / 双链生长」撞在一起 */
+  .hud {
+    top: calc(var(--gutter) + 2.05rem);
+    left: var(--gutter);
+    right: auto;
+    gap: 0.9rem;
+    padding-left: 0;
+    border-left: 0;
+    font-size: 0.66rem;
+  }
+
+  .stage::after {
+    background:
+      linear-gradient(to top, rgb(7 12 15 / 0.94) 0%, rgb(7 12 15 / 0.72) 26%, rgb(7 12 15 / 0) 62%),
+      linear-gradient(to bottom, rgb(7 12 15 / 0.55) 0%, rgb(7 12 15 / 0) 16%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat,
+  .coda,
+  .scrollhint {
+    transition: none;
+  }
+}

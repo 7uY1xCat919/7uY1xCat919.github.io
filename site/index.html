@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿猫 · 三屏</title>
+<meta name="description" content="个人站：铁屑场、双链生长、七个区。三屏，零依赖。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- 站点自己的外壳：品牌 / 导航 / 读数 / 整页进度条。
+     三屏各自的角标与读数不再出现，避免四套仪表打架。 -->
+<header class="site-head">
+  <div class="site-head__left">
+    <a class="site-head__brand" href="#v-hero">阿猫<span>个人站</span></a>
+    <p class="site-head__read" id="read" aria-live="off">
+      <b id="hud-fps">—</b> fps<i></i><b id="hud-ms">—</b> ms
+    </p>
+  </div>
+
+  <nav class="site-nav" id="nav" aria-label="三屏导航">
+    <a href="#v-hero" data-i="0"><b>01</b><span>铁屑场</span></a>
+    <a href="#v-graph" data-i="1"><b>02</b><span>双链</span></a>
+    <a href="#v-zones" data-i="2"><b>03</b><span>七个区</span></a>
+    <a href="./about.html" class="site-nav__about"><span>关于</span></a>
+  </nav>
+</header>
+
+<!-- 第一屏：铁屑场。内容在 site/boot.js 里灌进 shadow root -->
+<section class="view view--hero" id="v-hero" aria-label="第一屏 铁屑场"></section>
+
+<!-- 第二屏：双链生长（320vh 的滚动轨道，sticky 舞台） -->
+<section class="view view--graph" id="v-graph" aria-label="第二屏 双链生长"></section>
+
+<!-- 第三屏：七个区（540vh 的滚动轨道，八步翻页） -->
+<section class="view view--zones" id="v-zones" aria-label="第三屏 七个区"></section>
+
+<footer class="site-foot">
+  <p class="site-foot__lead">三屏，零依赖。</p>
+  <p class="site-foot__body">
+    粒子是 Canvas 2D，网是 Canvas 2D，七个区是 DOM 加 CSS transition。
+    依赖里没有 GSAP、没有 three.js、没有打包器 —— 三个 HTML 文件加几个原生脚本就能跑。
+  </p>
+  <p class="site-foot__links">
+    <a href="../hero/index.html">实验 01 单独跑</a>
+    <a href="../scroll/index.html">实验 02 单独跑</a>
+    <a href="../ask/index.html">实验 03 单独跑</a>
+  </p>
+</footer>
+
+<div class="site-progress" aria-hidden="true"><i id="pbar"></i></div>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script src="../scroll/data/vault-graph.js"></script>
+<script src="../ask/data/answer.js"></script>
+<script src="../src/iron-filings.js"></script>
+<script src="../src/vault-graph.js"></script>
+<script src="../src/seven-zones.js"></script>
+<script src="./boot.js"></script>
+</body>
+</html>

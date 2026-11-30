@@ -1,0 +1,296 @@
+/* ============================================================
+   实验 01 · 铁屑场  —  第一屏 hero
+   布局：全屏画布在底层，三小块文字分别占 左上 / 左下 / 右下，
+   刻意不对称留白，让画面中间全部交给铁屑。
+   ============================================================ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- 舞台 ---------- */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* 画布由组件自己造并内联定位，这里只补它管不到的两条 */
+.iron-filings__canvas {
+  z-index: 0;
+  touch-action: none;
+}
+
+/* 底下透出来的底板：极淡的方格网，给"铁屑偏离原位"一个可读的参照 */
+.plate {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--plate);
+  background-image:
+    linear-gradient(to right, var(--hairline-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline-soft) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(125% 105% at 60% 40%, #000 26%, transparent 76%);
+  mask-image: radial-gradient(125% 105% at 60% 40%, #000 26%, transparent 76%);
+}
+
+/* 文字压底的暗角，保证最低角对比度够 */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 52% at 16% 92%, rgb(7 12 15 / 0.9), transparent 72%),
+    radial-gradient(44% 44% at 98% 96%, rgb(7 12 15 / 0.82), transparent 70%),
+    linear-gradient(to top, rgb(7 12 15 / 0.86), transparent 48%),
+    radial-gradient(46% 28% at 4% 0%, rgb(7 12 15 / 0.72), transparent 74%);
+}
+
+/* ---------- 角标 ---------- */
+
+.marker {
+  position: absolute;
+  z-index: 3;
+  top: var(--gutter);
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.14em;
+  color: var(--sage-dim);
+}
+
+.marker__no { color: var(--bone); }
+
+.marker__rule {
+  width: 2.25rem;
+  height: 1px;
+  flex: none;
+  background: var(--hairline);
+}
+
+/* ---------- 主文案 ---------- */
+
+.copy {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  bottom: var(--gutter-b);
+  max-width: min(46rem, 84vw);
+}
+
+.copy__title {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(102deg, var(--bone) 8%, var(--bone) 50%, #d9a07f 112%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@supports not (background-clip: text) {
+  .copy__title { color: var(--bone); background: none; }
+}
+
+.copy__lede {
+  margin: 0 0 var(--space-5);
+  max-width: 30rem;
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+  color: var(--sage);
+  text-wrap: pretty;
+}
+
+.copy__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: var(--sage-dim);
+}
+
+.copy__dot { color: rgb(239 231 218 / 0.22); }
+
+.linklike {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 0.3em;
+  transition: color var(--dur-fast) linear, text-decoration-color var(--dur-fast) linear;
+}
+
+.linklike:hover {
+  color: var(--bone);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- 运行时读数（仪表盘） ---------- */
+
+.hud {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: var(--gutter-b);
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--hairline);
+  transition: opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.hud.is-off {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+.hud__grid {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.hud__grid > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud__grid dd {
+  order: 1;
+  margin: 0;
+  font-size: var(--fs-readout);
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  line-height: 1.1;
+}
+
+.hud__grid dt {
+  order: 2;
+  margin-top: var(--space-1);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  color: var(--sage-dim);
+}
+
+.hud__unit {
+  margin-left: 0.22em;
+  font-size: 0.66em;
+  color: var(--sage-dim);
+}
+
+/* ---------- 入场：只做一次，按阅读顺序依次落位 ---------- */
+/* fill-mode 用 backwards：动画结束后回到普通样式，
+   这样 .hud.is-off 的 transform/opacity 不会被动画覆盖 */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.marker { animation: rise 760ms var(--ease-out) 60ms backwards; }
+.copy__title { animation: rise 900ms var(--ease-out) 170ms backwards; }
+.copy__lede { animation: rise 860ms var(--ease-out) 330ms backwards; }
+.copy__meta { animation: rise 820ms var(--ease-out) 460ms backwards; }
+.hud { animation: rise 820ms var(--ease-out) 590ms backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marker,
+  .copy__title,
+  .copy__lede,
+  .copy__meta,
+  .hud { animation: none; }
+}
+
+/* ---------- 通用 ---------- */
+
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 720px) {
+  .marker__title,
+  .marker__rule { display: none; }
+
+  .copy { max-width: 100%; }
+
+  /* 角标占第一行，读数退到它下面一行，别挤在一起 */
+  .hud {
+    top: calc(var(--gutter) + 2.15rem);
+    right: var(--gutter);
+    bottom: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hud__grid {
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+
+  .hud__grid > div { align-items: flex-end; }
+}
+
+/* 只针对横屏矮屏（宽而矮）；窄而矮交给上面的窄屏规则 */
+@media (max-height: 620px) and (min-width: 721px) {
+  .copy { bottom: var(--space-5); }
+  .hud { bottom: auto; top: var(--gutter); }
+}

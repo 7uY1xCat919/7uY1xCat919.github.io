@@ -1,0 +1,68 @@
+/* ============================================================
+   tokens.css — 这条线所有实验共用的设计令牌（四组）
+   规矩：页面与组件里不写死颜色/字号/时长，一律引用这里的变量。
+   ============================================================ */
+
+:root {
+  /* ---------- 1. 色 ---------- */
+  --ink: #070c0f;          /* 最底层墨色 */
+  --plate: #0b1317;        /* 铁屑底板，比 ink 略亮一档 */
+  --bone: #efe7da;         /* 铁屑本色，正文主色 */
+  --copper: #d2703f;       /* 高速铁屑被"烧"出的铜色，唯一点缀色 */
+  --sage: #8fa9a0;         /* 读数/辅助文字，冷色，和暖色铁屑拉开 */
+
+  --bone-dim: rgb(239 231 218 / 0.62);
+  --sage-dim: rgb(143 169 160 / 0.72);
+  --hairline: rgb(239 231 218 / 0.14);
+  --hairline-soft: rgb(239 231 218 / 0.08);
+
+  /* 实验 02 起加的两簇色：知识库分区要能一眼分开，不追求同色系 */
+  --steel: #5f7f8c;        /* 日志区，冷而暗 */
+  --plum: #a4809a;         /* 系统区，偏紫一档，和 copper/sage 都拉得开 */
+
+  /* 实验 03 补的两个：七个区要各自一色，原来 10-原始资料 和 50-日志 撞了色 */
+  --sand: #b9a887;         /* 收件箱，浅而暖，压不住正文 */
+  --clay: #8a6248;         /* 原始资料，比 copper 暗一档的土色，还是暖的 */
+
+  /* ---------- 2. 字 ---------- */
+  /* 拉丁走 Space Grotesk（装了就用），中文回落系统黑体；不引 Google Fonts */
+  --font-sans: "Space Grotesk", "Segoe UI Variable Display", "Segoe UI",
+    system-ui, -apple-system, "Microsoft YaHei", "PingFang SC",
+    "Noto Sans SC", sans-serif;
+
+  --fs-display: clamp(2.75rem, 7.4vw, 6.5rem);
+  --fs-lede: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --fs-meta: clamp(0.75rem, 0.86vw, 0.8125rem);
+  --fs-readout: 1.0625rem;
+  --fs-label: 0.6875rem;
+
+  --lh-display: 1.04;
+  --lh-lede: 1.72;
+
+  /* ---------- 3. 空间 ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --gutter: clamp(1.5rem, 5.2vw, 6rem);
+  --gutter-b: clamp(2.5rem, 8vh, 7rem);
+
+  /* ---------- 4. 动 ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 760ms;
+}
+
+/* 系统要求减少动态时，全局把过渡压到几乎为 0（脚本另有静态降级） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
