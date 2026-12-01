@@ -37,7 +37,7 @@
     return i < 0 ? ORDER.length : i;
   }
 
-  // 只列对外可见的页；frontmatter 里 public: false 的（钱 / 求职 / 简历 / 日报）不进目录
+  // 只列对外可见的页：frontmatter 写了 public: false、或落在默认不公开分区的，都不进目录
   var rows = G.nodes.filter(function (n) { return n.pub; }).sort(function (a, b) {
     var d = orderOf(a.cluster) - orderOf(b.cluster);
     if (d) return d;
