@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 02 · 这块知识不该进通用模块 · 阿猫 个人站</title>
+<meta name="description" content="给一个特定职业加体力同步，直觉写法是塞进体力模块的基类。判断为什么不能这么做。">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">案例 02</span>
+  </div>
+
+  <h1 class="title--plain">这块知识不该进通用模块</h1>
+
+  <p class="meta">游戏后端 · 2026</p>
+
+  <p class="lede">
+    需求是给一个特定职业加体力同步。直觉写法是把体力逻辑塞进<b>体力模块的基类</b>，
+    所有职业自动都有。我没有这么写——因为它会把「谁是那个职业」这个知识，泄漏进一个
+    本来不该知道它的地方。
+  </p>
+
+  <section>
+    <h2><span class="n">01</span>为什么会想到写进基类</h2>
+    <p>
+      基类最省事：加一处，所有子类都拿到。放在需求层面看，这是「复用」。
+      但复用有一个前提——<b>被复用的那段代码，对复用它的东西一无所知</b>。
+    </p>
+    <p>
+      而体力同步只对某一种职业有意义，写进基类就意味着基类里要出现一句判断：
+      「当前对象是不是那个职业」。基类从此知道了一个它本不该知道的细节。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>三个代价</h2>
+    <ul>
+      <li>基类里多一个分支，而这个分支对所有职业都要求值——哪怕其中绝大多数永远走不到。</li>
+      <li>以后别的模块要复用这个职业的逻辑时，<b>同样的判断要再写一遍</b>，两处判断迟早不一致。</li>
+      <li>习惯一旦形成，基类会变成「谁都能往里塞一点」的地方，最后没人能说清它到底管什么。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>实际做法</h2>
+    <p>
+      在那个职业自己的类里加函数，<b>调用</b>体力模块的基类能力，而不是让基类调用它。
+      方向反过来，基类就永远不需要知道有这么一个职业存在。
+    </p>
+    <p>
+      结果是：新增的职业逻辑全部收在一个文件里，体力模块一行没动。
+      以后要支持第二个职业，改的还是那个职业自己的类。
+    </p>
+  </section>
+
+  <div class="quote">
+    判断「是不是这个职业」的知识，只应该存在于那个职业的模块里。
+  </div>
+
+  <div class="back">
+    <a href="./index.html">回站里看效果</a>
+    <a href="./about.html">关于这一站</a>
+  </div>
+
+</div>
+
+</body>
+</html>

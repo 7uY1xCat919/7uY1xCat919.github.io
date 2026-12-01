@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 01 · 我判定它不是 bug · 阿猫 个人站</title>
+<meta name="description" content="策划报宝箱不能整理，我的答复是「这是预期行为」。一次关于「该不该修」的判断。">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">案例 01</span>
+  </div>
+
+  <h1 class="title--plain">我判定它不是 bug</h1>
+
+  <p class="meta">游戏后端 · 2026</p>
+
+  <p class="lede">
+    策划报「宝箱不能整理」，客户端点一下就弹校验不通过。
+    我查完之后给的答复是：<b>这是预期行为，不用修。</b>
+  </p>
+
+  <section>
+    <h2><span class="n">01</span>发生了什么</h2>
+    <p>
+      顺着操作往下查，请求发出去了，是服务端把它拦下来的。
+      拦截不是报错，是一条规则在正常生效——这时问题从「修 bug」变成了「这条规则对不对」。
+    </p>
+    <p>
+      根因：服务端只允许<b>有主人的容器</b>被打开，而宝箱是地图上的公共物件，没有主人。
+      规则没有误伤，它拦的正是它该拦的东西。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>我怎么判断</h2>
+    <p>
+      让野生容器也能打开，改一行判断就行，五分钟后策划就能继续测。但它会留下一个
+      <b>无主容器也能被打开</b>的口子，以后会被别的需求用到，而没人记得它当初只是为了
+      让一个按钮不报错。
+    </p>
+    <p>
+      所以我先去确认了一句话：宝箱是不是本来就不该能整理。答案是「是」。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>最后怎么改</h2>
+    <p>
+      不该能整理的东西，按钮就不该给出「可以整理」的样子。
+      改法是<b>在客户端也加一道拦截</b>，服务端那条规则一个字没动，
+      玩家体验从「点了报错」变成「本来就不能点」。
+    </p>
+  </section>
+
+  <div class="quote">
+    最省的办法不是修它，是证明它不是问题——然后再把请求挡在最前面。
+  </div>
+
+  <div class="back">
+    <a href="./index.html">回站里看效果</a>
+    <a href="./about.html">关于这一站</a>
+  </div>
+
+</div>
+
+</body>
+</html>

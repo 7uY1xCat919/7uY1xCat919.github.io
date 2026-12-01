@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 03 · 把随机性从成功率里挤出去 · 阿猫 个人站</title>
+<meta name="description" content="事件刷不出来，根因不是概率低，是选点用了拒绝采样。改成先构造可行域再采样。">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">案例 03</span>
+  </div>
+
+  <h1 class="title--plain">把随机性从成功率里挤出去</h1>
+
+  <p class="meta">游戏后端 · 2026 · 我独立提的</p>
+
+  <p class="lede">
+    现象是「有些事件刷不出来」。查下去的根因不是概率配低了，是选点的做法本身不对：
+    <b>先随机撒点、再逐个校验、不合格就重撒，上限一百次。</b>
+    可行域占比小的时候，第一百次也未必命中。
+  </p>
+
+  <section>
+    <h2><span class="n">01</span>问题出在「拒绝了再试」</h2>
+    <p>
+      这套流程叫拒绝采样：从全集里随机取，验一遍约束，不过就扔掉重来。
+      约束宽松时它很舒服，写起来只要三行。约束一紧，命中率就掉，
+      而<b>重试次数是有上限的</b>——上限一到，事件就不刷了，表现为「刷不出来」。
+    </p>
+    <p>
+      更麻烦的是它把问题藏住了：日志里只有「重试超限」，看起来像概率问题，
+      实际上是采样方式和约束条件不匹配。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>改成先算出可行域，再在里面撒点</h2>
+    <p>
+      把顺序倒过来：先按约束算出<b>所有满足条件的区域</b>（地图难度符合、玩法归属符合），
+      然后只在这些区域里采样。后续刷新检测里那一项难度判断也就可以去掉——
+      因为撒下去的点天然满足它。
+    </p>
+    <p>
+      这叫构造采样。代价是要先算一遍可行域，好处是<b>随机性只影响选哪个点，
+      不再影响选不选得到</b>。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>推进时撞上的三个判断</h2>
+    <ul>
+      <li>两个玩法区域重叠时怎么办——策划没定义。我定的规则是<b>以难度高的为准</b>，然后回去让策划确认，而不是自己默默选一个。</li>
+      <li>多个同难度区域重叠时，这块地是生效一次还是多次——会直接影响选点概率。确认<b>只生效一次</b>。</li>
+      <li>生效区域很大时，实时算还是缓存<b>先做实验拿数据再定</b>，不为想象中的性能问题提前动手。</li>
+    </ul>
+  </section>
+
+  <div class="quote">
+    第二个判断比第一个重要：重叠区域怎么算，会悄悄改变概率分布——而没人会在需求里写这件事。
+  </div>
+
+  <div class="back">
+    <a href="./index.html">回站里看效果</a>
+    <a href="./about.html">关于这一站</a>
+  </div>
+
+</div>
+
+</body>
+</html>

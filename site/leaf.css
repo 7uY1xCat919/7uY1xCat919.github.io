@@ -42,6 +42,11 @@ h1{
   background:linear-gradient(100deg,var(--bone) 20%,#d9a07f 112%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+/* 案例页顶部那一行：角色 · 年份，比正文小一档的元信息 */
+.meta{
+  margin:-.4rem 0 1.4rem;font-size:.78rem;letter-spacing:.04em;
+  color:rgb(239 231 218 / .42);
+}
 .lede{
   margin:0 0 4.2rem;color:rgb(239 231 218 / .66);max-width:30rem;font-size:1.02rem;
 }
@@ -123,6 +128,13 @@ li b{color:var(--bone)}
 .links a:hover{color:var(--bone);border-color:var(--bone)}
 .links a:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
 
+/* 问答块：案例页末尾的「如果被追问」，问一行答一行 */
+.qa{
+  padding-left:.95rem;border-left:1px solid rgb(239 231 218 / .16);
+  margin-bottom:1.15rem;color:rgb(239 231 218 / .72);
+}
+.qa b{color:var(--bone);font-weight:600}
+.qa:last-child{margin-bottom:0}
 .back{
   margin-top:clamp(3.5rem,9vh,5.5rem);padding-top:1.6rem;
   border-top:1px solid rgb(239 231 218 / .12);
