@@ -1,0 +1,104 @@
+/* 目录页专用：列表、筛选片、搜索框。
+   排版规则（栏宽/字号/小节号）都在 leaf.css 里，这里只加目录自己的零件。 */
+
+.wrap--wide{max-width:52rem}
+
+/* ---------- 控制条 ---------- */
+.ctl{margin:0 0 1.6rem}
+#q{
+  width:100%;box-sizing:border-box;
+  padding:.72rem .9rem;
+  border:1px solid rgb(239 231 218 / .16);
+  border-radius:4px;
+  background:rgb(239 231 218 / .03);
+  color:var(--bone);
+  font:inherit;font-size:.92rem;
+  -webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:rgb(239 231 218 / .34)}
+#q:focus{
+  outline:none;
+  border-color:rgb(210 112 63 / .62);
+  background:rgb(210 112 63 / .05);
+}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.42rem;
+  padding:.3rem .62rem;
+  border:1px solid rgb(239 231 218 / .14);
+  border-radius:999px;
+  background:none;color:rgb(239 231 218 / .62);
+  font:inherit;font-size:.76rem;line-height:1.3;
+  cursor:pointer;
+  transition:color .14s,border-color .14s,background-color .14s;
+}
+.chip:hover{color:var(--bone);border-color:rgb(239 231 218 / .3)}
+.chip[aria-pressed="true"]{
+  color:var(--bone);
+  border-color:rgb(239 231 218 / .42);
+  background:rgb(239 231 218 / .06);
+}
+.chip i{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--c,transparent);flex:none;
+}
+.chip b{font-weight:500;color:rgb(239 231 218 / .38);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"] b{color:rgb(239 231 218 / .6)}
+
+.count{
+  margin:0 0 .3rem;
+  font-size:.76rem;color:rgb(239 231 218 / .42);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- 列表 ---------- */
+.list{margin:.6rem 0 0;padding:0;list-style:none}
+/* leaf.css 给正文 li 加了一条破折号和左内边距，目录是卡片式行，用不上 */
+.list li{padding-left:0;margin-bottom:0}
+.list li::before{content:none}
+.row{
+  display:flex;align-items:baseline;gap:.6rem;
+  padding:.42rem .5rem .42rem .28rem;
+  border-top:1px solid rgb(239 231 218 / .07);
+  text-decoration:none;
+  color:rgb(239 231 218 / .82);
+  font-size:.88rem;line-height:1.5;
+}
+.list li:last-child .row{border-bottom:1px solid rgb(239 231 218 / .07)}
+.row:hover{background:rgb(239 231 218 / .04);color:var(--bone)}
+.row .dot{
+  width:6px;height:6px;border-radius:50%;flex:none;
+  background:var(--c,var(--bone));align-self:center;
+  opacity:.85;
+}
+.row .t{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.row .m{
+  flex:none;
+  font-size:.72rem;color:rgb(239 231 218 / .34);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.row .m em{font-style:normal;color:rgb(239 231 218 / .52)}
+
+/* 从图谱点进来时高亮这一行 */
+.row.is-hit{
+  background:rgb(210 112 63 / .14);
+  box-shadow:inset 2px 0 0 rgb(210 112 63 / .9);
+  color:var(--bone);
+}
+
+.empty{margin:.8rem 0 0;font-size:.82rem;color:rgb(239 231 218 / .45)}
+
+/* ---------- 死链 / 孤岛 ---------- */
+.list--dang .row{border-top-color:rgb(210 112 63 / .16)}
+.list--dang .row .m{color:rgb(210 112 63 / .72)}
+.list--iso .row .m{color:rgb(239 231 218 / .3)}
+
+h2 + .note{margin-bottom:.2rem}
+
+@media (max-width:620px){
+  .row{font-size:.84rem;gap:.45rem}
+  .row .m{font-size:.68rem}
+}

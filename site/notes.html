@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目录 · 阿猫 个人站</title>
+<meta name="description" content="知识库全部笔记的目录：88 页，可按标题、分区、类型搜索，附还欠着的链与没有任何链的页。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+<link rel="stylesheet" href="./notes.css">
+</head>
+<body>
+
+<div class="wrap wrap--wide">
+
+  <div class="top">
+    <a href="./index.html">← 回站里</a>
+    <span class="dim" id="stamp">目录</span>
+  </div>
+
+  <h1 class="title--plain">知识库目录</h1>
+  <p class="lede">
+    这些页就是第二屏那张网的原始数据。<b>可以搜、可以按区筛</b>；
+    下面还列着两样不好看但该看的东西 —— 还欠着的链，和一条链都没有的页。
+  </p>
+
+  <div class="ctl">
+    <input id="q" type="search" autocomplete="off" spellcheck="false"
+           placeholder="搜标题、分区、类型（按 / 或 Ctrl+K 聚焦，Esc 清空）" aria-label="搜索笔记">
+    <div class="chips" id="chips" role="group" aria-label="按分区筛选"></div>
+  </div>
+
+  <p class="count" id="count" role="status"></p>
+  <ul class="list" id="list"></ul>
+  <p class="empty" id="empty" hidden>没有匹配的页。换个词，或者点「全部」。</p>
+
+  <h2><span class="n">!</span>还欠着的链</h2>
+  <p class="note">
+    这些是笔记里写了 <code>[[页名]]</code>、但那个页还不存在。
+    看着不舒服就对了 —— 它是一份待补清单。
+  </p>
+  <ul class="list list--dang" id="dang"></ul>
+
+  <h2><span class="n">○</span>一条链都没有的页</h2>
+  <p class="note">孤岛：没有任何页链到它，它也没链出去。</p>
+  <ul class="list list--iso" id="iso"></ul>
+
+  <div class="back">
+    <a href="./index.html">回站里看效果</a>
+    <a href="./about.html">关于这一站</a>
+    <a href="./process.html">这一站是怎么写出来的</a>
+  </div>
+
+</div>
+
+<script src="../scroll/data/vault-graph.js"></script>
+<script src="./notes.js"></script>
+</body>
+</html>

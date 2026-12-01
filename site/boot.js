@@ -64,6 +64,7 @@
             '<p class="coda__h"><span data-stat="dangling">25</span> 条链<br>指向不存在的页</p>' +
             '<p class="coda__p"><span data-stat="isolated">7</span> 页一条链都没有。<br>这就是我接下来要补的。</p>' +
           '</div>' +
+          '<p class="stage-hint" id="stage-hint" aria-hidden="true">悬停看点名，点一下打开目录</p>' +
           '<p class="sr-only" id="live" aria-live="polite"></p>' +
         '</div>' +
       '</div>' +
@@ -152,7 +153,7 @@
 
   afterCss(graphRoot, function () {
     if (!window.VaultGraph) return;
-    graph = window.VaultGraph.mount(graphRoot, { noGlobal: true });
+    graph = window.VaultGraph.mount(graphRoot, { noGlobal: true, notesHref: './notes.html' });
   });
 
   afterCss(zonesRoot, function () {

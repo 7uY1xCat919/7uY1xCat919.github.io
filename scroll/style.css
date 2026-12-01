@@ -231,6 +231,33 @@
   opacity: 0;
 }
 
+/* ---------- 图上可点的提示 ---------- */
+
+.stage-hint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 3;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: var(--ls-wide);
+  color: var(--bone-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-out);
+}
+
+.stage-hint.is-on {
+  opacity: 0.72;
+}
+
+/* 触屏没有悬停，这条提示没意义 */
+@media (max-width: 860px) {
+  .stage-hint {
+    display: none;
+  }
+}
+
 /* ---------- 轨道之后 ---------- */
 
 .after {

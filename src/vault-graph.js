@@ -37,6 +37,7 @@
     var beats = Array.prototype.slice.call(shell.querySelectorAll('.beat'));
     var coda = q('#coda');
     var hint = q('#scrollhint');
+    var stageHint = q('#stage-hint');
     var live = q('#live');
 
     /* ---------- 文案里的数字：只有一个来源 ----------
@@ -214,6 +215,8 @@
     /* ---------- 画 ---------- */
     var lastBeat = -1;
     var lastCoda = false;
+    var lastStageHint = false;
+    var hoverIdx = -1;
 
     function draw(p) {
       ctx.clearRect(0, 0, W, H);
@@ -343,6 +346,19 @@
         ctx.globalAlpha = 1;
       }
 
+      /* --- 悬停：圈一下 + 报出它是什么 --- */
+      if (hoverIdx >= 0 && eLayout > 0.5) {
+        var hn = nodes[hoverIdx];
+        if (hn) {
+          ctx.beginPath();
+          ctx.arc(hn.x, hn.y, hn.r + 5.5, 0, TAU);
+          ctx.strokeStyle = 'rgb(239 231 218 / .75)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          drawHoverCard(hoverIdx, hn);
+        }
+      }
+
       /* --- 文案与读数（只在跨过阈值时动 DOM） --- */
       var bi = 0;
       for (var b = 0; b < BEAT_AT.length; b++) if (p >= BEAT_AT[b] - 0.02) bi = b;
@@ -358,10 +374,17 @@
       if (showCoda !== lastCoda) {
         lastCoda = showCoda;
         if (coda) coda.classList.toggle('is-on', showCoda);
-        if (live && showCoda) live.textContent = '还有 25 条链指向不存在的页，7 页没有任何链。';
+        if (live && showCoda) live.textContent = '还有 ' + stat('dangling') + ' 条链指向不存在的页，' + stat('isolated') + ' 页没有任何链。';
       }
 
       if (hint) hint.classList.toggle('is-gone', p > 0.02);
+      if (stageHint) {
+        var showHint = eLayout > 0.72 && !showCoda;
+        if (showHint !== lastStageHint) {
+          lastStageHint = showHint;
+          stageHint.classList.toggle('is-on', showHint);
+        }
+      }
 
       if (hudP) {
         hudP.textContent = Math.round(p * 100) + '%';
@@ -412,6 +435,96 @@
       cancelAnimationFrame(rafId);
     }
 
+    /* ---------- 悬停与点击：图上第一次能点进去 ---------- */
+    var notesHref = opts.notesHref || '../site/notes.html';
+
+    function pointOf(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function nodeAt(x, y) {
+      var best = -1;
+      var bestD = 1e9;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!n) continue;
+        var dx = n.x - x;
+        var dy = n.y - y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d <= Math.max(9, n.r + 7) && d < bestD) { best = i; bestD = d; }
+      }
+      return best;
+    }
+
+    function drawHoverCard(i, n) {
+      var src = G.nodes[i];
+      if (!src) return;
+      var title = src.title.length > 24 ? src.title.slice(0, 23) + '…' : src.title;
+      var sub = src.cluster + ' · 出 ' + src.out + ' / 入 ' + src.in;
+
+      ctx.font = '600 11.5px ' + cssFontStack();
+      var w1 = ctx.measureText(title).width;
+      ctx.font = '500 10px ' + cssFontStack();
+      var w2 = ctx.measureText(sub).width;
+      var pad = 10;
+      var boxW = Math.max(w1, w2) + pad * 2;
+      var boxH = 38;
+      var bx = clamp(n.x - boxW / 2, 12, W - boxW - 12);
+      var by = n.y - boxH - 12;
+      if (by < 12) by = n.y + 14;
+
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx, by, boxW, boxH, 5);
+      else ctx.rect(bx, by, boxW, boxH);
+      ctx.fillStyle = 'rgb(7 12 15 / .93)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgb(239 231 218 / .16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '600 11.5px ' + cssFontStack();
+      ctx.fillStyle = '#efe7da';
+      ctx.fillText(title, bx + pad, by + 7);
+      ctx.font = '500 10px ' + cssFontStack();
+      ctx.fillStyle = 'rgb(239 231 218 / .55)';
+      ctx.fillText(sub, bx + pad, by + 23);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+    }
+
+    function onPointerMove(e) {
+      if (reduce) return;
+      var pt = pointOf(e);
+      var hit = nodeAt(pt.x, pt.y);
+      if (hit === hoverIdx) return;
+      hoverIdx = hit;
+      canvas.style.cursor = hit >= 0 ? 'pointer' : '';
+      if (!running) draw(cur);
+    }
+
+    function onPointerLeave() {
+      if (hoverIdx === -1) return;
+      hoverIdx = -1;
+      canvas.style.cursor = '';
+      if (!running) draw(cur);
+    }
+
+    function onClick(e) {
+      // 触屏没有 hover，所以这里重新测一次，而不是依赖 hoverIdx
+      var pt = pointOf(e);
+      var hit = nodeAt(pt.x, pt.y);
+      if (hit < 0) return;
+      var h = G.nodes[hit];
+      if (h) window.location.href = notesHref + '#' + h.id;
+    }
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    canvas.addEventListener('pointerleave', onPointerLeave);
+    canvas.addEventListener('click', onClick);
+
     /* ---------- 出口 ---------- */
     var api = {
       get progress() { return cur; },
@@ -420,6 +533,7 @@
       get nodes() { return nodes.length; },
       get edges() { return edges.length; },
       get beaten() { return lastBeat; },
+      get hovered() { return hoverIdx; },
       get reducedMotion() { return reduce; },
       get running() { return running; },
       set: function (p) {
@@ -440,6 +554,8 @@
         return (performance.now() - t0) / n;
       },
       relayout: function () { measureScroll(); layout(); },
+      // 探针用：给定画布坐标问「这儿有节点吗」
+      hitTest: function (x, y) { return nodeAt(x, y); },
       pause: pause,
       resume: function () {
         measureScroll();
@@ -450,6 +566,9 @@
       destroy: function () {
         pause();
         window.removeEventListener('resize', relayout);
+        window.removeEventListener('pointermove', onPointerMove);
+        canvas.removeEventListener('pointerleave', onPointerLeave);
+        canvas.removeEventListener('click', onClick);
       },
     };
 
