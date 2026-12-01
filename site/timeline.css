@@ -47,6 +47,12 @@
   border-radius:50%;background:var(--c);opacity:.85;
   transition:transform .18s var(--ease-out),opacity .18s var(--ease-out);
 }
+/* 未公开的页：空心圈，不给颜色也不给悬停条 */
+.dot--hidden{
+  background:none;border:1px solid rgb(239 231 218 / .26);opacity:.9;cursor:default;
+}
+.dot--hidden:hover{transform:none;opacity:.9}
+
 .dot:hover,.dot:focus-visible{transform:scale(1.35);opacity:1;outline:none}
 .dot:focus-visible{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--c)}
 

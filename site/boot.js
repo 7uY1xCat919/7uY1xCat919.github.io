@@ -303,7 +303,7 @@
     };
     var stale = !!(G.vaultLatest && G.exportedAt && G.vaultLatest > G.exportedAt);
     fresh.textContent = '数据扫描于 ' + fmt(G.exportedAt || G.generatedAt) + ' · ' +
-      G.stats.pages + ' 页 / ' + G.stats.links + ' 条链' +
+      '公开 ' + (G.stats.publicPages || 0) + ' / 共 ' + G.stats.pages + ' 页 · ' + G.stats.links + ' 条链' +
       (stale ? ' · 库里有更新的内容，跑一次 npm run refresh' : '');
     if (stale) fresh.classList.add('is-stale');
   })();

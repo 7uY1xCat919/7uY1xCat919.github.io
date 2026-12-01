@@ -37,7 +37,8 @@
     return i < 0 ? ORDER.length : i;
   }
 
-  var rows = G.nodes.slice().sort(function (a, b) {
+  // 只列对外可见的页；frontmatter 里 public: false 的（钱 / 求职 / 简历 / 日报）不进目录
+  var rows = G.nodes.filter(function (n) { return n.pub; }).sort(function (a, b) {
     var d = orderOf(a.cluster) - orderOf(b.cluster);
     if (d) return d;
     var deg = (b.in + b.out) - (a.in + a.out);
@@ -85,7 +86,7 @@
     chips.appendChild(b);
   }
 
-  var totalPages = G.stats.pages;
+  var totalPages = G.stats.publicPages || rows.length;
   addChip('*', '全部', totalPages, null);
   ORDER.forEach(function (name) {
     if (!byCluster[name]) return;
@@ -110,7 +111,7 @@
     }
     empty.hidden = shown > 0;
     count.textContent = shown === totalPages
-      ? totalPages + ' 页 · ' + G.stats.links + ' 条链 · ' + G.stats.dangling + ' 条链指向不存在的页 · ' + G.stats.isolated + ' 页孤岛'
+      ? '公开 ' + totalPages + ' / 共 ' + G.stats.pages + ' 页 · ' + G.stats.links + ' 条链 · 目录里 ' + dangling.length + ' 条指向不存在的页'
       : '筛出 ' + shown + ' / ' + totalPages + ' 页';
   }
 
@@ -125,7 +126,7 @@
   });
 
   /* ---------- 欠着的链 ---------- */
-  var dangling = (G.danglingLinks || []).slice().sort(function (a, b) {
+  var dangling = (G.danglingLinks || []).filter(function (d) { return G.nodes[d.s] && G.nodes[d.s].pub; }).slice().sort(function (a, b) {
     var na = G.nodes[a.s], nb = G.nodes[b.s];
     var d = orderOf(na ? na.cluster : '') - orderOf(nb ? nb.cluster : '');
     if (d) return d;
@@ -171,7 +172,7 @@
     return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
   var stale = !!(G.vaultLatest && G.exportedAt && G.vaultLatest > G.exportedAt);
-  stamp.textContent = '目录 · ' + totalPages + ' 页 · 数据 ' + fmtTime(G.exportedAt || G.generatedAt) +
+  stamp.textContent = '目录 · 公开 ' + totalPages + ' 页 · 数据 ' + fmtTime(G.exportedAt || G.generatedAt) +
     (stale ? ' · 库里有更新的内容（npm run refresh）' : '');
   if (stale) stamp.classList.add('is-stale');
 

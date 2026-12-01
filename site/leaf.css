@@ -75,8 +75,9 @@ code{
 .nums div{border-top:1px solid rgb(239 231 218 / .14);padding-top:.7rem}
 .nums b{display:block;font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
 .nums span{display:block;font-size:.75rem;color:rgb(239 231 218 / .5);margin-top:.15rem}
-/* 四个数时排成 2×2：auto-fit 会排成 3+1，孤一个很难看 */
-.nums--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* auto-fit 会把 4 个数排成 3+1、5 个数排成 4+1，孤一个很难看，所以按个数点死列数 */
+.nums--pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nums--trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* 清单 */
 ul{margin:1.1rem 0 0;padding:0;list-style:none}

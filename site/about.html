@@ -43,10 +43,11 @@
       第二屏画的那张网，是我让脚本扫了整个库的真实双链生成的，不是画的示意图。
       第三屏那七个区的职责，是我拿 kb-agent 问出来的原话，一字没改。
     </p>
-    <div class="nums">
+    <div class="nums nums--trio">
       <div><b data-stat="pages">88</b><span>页笔记</span></div>
       <div><b data-stat="links">372</b><span>条双链</span></div>
       <div><b>3358</b><span>块铁屑</span></div>
+      <div><b data-stat="publicPages">30</b><span>页对外公开</span></div>
       <div><b>0</b><span>个依赖</span></div>
     </div>
   </section>
@@ -122,7 +123,7 @@
   (function () {
     var g = window.VAULT_GRAPH;
     if (!g || !g.stats) return;
-    var want = { pages: g.stats.pages, links: g.stats.links };
+    var want = { pages: g.stats.pages, links: g.stats.links, publicPages: g.stats.publicPages };
     var els = document.querySelectorAll('[data-stat]');
     for (var i = 0; i < els.length; i += 1) {
       var v = want[els[i].getAttribute('data-stat')];

@@ -65,11 +65,17 @@
     var head = '<span class="day__d">' + esc(day === '未标注' ? '—' : day.slice(5)) + '</span>' +
       '<span class="day__n">' + (day === '未标注' ? '没有日期' : list.length + ' 页') + '</span>';
 
+    // 不对外公开的页画成空心点：还在时间轴上，但点不进去、不给标题
     var dots = list.map(function (n) {
+      var r = radiusOf(n) + 'px';
+      if (!n.pub) {
+        return '<li><span class="dot dot--hidden" style="--r:' + r + '"' +
+          ' aria-label="未公开的一页"></span></li>';
+      }
       var label = n.title + '，' + n.cluster + '，被链 ' + deg(n) + ' 次';
       return '<li data-t="' + esc(n.title) + '">' +
         '<a class="dot" href="./notes.html#' + n.id + '"' +
-        ' style="--c:' + colorOf(n.cluster) + ';--r:' + radiusOf(n) + 'px"' +
+        ' style="--c:' + colorOf(n.cluster) + ';--r:' + r + '"' +
         ' aria-label="' + esc(label) + '"></a></li>';
     }).join('');
 
@@ -113,6 +119,7 @@
   document.getElementById('tail').innerHTML =
     esc(NODES.length + ' 页聚在 ' + dates.filter(function (d) { return d !== '未标注'; }).length + ' 天里；') +
     '<b>' + esc(busiest + ' 一天写了 ' + byDay[busiest].length + ' 页') + '</b>，占 ' + pct + '%。' +
+    '对外公开 ' + (G.stats.publicPages || 0) + ' 页，其余 ' + ((G.stats.pages || 0) - (G.stats.publicPages || 0)) + ' 页是空心点。' +
     '有 ' + sameDay + ' 页从写下那天起没再改过，' +
     (NODES.length - dated.length) + ' 页连日期都还没有。';
 })();

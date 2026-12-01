@@ -182,6 +182,8 @@
           r: 1.55 + Math.sqrt(deg) * 0.62,
           color: cl.color,
           deg: deg,
+          // 布局节点要带上可见性，绘制与命中测试都靠它
+          pub: n.pub !== false,
         };
       });
 
@@ -300,6 +302,7 @@
       }
 
       /* --- 点 --- */
+      // 不对外公开的页不消失，画成暗色空心点：访客看得出「这里有东西，但没给他看」
       var nodeAlpha = clamp(0.42 + eLayout * 0.58, 0, 1);
       if (nodeAlpha > 0) {
         for (var c = 0; c < palette.length; c++) {
@@ -308,7 +311,7 @@
           var drew = false;
           for (var m = 0; m < nodes.length; m++) {
             var nn = nodes[m];
-            if (nn.color !== col) continue;
+            if (!nn.pub || nn.color !== col) continue;
             ctx.moveTo(nn.x + nn.r, nn.y);
             ctx.arc(nn.x, nn.y, nn.r, 0, TAU);
             drew = true;
@@ -319,6 +322,23 @@
           ctx.fill();
         }
         ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        var hollow = false;
+        for (var q2 = 0; q2 < nodes.length; q2++) {
+          var nh = nodes[q2];
+          if (nh.pub) continue;
+          ctx.moveTo(nh.x + nh.r, nh.y);
+          ctx.arc(nh.x, nh.y, nh.r, 0, TAU);
+          hollow = true;
+        }
+        if (hollow) {
+          ctx.strokeStyle = 'rgb(239 231 218 / 0.24)';
+          ctx.lineWidth = 0.9;
+          ctx.globalAlpha = nodeAlpha;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
       }
 
       /* --- 索引页自身加一圈光 --- */
@@ -444,11 +464,12 @@
     }
 
     function nodeAt(x, y) {
+    // 隐藏页不给命中：不许悬停看标题，也不许点进目录
       var best = -1;
       var bestD = 1e9;
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        if (!n) continue;
+        if (!n || !n.pub) continue;
         var dx = n.x - x;
         var dy = n.y - y;
         var d = Math.sqrt(dx * dx + dy * dy);
