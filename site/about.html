@@ -87,14 +87,9 @@
   }
   li b{color:var(--bone)}
 
-  /* 待补段：故意留着，写到页面上就不会被忘掉 */
-  .slot{
-    border:1px dashed rgb(239 231 218 / .22);
-    border-radius:10px;padding:1.1rem 1.2rem;
-    background:rgb(239 231 218 / .025);
-  }
-  .slot p{color:rgb(239 231 218 / .55);margin:0;font-size:.9rem}
-  .slot p + p{margin-top:.55rem}
+  /* 「我是谁」：内容进来之后，原来的虚线留白框就该拆掉 */
+  .me{font-size:1.04rem;line-height:1.85;color:rgb(239 231 218 / .8)}
+  .me + .me{margin-top:.7rem}
 
   .links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1rem}
   .links a{
@@ -156,8 +151,8 @@
       第三屏那七个区的职责，是我拿 kb-agent 问出来的原话，一字没改。
     </p>
     <div class="nums">
-      <div><b>86</b><span>页笔记</span></div>
-      <div><b>361</b><span>条双链</span></div>
+      <div><b data-stat="pages">88</b><span>页笔记</span></div>
+      <div><b data-stat="links">372</b><span>条双链</span></div>
       <div><b>3358</b><span>块铁屑</span></div>
       <div><b>0</b><span>个依赖</span></div>
     </div>
@@ -196,10 +191,12 @@
 
   <section>
     <h2><span class="n">05</span>我是谁</h2>
-    <div class="slot">
-      <p>这一栏空着，是有意的。</p>
-      <p>关于页最容易写成套话的就是「我是谁」。这一段留给我自己写 —— 写好了，这里就不会再是空的。</p>
-    </div>
+    <p class="me">7uY1xCat919，游戏后端工程师（Python）。</p>
+    <p class="me">
+      这个站是我用原生 API 一行行写的，没装任何框架；站上每个数字都来自我自己的知识库 ——
+      <span data-stat="pages">88</span> 页笔记、<span data-stat="links">372</span> 条双链，不是示意图。
+    </p>
+    <p class="me">我想验证一件事：一个后端出身的人，能不能把网页也做到有人愿意看完。</p>
   </section>
 
   <section>
@@ -221,6 +218,22 @@
   </div>
 
 </div>
+
+<!-- 页上的页数/链数不写死：跟站里其余数字走同一个来源。
+     用 script 标签而不是 fetch，是因为 file:// 下 fetch 本地 JSON 会被 CORS 挡。 -->
+<script src="../scroll/data/vault-graph.js"></script>
+<script>
+  (function () {
+    var g = window.VAULT_GRAPH;
+    if (!g || !g.stats) return;
+    var want = { pages: g.stats.pages, links: g.stats.links };
+    var els = document.querySelectorAll('[data-stat]');
+    for (var i = 0; i < els.length; i += 1) {
+      var v = want[els[i].getAttribute('data-stat')];
+      if (v != null) els[i].textContent = v;
+    }
+  })();
+</script>
 
 </body>
 </html>
