@@ -1,0 +1,102 @@
+/* 时间轴页。外壳与正文排版沿用 leaf.css，这里只加时间轴自己的东西。 */
+
+/* ---------- 图例 ---------- */
+.legend{
+  display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:1.4rem 0 0;
+  font-size:.75rem;color:rgb(239 231 218 / .55);
+}
+.legend span{display:flex;align-items:center;gap:.42rem}
+.legend i{
+  width:.5rem;height:.5rem;border-radius:50%;background:var(--c);
+  box-shadow:0 0 0 1px rgb(239 231 218 / .12);
+}
+
+/* ---------- 按日分列 ---------- */
+/* 一行一天：左边日期，右边这一天写下的所有页。竖着读就是时间。 */
+/* leaf.css 给正文 li 加了破折号和左内边距，这里是网格行，全部复位 */
+.days{margin:2.4rem 0 0;padding:0;list-style:none}
+.days > li{
+  display:grid;grid-template-columns:5.4rem 1fr;
+  grid-template-areas:"d dots" "n dots";
+  align-items:start;gap:0 1.1rem;
+  position:relative;padding-left:0;margin-bottom:0;
+  border-top:1px solid rgb(239 231 218 / .16);
+  padding:1.05rem 0 1.15rem;
+}
+.days > li::before{content:none}
+
+.day__d{
+  grid-area:d;display:block;font-size:1.05rem;font-weight:600;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;color:var(--bone);
+}
+.day__n{
+  grid-area:n;display:block;margin-top:.14rem;font-size:.72rem;
+  color:rgb(239 231 218 / .45);font-variant-numeric:tabular-nums;
+}
+
+/* 点阵：一行行往下排，像密度图而不是散点图 */
+.dots{
+  grid-area:dots;
+  display:flex;flex-wrap:wrap;gap:.34rem;margin:.15rem 0 0;padding:0;list-style:none;
+}
+.dots li{padding-left:0;margin-bottom:0}
+.dots li::before{content:none}
+
+.dot{
+  display:block;width:calc(var(--r) * 2);height:calc(var(--r) * 2);
+  border-radius:50%;background:var(--c);opacity:.85;
+  transition:transform .18s var(--ease-out),opacity .18s var(--ease-out);
+}
+.dot:hover,.dot:focus-visible{transform:scale(1.35);opacity:1;outline:none}
+.dot:focus-visible{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--c)}
+
+/* 悬停时冒出的标题条。用绝对定位 + 不裁切，避免被列宽切掉 */
+.dots li{position:relative}
+.dots li::after{
+  content:attr(data-t);position:absolute;left:50%;bottom:calc(100% + .5rem);
+  transform:translateX(-50%);z-index:5;pointer-events:none;opacity:0;
+  white-space:nowrap;max-width:min(22rem,60vw);overflow:hidden;text-overflow:ellipsis;
+  padding:.28rem .5rem;border-radius:.3rem;
+  background:#111c21;border:1px solid rgb(239 231 218 / .16);
+  font-size:.72rem;color:var(--bone);
+  transition:opacity .14s ease;
+}
+.dots li:hover::after,.dots li:focus-within::after{opacity:1}
+
+/* ---------- 榜单 ---------- */
+.band{margin:3.4rem 0 0}
+.band__h{
+  margin:0;font-size:1.02rem;font-weight:600;letter-spacing:0;
+  color:var(--bone);border-top:1px solid rgb(239 231 218 / .16);padding-top:1rem;
+}
+.band__note{margin:.4rem 0 0;font-size:.76rem;color:rgb(239 231 218 / .45)}
+
+.ranks{margin:1.1rem 0 0;padding:0;list-style:none;counter-reset:rk}
+.ranks li{
+  counter-increment:rk;position:relative;padding-left:2.1rem;margin-bottom:.62rem;
+  color:rgb(239 231 218 / .85);
+}
+.ranks li::before{
+  content:counter(rk,decimal-leading-zero);position:absolute;left:0;top:.06em;
+  color:rgb(239 231 218 / .3);font-size:.75rem;font-variant-numeric:tabular-nums;
+}
+.ranks a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgb(239 231 218 / .2)}
+.ranks a:hover{border-bottom-color:var(--copper)}
+.ranks em{
+  font-style:normal;color:rgb(239 231 218 / .4);font-size:.76rem;margin-left:.5rem;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- 尾巴 ---------- */
+.tail{
+  margin:2.8rem 0 0;padding-top:1.1rem;border-top:1px solid rgb(239 231 218 / .16);
+  font-size:.82rem;color:rgb(239 231 218 / .55);
+}
+
+@media (max-width:640px){
+  .days > li{grid-template-columns:4.2rem 1fr;gap:0 .8rem}
+  .day__d{font-size:.95rem}
+  .dots{gap:.3rem}
+  /* 触屏没有悬停；而且绝对定位的窄条会撑出横向滚动 */
+  .dots li::after{display:none}
+}
