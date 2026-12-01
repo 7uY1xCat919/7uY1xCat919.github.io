@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这一站是怎么写出来的 · 阿猫 个人站</title>
+<meta name="description" content="留一份过程记录：先拆两个站、推翻第一版、把数字收成一个来源，以及 AI 替不了的那些判断。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">过程 · 2026-12-01</span>
+  </div>
+
+  <h1 class="title--plain">这一站是怎么写出来的</h1>
+  <p class="lede">
+    三屏做了一天半。留一份过程记录，因为<b>结果在页面上已经看得到了</b>，
+    而决定它长什么样的那些取舍，看不见。
+  </p>
+
+  <section>
+    <h2><span class="n">01</span>先拆，不写</h2>
+    <p>
+      动手前花十五分钟拆了两个参考站：一个是大牌车手的作品站，一个是本机跑着的登录页。
+      只做三件事：看源码里的库名、看 Network 里的 <code>.glb</code> 和 <code>.hdr</code>、
+      看 canvas 的 <code>getContext</code> 是 <code>2d</code> 还是 <code>webgl</code>。
+    </p>
+    <p>
+      拆完发现，我动手前的两个判断是错的：
+    </p>
+    <ul>
+      <li>我以为车手站是 <b>Next.js</b> —— 其实是 Webflow 生成，加一个定制 bundle 和八个 Rive 动画文件。</li>
+      <li>我以为登录页是 <b>canvas 粒子连线</b> —— 那里没有 canvas，没有粒子，也没有连线。是每 32px 一行 SVG <code>&lt;path&gt;</code>，每帧用 <code>setAttribute</code> 重画六十个点，波动是手写的柏林噪声。</li>
+    </ul>
+    <div class="landing">
+      <b>印象是最贵的猜测。</b>拆一个站的成本是十五分钟，猜错的成本是照着错的路子做两天。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>第一版做出来是错的</h2>
+    <p>
+      铁屑场的第一版，我自己看截图都觉得像"随机碎屑"，不像磁场。
+      当时以为是参数不够好，调了半小时粒子大小、透明度、半径 —— 没用，因为它不是参数问题。
+    </p>
+    <p>
+      真正错的是模型：我让每个粒子绕磁铁做圆周运动（一个环形力场），
+      所以动起来像是被搅动的水。推翻之后换成两层：
+      <b>位置走物理</b>（向心吸力 + 指针拖尾 + 弹簧回位 + 阻尼），
+      <b>朝向走一个纯函数</b> —— 粒子该朝哪，只取决于它离磁铁多远、在哪个角度。
+    </p>
+    <div class="landing">
+      这句话能说清之后，效果就对了：<b>铁屑看起来在流动，其实它的朝向只是位置的函数。</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>「差不多」是个能被问住的问题</h2>
+    <p>
+      我给这条线定了一条规矩：动效不许靠"感觉差不多"，要能说出用了什么库、哪几个 API、帧率大概多少。
+      所以每个效果写完之后，都用无头浏览器跑一遍探针，直接读页面内部暴露出来的读数，而不是肉眼看。
+    </p>
+    <div class="nums nums--four">
+      <div><b>0.14</b><span>毫秒 / 帧</span></div>
+      <div><b>0.8%</b><span>占 60Hz 一帧预算</span></div>
+      <div><b>3358</b><span>块铁屑</span></div>
+      <div><b>0</b><span>帧超过 16ms</span></div>
+    </div>
+    <p>
+      量出来才敢下判断：这类效果的瓶颈不在算力，在参数。
+      三千多个粒子，一帧只花掉百分之零点八的时间。
+    </p>
+    <p>
+      但这里有个我自己差点写错的地方：一开始页面右上角显示 <code>260 fps</code>，我准备把它当成帧率写进记录 ——
+      后来发现那是无头浏览器的调度上限，不是真机帧率。真机会被显示器锁在 60、120 或 144。
+      于是全部口径改成"单帧 JS 成本"和"最坏帧间隔"，现在站上每个数字都带着这句说明。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>一个数字出现两次，就一定会错</h2>
+    <p>
+      站上线几天后我发现：第二屏上印着"88 页笔记、372 条双链"（跟着数据走），
+      第三屏每个区的页数也是算出来的 ——
+      但<b>文案里那几个数字是手写的</b>。我的库从 86 页长到 88 页，页面还在说 86。
+    </p>
+    <p>
+      这不是排版问题。这个站的全部意义就是"每个数字都说得出出处"，
+      数字一旦过期，它就从证据变成了装饰。
+    </p>
+    <p>
+      改法只有一条：<b>数字只有一个来源</b>。把八处写死的数字换成占位，加载时从扫库结果里读。
+      顺带写了一条命令 <code>refresh</code>：重扫一遍库、重新问一遍那个问答系统、页数变了就重拍分享卡片。
+    </p>
+    <div class="landing">
+      改完还发现同一页里有一处自相矛盾：关于页的大数字写着 86，而"我是谁"那段要写 88 ——
+      <b>同一页两个出处，自己打自己。</b>一起收进同一个来源了。
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>三个坑，都不是"技术难题"</h2>
+    <ul>
+      <li>用 PowerShell 的 <code>ReadAllText</code> 直接改中文源码，它按 GBK 解码 UTF-8，整段注释变成乱码，后来一个 <code>checkout</code> 才救回来。<b>改源码用编辑器，别用命令行工具。</b></li>
+      <li><code>margin-left: calc(min(118vmax,1500px) / -2)</code> 在 Edge 里没生效，背景光的圆心被推到屏幕外，看起来像右下角有一块莫名其妙的光斑。<b>换成了 <code>transform: translate(-50%,-50%)</code>。</b></li>
+      <li>探针卡死一百八十秒，我以为页面崩了。真凶是我把 <code>track.height</code> 当成元素高度 —— 那是 <code>undefined</code>（只有 canvas 和图片有这个属性），算出来 <code>NaN</code>，<code>scrollTo</code> 静默不滚。<b>改用 <code>getBoundingClientRect()</code>。</b></li>
+    </ul>
+    <p>
+      三个里没有一个是"会不会某个 API"。全是"你以为它在做 A，它在做 B"。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>AI 在哪，人又在哪</h2>
+    <p>
+      这个站基本上是我和 AI 一起写的。它写代码、跑探针、截图自查、抓死链，一天半做完三屏加上线，
+      这话是真的。
+    </p>
+    <p>
+      但真正决定它长什么样的地方，都不是它自己决定的：
+    </p>
+    <ul>
+      <li>第一版像随机碎屑，<b>要不要推翻重做</b>；</li>
+      <li>数字该不该写死在文案里，<b>还是收成一个来源</b>；</li>
+      <li>关于页那个"我是谁"的虚线框，<b>是留着当诚实的留白，还是硬填一段套话</b>；</li>
+      <li>网站上要不要写真实姓名 —— <b>最后选了网名，不加任何更多个人信息</b>。</li>
+    </ul>
+    <p>
+      这些它都能给出选项，但选哪个得我认。有一条来自别人的观察我很认：
+    </p>
+    <div class="quote">
+      AI 写网站最省事的是第一版，最费事的是第二版。
+      <cite>—— 一位旁观者的评论，我记下了</cite>
+    </div>
+    <p>
+      为了让"第二版"不那么费事，这一站只坚持了一件事：每个数字只有一个出处，每个决定留一句理由。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>还剩什么</h2>
+    <ul>
+      <li><b>手感没调过。</b>所有参数都是先验值，鼠标和触控下的力度差挺多，得本人上手试了才算数。</li>
+      <li><b>真机帧率没验。</b>上面那些数字全是无头浏览器量的，不是手机上的。</li>
+      <li><b>这一页没有结论。</b>它只是记录 —— 下次改坏了哪一块，回来看看当时是怎么想的。</li>
+    </ul>
+  </section>
+
+  <div class="back">
+    <a href="./index.html">回站里看效果</a>
+    <a href="./about.html">关于这一站</a>
+    <a href="../hero/index.html">只开第一屏</a>
+    <a href="../scroll/index.html">只开第二屏</a>
+    <a href="../ask/index.html">只开第三屏</a>
+  </div>
+
+</div>
+
+</body>
+</html>

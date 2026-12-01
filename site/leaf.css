@@ -1,0 +1,138 @@
+/* 文章页共用样式：关于页与「这一站是怎么写出来的」。
+   原来是各写一份内联 <style>，两页一共三百多行，改一处要改两遍 —— 抽出来一份。
+   依赖 ../hero/tokens.css 里的令牌（颜色、字体、留白、缓动）。 */
+
+*{box-sizing:border-box}
+
+html{background:var(--ink)}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 640px at 78% -6%, #10202a 0%, transparent 62%),
+    var(--ink);
+  color:var(--bone);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:38rem;margin:0 auto;padding:0 var(--gutter) 8rem}
+
+/* 顶栏：和站里同一套位置，但只有回退与页码 */
+.top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:2.2rem 0 0;margin-bottom:clamp(3.5rem,10vh,6.5rem);
+  font-size:.78rem;letter-spacing:.04em;
+}
+.top a{
+  color:var(--bone);text-decoration:none;border-bottom:1px solid rgb(239 231 218 / .22);
+  padding-bottom:2px;transition:border-color .2s var(--ease-out);
+}
+.top a:hover{border-color:var(--copper)}
+.top .dim{color:rgb(239 231 218 / .42)}
+
+h1{
+  margin:0 0 1.1rem;
+  font-size:clamp(2rem,4.6vw,3.1rem);
+  line-height:1.18;
+  letter-spacing:-.028em;
+  text-wrap:balance;
+  background:linear-gradient(100deg,var(--bone) 20%,#d9a07f 112%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lede{
+  margin:0 0 4.2rem;color:rgb(239 231 218 / .66);max-width:30rem;font-size:1.02rem;
+}
+.lede b{color:var(--bone);font-weight:600}
+
+/* 标题不参与 balance、字号也小一档：九个字在当前栏宽里正好差一点排不下，
+   balance 会把它拆成「这一站是怎 / 么写出来的」。缩到刚好一行，比拆开好看。 */
+.title--plain{text-wrap:normal;font-size:clamp(1.6rem,3.6vw,2.4rem)}
+
+section{margin-bottom:clamp(3rem,7vh,4.4rem)}
+h2{
+  display:flex;align-items:baseline;gap:.75rem;
+  margin:0 0 1.1rem;font-size:1.16rem;font-weight:600;letter-spacing:-.01em;
+}
+h2 .n{
+  font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:.72rem;color:var(--copper);
+  letter-spacing:.06em;transform:translateY(-.12em);
+}
+
+p{margin:0 0 1rem;color:rgb(239 231 218 / .78)}
+p:last-child{margin-bottom:0}
+b{color:var(--bone);font-weight:600}
+code{
+  font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:.855em;
+  background:rgb(239 231 218 / .07);border:1px solid rgb(239 231 218 / .1);
+  border-radius:4px;padding:.1em .38em;
+}
+
+/* 数字：不用卡片，用一排等宽数字，跟站里的读数一个语气 */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:1.4rem 1rem;margin:1.6rem 0 0}
+.nums div{border-top:1px solid rgb(239 231 218 / .14);padding-top:.7rem}
+.nums b{display:block;font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.nums span{display:block;font-size:.75rem;color:rgb(239 231 218 / .5);margin-top:.15rem}
+/* 四个数时排成 2×2：auto-fit 会排成 3+1，孤一个很难看 */
+.nums--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* 清单 */
+ul{margin:1.1rem 0 0;padding:0;list-style:none}
+li{
+  position:relative;padding-left:1.15rem;margin-bottom:.65rem;
+  color:rgb(239 231 218 / .78);
+}
+li::before{
+  content:"";position:absolute;left:0;top:.72em;width:.55rem;height:1px;
+  background:var(--copper);
+}
+li b{color:var(--bone)}
+
+/* 引用：别人的原话、或自己当时的判断 */
+.quote{
+  margin:1.7rem 0;padding:.25rem 0 .25rem 1.15rem;
+  border-left:2px solid rgb(210 112 63 / .45);
+  color:rgb(239 231 218 / .82);font-size:1.02rem;
+}
+.quote cite{
+  display:block;margin-top:.5rem;font-style:normal;
+  font-size:.78rem;color:rgb(239 231 218 / .42);letter-spacing:.02em;
+}
+
+/* 一句话结论：给长段落一个落点 */
+.landing{
+  margin:1.4rem 0 0;padding:.85rem 1rem;
+  background:rgb(239 231 218 / .035);border:1px solid rgb(239 231 218 / .09);
+  border-radius:8px;color:rgb(239 231 218 / .86);font-size:.96rem;
+}
+.landing b{color:var(--bone)}
+
+/* 「我是谁」这类正文段落，比普通 p 稍大一点 */
+.me{font-size:1.04rem;line-height:1.85;color:rgb(239 231 218 / .8)}
+.me + .me{margin-top:.7rem}
+
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1rem}
+.links a{
+  color:var(--copper);text-decoration:none;font-size:.95rem;
+  border-bottom:1px solid rgb(210 112 63 / .35);padding-bottom:.1rem;
+  transition:border-color .2s ease-out,color .2s ease-out;
+}
+.links a:hover{color:var(--bone);border-color:var(--bone)}
+.links a:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
+
+.back{
+  margin-top:clamp(3.5rem,9vh,5.5rem);padding-top:1.6rem;
+  border-top:1px solid rgb(239 231 218 / .12);
+  display:flex;flex-wrap:wrap;gap:1.4rem;
+  font-size:.8rem;
+}
+.back a{color:rgb(239 231 218 / .62);text-decoration:none;border-bottom:1px solid rgb(239 231 218 / .18)}
+.back a:hover{color:var(--bone);border-color:var(--copper)}
+
+@media (max-width:620px){
+  body{font-size:15px;line-height:1.8}
+  .wrap{padding-bottom:5rem}
+  .top{margin-bottom:3rem}
+}

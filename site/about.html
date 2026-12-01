@@ -7,114 +7,7 @@
 <meta name="description" content="这个站是怎么做出来的：三屏、零依赖，数字和文字都来自我自己的知识库。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d2703f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../hero/tokens.css">
-<style>
-  /* 这一页样式就写在这里：它是叶子页，只有这一屏，不值得再开一个 css 文件。 */
-  *{box-sizing:border-box}
-  html{background:var(--ink)}
-  body{
-    margin:0;
-    background:
-      radial-gradient(1200px 640px at 78% -6%, #10202a 0%, transparent 62%),
-      var(--ink);
-    color:var(--bone);
-    font-family:var(--font-sans);
-    font-size:16px;
-    line-height:1.85;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:38rem;margin:0 auto;padding:0 var(--gutter) 8rem}
-
-  /* 顶栏：和站里同一套位置，但只有一个回退链接 */
-  .top{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:2.2rem 0 0;margin-bottom:clamp(3.5rem,10vh,6.5rem);
-    font-size:.78rem;letter-spacing:.04em;
-  }
-  .top a{
-    color:var(--bone);text-decoration:none;border-bottom:1px solid rgb(239 231 218 / .22);
-    padding-bottom:2px;transition:border-color .2s var(--ease-out);
-  }
-  .top a:hover{border-color:var(--copper)}
-  .top .dim{color:rgb(239 231 218 / .42)}
-
-  h1{
-    margin:0 0 1.1rem;
-    font-size:clamp(2rem,4.6vw,3.1rem);
-    line-height:1.18;
-    letter-spacing:-.028em;
-    text-wrap:balance;
-    background:linear-gradient(100deg,var(--bone) 20%,#d9a07f 112%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .lede{
-    margin:0 0 4.2rem;color:rgb(239 231 218 / .66);max-width:30rem;font-size:1.02rem;
-  }
-  .lede b{color:var(--bone);font-weight:600}
-
-  section{margin-bottom:clamp(3rem,7vh,4.4rem)}
-  h2{
-    display:flex;align-items:baseline;gap:.75rem;
-    margin:0 0 1.1rem;font-size:1.16rem;font-weight:600;letter-spacing:-.01em;
-  }
-  h2 .n{
-    font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:.72rem;color:var(--copper);
-    letter-spacing:.06em;transform:translateY(-.12em);
-  }
-  p{margin:0 0 1rem;color:rgb(239 231 218 / .78)}
-  p:last-child{margin-bottom:0}
-  b{color:var(--bone);font-weight:600}
-  code{
-    font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:.855em;
-    background:rgb(239 231 218 / .07);border:1px solid rgb(239 231 218 / .1);
-    border-radius:4px;padding:.1em .38em;
-  }
-
-  /* 数字：不用卡片，用一排等宽数字，跟站里的读数一个语气 */
-  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:1.4rem 1rem;margin:1.6rem 0 0}
-  .nums div{border-top:1px solid rgb(239 231 218 / .14);padding-top:.7rem}
-  .nums b{display:block;font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-  .nums span{display:block;font-size:.75rem;color:rgb(239 231 218 / .5);margin-top:.15rem}
-
-  /* 清单：刻意没做的事 */
-  ul{margin:1.1rem 0 0;padding:0;list-style:none}
-  li{
-    position:relative;padding-left:1.15rem;margin-bottom:.65rem;
-    color:rgb(239 231 218 / .78);
-  }
-  li::before{
-    content:"";position:absolute;left:0;top:.72em;width:.55rem;height:1px;
-    background:var(--copper);
-  }
-  li b{color:var(--bone)}
-
-  /* 「我是谁」：内容进来之后，原来的虚线留白框就该拆掉 */
-  .me{font-size:1.04rem;line-height:1.85;color:rgb(239 231 218 / .8)}
-  .me + .me{margin-top:.7rem}
-
-  .links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-top:1rem}
-  .links a{
-    color:var(--copper);text-decoration:none;font-size:.95rem;
-    border-bottom:1px solid rgb(210 112 63 / .35);padding-bottom:.1rem;
-    transition:border-color .2s ease-out,color .2s ease-out;
-  }
-  .links a:hover{color:var(--bone);border-color:var(--bone)}
-  .links a:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
-
-  .back{
-    margin-top:clamp(3.5rem,9vh,5.5rem);padding-top:1.6rem;
-    border-top:1px solid rgb(239 231 218 / .12);
-    display:flex;flex-wrap:wrap;gap:1.4rem;
-    font-size:.8rem;
-  }
-  .back a{color:rgb(239 231 218 / .62);text-decoration:none;border-bottom:1px solid rgb(239 231 218 / .18)}
-  .back a:hover{color:var(--bone);border-color:var(--copper)}
-
-  @media (max-width:620px){
-    body{font-size:15px;line-height:1.8}
-    .wrap{padding-bottom:5rem}
-    .top{margin-bottom:3rem}
-  }
-</style>
+<link rel="stylesheet" href="./leaf.css">
 </head>
 <body>
 
@@ -212,6 +105,7 @@
 
   <div class="back">
     <a href="./index.html">回站里看效果</a>
+    <a href="./process.html">这一站是怎么写出来的</a>
     <a href="../hero/index.html">只开第一屏</a>
     <a href="../scroll/index.html">只开第二屏</a>
     <a href="../ask/index.html">只开第三屏</a>
