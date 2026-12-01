@@ -235,7 +235,12 @@
   var n = 0;
   var lastHud = 0;
 
+  // 首帧之后 1.2 秒内的样本不算：那一段还在铺字体、建 DOM，
+  // 把它算进平均值，右上角会先闪出一个吓人的 29ms。
+  var warmUntil = 0;
   function tick(now) {
+    if (!warmUntil) warmUntil = now + 1200;
+    if (now < warmUntil) { last = now; window.requestAnimationFrame(tick); return; }
     if (last) {
       var dt = now - last;
       acc += dt;
@@ -282,6 +287,35 @@
   window.addEventListener('load', function () {
     measureTops();
     chrome();
+  });
+
+  // 页脚那行数据新鲜度：扫描时刻 vs 库里最后一页的改动时刻。
+  // 这里是「真数据」站，那就得让访客能看出它是不是已经旧了。
+  (function () {
+    var fresh = document.getElementById('fresh');
+    var G = window.VAULT_GRAPH;
+    if (!fresh || !G) return;
+    var fmt = function (iso) {
+      var d = new Date(iso);
+      if (!iso || isNaN(d.getTime())) return '';
+      var p = function (n) { return n < 10 ? '0' + n : String(n); };
+      return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    };
+    var stale = !!(G.vaultLatest && G.exportedAt && G.vaultLatest > G.exportedAt);
+    fresh.textContent = '数据扫描于 ' + fmt(G.exportedAt || G.generatedAt) + ' · ' +
+      G.stats.pages + ' 页 / ' + G.stats.links + ' 条链' +
+      (stale ? ' · 库里有更新的内容，跑一次 npm run refresh' : '');
+    if (stale) fresh.classList.add('is-stale');
+  })();
+
+  // 任何一屏按 Ctrl/Cmd+K 直接去目录页并聚焦搜索框。
+  // 目录页在 notes.js 里认 #focus，所以不用带参数也能落到输入框上。
+  var SEARCH = './notes.html#focus';
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault();
+      window.location.href = SEARCH;
+    }
   });
 
   /* 给探针 */

@@ -102,3 +102,10 @@ h2 + .note{margin-bottom:.2rem}
   .row{font-size:.84rem;gap:.45rem}
   .row .m{font-size:.68rem}
 }
+
+/* 数据比库旧时的提示：不刺眼，但看得见 */
+.dim.is-stale{color:#c8a06a}
+.dim.is-stale::before{
+  content:"!";display:inline-block;margin-right:.32rem;
+  font-weight:700;color:#c8a06a;
+}

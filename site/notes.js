@@ -162,7 +162,18 @@
   iso.appendChild(ifrag);
   if (!lonely.length) iso.innerHTML = '<li><div class="row"><span class="t">没有孤岛。</span></div></li>';
 
-  stamp.textContent = '目录 · ' + totalPages + ' 页 · ' + G.generatedAt;
+  // 数据新鲜度：扫描时刻 vs 库里最后一页的改动时刻。
+  // 页面上写着「真数据」，那就得能看出它是不是已经旧了。
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (!iso || isNaN(d.getTime())) return '';
+    var p = function (n) { return n < 10 ? '0' + n : String(n); };
+    return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  var stale = !!(G.vaultLatest && G.exportedAt && G.vaultLatest > G.exportedAt);
+  stamp.textContent = '目录 · ' + totalPages + ' 页 · 数据 ' + fmtTime(G.exportedAt || G.generatedAt) +
+    (stale ? ' · 库里有更新的内容（npm run refresh）' : '');
+  if (stale) stamp.classList.add('is-stale');
 
   /* ---------- 从图谱点进来的：定位并高亮那一行 ---------- */
   var hitTimer = 0;
@@ -184,6 +195,15 @@
   }
   window.addEventListener('hashchange', focusHash);
 
+  // 从站里按 Ctrl+K 过来：hash 是 #focus 而不是 #<数字>，直接把焦点给搜索框
+  function focusFromLanding() {
+    if (location.hash !== '#focus') return;
+    q.focus();
+    q.scrollIntoView({ block: 'center' });
+  }
+
   apply();
   if (location.hash) focusHash();
+  focusFromLanding();
+  window.addEventListener('hashchange', focusFromLanding);
 })();
