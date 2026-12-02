@@ -2,7 +2,7 @@
 /* REMOTE_CDN_PATCH：自包含构建，把官方 CDN 请求改到本地 /cdn/ */
 (function () {
   var REMOTE = 'https://pygame-web.github.io/cdn/';
-  var LOCAL = '/cdn/';
+  var LOCAL = './cdn/';
   function fix(u) {
     return (typeof u === 'string' && u.indexOf(REMOTE) === 0) ? LOCAL + u.slice(REMOTE.length) : u;
   }
@@ -172,7 +172,7 @@ config = {
     can_close : 0,
     archive : "game",
     gui_debug : 2,
-    cdn : "/cdn/0.9.3/",
+    cdn : "./cdn/0.9.3/",
     autorun : 0,
     PYBUILD : "3.12",
     fb_ar   :  1.77,

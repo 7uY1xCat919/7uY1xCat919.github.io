@@ -15,10 +15,10 @@ readline.complete = function (line) {
 if (!window.Terminal) {
     var xterm_cdn
     if (window.Module.config && window.Module.config.cdn) {
-        xterm_cdn = window.Module.config.cdn+"../vt/"
+        try { xterm_cdn = new URL(window.Module.config.cdn+"../vt/", document.baseURI).href } catch (e) { xterm_cdn = null }
         console.log("Terminal+ImageAddon importing from CDN :", xterm_cdn)
     } else {
-        xterm_cdn = xterm_cdn || "/cdn/vt/"
+        xterm_cdn = xterm_cdn || new URL("./cdn/vt/", document.baseURI).href
         console.warn("Terminal+ImageAddon importing from fallback ", xterm_cdn)
     }
 
