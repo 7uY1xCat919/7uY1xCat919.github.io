@@ -1,11 +1,30 @@
-<html lang="en-us"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
+<html lang="en-us"><script>
+/* REMOTE_CDN_PATCH：自包含构建，把官方 CDN 请求改到本地 /cdn/ */
+(function () {
+  var REMOTE = 'https://pygame-web.github.io/cdn/';
+  var LOCAL = '/cdn/';
+  function fix(u) {
+    return (typeof u === 'string' && u.indexOf(REMOTE) === 0) ? LOCAL + u.slice(REMOTE.length) : u;
+  }
+  var of = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      if (typeof input === 'string') { input = fix(input); }
+      else if (input && input.url) { input = new Request(fix(input.url), input); }
+    } catch (e) { /* 保持原样 */ }
+    return of.call(this, input, init);
+  };
+  var oo = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (m, u) { arguments[1] = fix(u); return oo.apply(this, arguments); };
+})();
+</script><script src="cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
 print("""
 Loading game from game.apk
     Pygbag Version : 0.9.3
     Template Version : 0.9.3
     Python  : 3.12
-    CDN URL : https://pygame-web.github.io/cdn/0.9.3/
+    CDN URL : cdn/
     Screen  : 1280x720
     Title   : game
     Folder  : game
@@ -153,7 +172,7 @@ config = {
     can_close : 0,
     archive : "game",
     gui_debug : 2,
-    cdn : "https://pygame-web.github.io/cdn/0.9.3/",
+    cdn : "/cdn/0.9.3/",
     autorun : 0,
     PYBUILD : "3.12",
     fb_ar   :  1.77,
@@ -278,13 +297,13 @@ function show_infobox() {
     <script>
 /*
         if (navigator.serviceWorker)
-            navigator.serviceWorker.register("https://pygame-web.github.io/cdn/0.9.3/pygbag0.9.3.js")
+            navigator.serviceWorker.register("cdn/pygbag0.9.3.js")
         else
             console.warn("Service workers not supported")
 */
     </script>
 
-    <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
+    <script src="cdn//browserfs.min.js"></script>
 
 </head>
 
@@ -354,7 +373,7 @@ frameborder="1"
                 mozallowfullscreen="true"
                 sandbox="allow-same-origin allow-top-navigation allow-scripts allow-pointer-lock"
                 allow="autoplay; fullscreen *; geolocation; microphone; camera; midi; monetization; xr-spatial-tracking; gamepad; gyroscope; accelerometer; xr; cross-origin-isolated"
-                src="https://pygame-web.github.io/cdn/0.9.3/empty.html"
+                src="cdn/0.9.3/empty.html"
                 scrolling="yes">
             </iframe>
         </div>
