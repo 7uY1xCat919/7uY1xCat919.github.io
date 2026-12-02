@@ -1262,14 +1262,8 @@ function MM_play(track, loops) {
             // ME ok play started
             MM.UME = true
         }).catch(error => {
-            // Media engagement required
-            MM.UME = false
-            console.error(`** MEDIA USER ACTION REQUIRED [${track.test}] **`)
-            if (track.test && track.test>0) {
-                track.test += 1
-                setTimeout(MM_play, 2000, track, loops)
-            }
-
+            // 无音频游戏：自动播放被拒也算解锁，不再重试
+            MM.UME = true
         });
     }
 }
