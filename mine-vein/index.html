@@ -1,5 +1,5 @@
 <html lang="en-us"><script>
-/* REMOTE_CDN_PATCH：自包含构建，把官方 CDN 请求改到本地 /cdn/ */
+/* REMOTE_CDN_PATCH：自包含构建，把官方 CDN 请求改到本地 ./cdn/ */
 (function () {
   var REMOTE = 'https://pygame-web.github.io/cdn/';
   var LOCAL = './cdn/';
@@ -24,7 +24,7 @@ Loading game from game.apk
     Pygbag Version : 0.9.3
     Template Version : 0.9.3
     Python  : 3.12
-    CDN URL : cdn/
+    CDN URL : https://pygame-web.github.io/cdn/0.9.3/
     Screen  : 1280x720
     Title   : game
     Folder  : game
@@ -297,13 +297,13 @@ function show_infobox() {
     <script>
 /*
         if (navigator.serviceWorker)
-            navigator.serviceWorker.register("cdn/pygbag0.9.3.js")
+            navigator.serviceWorker.register("https://pygame-web.github.io/cdn/0.9.3/pygbag0.9.3.js")
         else
             console.warn("Service workers not supported")
 */
     </script>
 
-    <script src="cdn//browserfs.min.js"></script>
+    <script src="https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js"></script>
 
 </head>
 
