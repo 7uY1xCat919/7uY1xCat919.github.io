@@ -2386,7 +2386,7 @@ config.interactive = config.interactive || (location.search.search("-i")>=0) //?
     config._sdl2    = config._sdl2 || "canvas" //??=
 
     if (config.ume_block === undefined) {
-        config.ume_block = 1 //??=
+        config.ume_block = 0 // 免手势启动：本游戏无音频
     }
 
     console.log(JSON.stringify(config))
