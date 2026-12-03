@@ -50,22 +50,21 @@
     stage(label(u));
     try {
       var iLen = Number(resp.headers.get('content-length')) || 0;
-      if (!resp.body || !iLen || typeof ReadableStream !== 'function') return resp;
+      if (!resp.body || !iLen || typeof resp.clone !== 'function') return resp;
+      var oCopy = resp.clone();
       g_total += iLen;
       paint();
-      var oReader = resp.body.getReader();
-      var oStream = new ReadableStream({
-        pull: function (ctrl) {
-          return oReader.read().then(function (r) {
-            if (r.done) { ctrl.close(); return; }
-            g_done += r.value.byteLength;
-            paint();
-            ctrl.enqueue(r.value);
-          });
-        },
-        cancel: function (reason) { oReader.cancel(reason); }
-      });
-      return new Response(oStream, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+      var oReader = oCopy.body.getReader();
+      var pump = function () {
+        return oReader.read().then(function (r) {
+          if (r.done) { return; }
+          g_done += r.value.byteLength;
+          paint();
+          return pump();
+        }).catch(function () { /* 复制流出错不影响原始响应 */ });
+      };
+      pump();
+      return resp;
     } catch (e) { return resp; }
   }
 
