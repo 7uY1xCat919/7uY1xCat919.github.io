@@ -1,21 +1,124 @@
 <html lang="en-us"><script>
-/* REMOTE_CDN_PATCH：自包含构建，把官方 CDN 请求改到本地 ./cdn/ */
+/* REMOTE_CDN_PATCH：自包含构建，把官方 CDN 请求改到本地 ./cdn/，并在 #infobox 上显示加载进度 */
 (function () {
   var REMOTE = 'https://pygame-web.github.io/cdn/';
   var LOCAL = './cdn/';
   function fix(u) {
     return (typeof u === 'string' && u.indexOf(REMOTE) === 0) ? LOCAL + u.slice(REMOTE.length) : u;
   }
-  var of = window.fetch;
-  window.fetch = function (input, init) {
+
+  var g_t0 = Date.now();
+  var g_total = 0;
+  var g_done = 0;
+  var g_stage = '准备运行时';
+  var g_timer = 0;
+
+  function fmtMb(n) { return (n / 1048576).toFixed(1); }
+  function box() {
+    var el = document.getElementById('infobox');
+    return (el && el.style.display !== 'none') ? el : null;
+  }
+  function paint() {
+    var el = box();
+    if (!el) {
+      if (g_timer) { clearInterval(g_timer); g_timer = 0; }
+      return;
+    }
+    var iSecs = Math.floor((Date.now() - g_t0) / 1000);
+    var iPct = g_total > 0 ? Math.min(99, Math.floor(g_done * 100 / g_total)) : 0;
+    var sBar = '<div style="margin:10px auto 0;width:240px;height:6px;background:#2b3038;border-radius:3px;overflow:hidden">' +
+      '<div style="height:6px;width:' + iPct + '%;background:#6aa8ff"></div></div>';
+    var sInfo = g_total > 0
+      ? fmtMb(g_done) + ' / ' + fmtMb(g_total) + ' MB · ' + iPct + '% · 已等 ' + iSecs + ' 秒'
+      : '已等 ' + iSecs + ' 秒';
+    el.innerHTML = '<div style="font-size:15px;color:#e2e6ec">' + g_stage + '</div>' + sBar +
+      '<div style="margin-top:8px;font-size:12px;color:#8a929b">' + sInfo + '</div>';
+  }
+  function stage(s) { if (s && s !== g_stage) { g_stage = s; paint(); } }
+
+  function label(u) {
+    if (!u) return '';
+    if (u.indexOf('main.wasm') >= 0) return '下载 Python 运行时';
+    if (u.indexOf('main.data') >= 0) return '下载标准库数据';
+    if (u.indexOf('.whl') >= 0) return '下载图形库';
+    if (u.indexOf('game.tar.gz') >= 0 || u.indexOf('game.apk') >= 0) return '解包游戏文件';
+    if (u.indexOf('pythons.js') >= 0) return '启动运行时';
+    return '';
+  }
+
+  function trackFetch(resp, u) {
+    stage(label(u));
     try {
-      if (typeof input === 'string') { input = fix(input); }
-      else if (input && input.url) { input = new Request(fix(input.url), input); }
-    } catch (e) { /* 保持原样 */ }
-    return of.call(this, input, init);
-  };
-  var oo = XMLHttpRequest.prototype.open;
-  XMLHttpRequest.prototype.open = function (m, u) { arguments[1] = fix(u); return oo.apply(this, arguments); };
+      var iLen = Number(resp.headers.get('content-length')) || 0;
+      if (!resp.body || !iLen || typeof ReadableStream !== 'function') return resp;
+      g_total += iLen;
+      paint();
+      var oReader = resp.body.getReader();
+      var oStream = new ReadableStream({
+        pull: function (ctrl) {
+          return oReader.read().then(function (r) {
+            if (r.done) { ctrl.close(); return; }
+            g_done += r.value.byteLength;
+            paint();
+            ctrl.enqueue(r.value);
+          });
+        },
+        cancel: function (reason) { oReader.cancel(reason); }
+      });
+      return new Response(oStream, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+    } catch (e) { return resp; }
+  }
+
+  var of = window.fetch;
+  if (of) {
+    window.fetch = function (input, init) {
+      var u = '';
+      try {
+        if (typeof input === 'string') { u = input; input = fix(input); }
+        else if (input && input.url) { u = input.url; input = new Request(fix(input.url), input); }
+      } catch (e) { /* 保持原样 */ }
+      return of.call(this, input, init).then(function (resp) { return trackFetch(resp, u); });
+    };
+  }
+
+  if (window.XMLHttpRequest) {
+    var oo = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (m, u) {
+      try { this.__mvUrl = u; } catch (e) { /* 忽略 */ }
+      arguments[1] = fix(u);
+      return oo.apply(this, arguments);
+    };
+    var os = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function () {
+      var oXhr = this;
+      var s = label(this.__mvUrl);
+      if (s) {
+        stage(s);
+        var iSeen = 0;
+        var bTotal = false;
+        this.addEventListener('progress', function (e) {
+          try {
+            if (!e.lengthComputable || !e.total) { return; }
+            if (!bTotal) { bTotal = true; g_total += e.total; }
+            g_done += Math.max(0, e.loaded - iSeen);
+            iSeen = e.loaded;
+            paint();
+          } catch (err) { /* 忽略 */ }
+        });
+        this.addEventListener('loadend', function () {
+          try {
+            if (!iSeen && oXhr.response && oXhr.response.byteLength) {
+              g_done += oXhr.response.byteLength;
+              paint();
+            }
+          } catch (err) { /* 忽略 */ }
+        });
+      }
+      return os.apply(this, arguments);
+    };
+  }
+
+  g_timer = setInterval(paint, 1000);
 })();
 </script><script src="./cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
