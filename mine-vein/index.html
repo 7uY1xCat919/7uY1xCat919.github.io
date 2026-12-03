@@ -8,12 +8,26 @@
   }
 
   var g_t0 = Date.now();
-  var g_total = 0;
-  var g_done = 0;
+  var g_size = {};
+  var g_got = {};
   var g_stage = '准备运行时';
   var g_timer = 0;
 
   function fmtMb(n) { return (n / 1048576).toFixed(1); }
+  function sumAll(oMap) {
+    var iSum = 0;
+    for (var k in oMap) { iSum += oMap[k]; }
+    return iSum;
+  }
+  function noteSize(u, iLen) {
+    if (!u || !iLen || g_size[u]) { return; }
+    g_size[u] = iLen;
+  }
+  function noteGot(u, iBytes) {
+    if (!u || !iBytes) { return; }
+    g_got[u] = (g_got[u] || 0) + iBytes;
+    if (g_size[u] && g_got[u] > g_size[u]) { g_got[u] = g_size[u]; }
+  }
   function box() {
     var el = document.getElementById('infobox');
     return (el && el.style.display !== 'none') ? el : null;
@@ -25,12 +39,14 @@
       return;
     }
     var iSecs = Math.floor((Date.now() - g_t0) / 1000);
-    var iPct = g_total > 0 ? Math.min(99, Math.floor(g_done * 100 / g_total)) : 0;
+    var iTotal = sumAll(g_size);
+    var iDone = Math.min(sumAll(g_got), iTotal > 0 ? iTotal : sumAll(g_got));
+    var iPct = iTotal > 0 ? Math.min(99, Math.floor(iDone * 100 / iTotal)) : 0;
     var sBar = '<div style="margin:10px auto 0;width:240px;height:6px;background:#2b3038;border-radius:3px;overflow:hidden">' +
       '<div style="height:6px;width:' + iPct + '%;background:#6aa8ff"></div></div>';
-    var sInfo = g_total > 0
-      ? fmtMb(g_done) + ' / ' + fmtMb(g_total) + ' MB · ' + iPct + '% · 已等 ' + iSecs + ' 秒'
-      : '已等 ' + iSecs + ' 秒';
+    var sInfo = iTotal > 0
+      ? fmtMb(iDone) + ' / ' + fmtMb(iTotal) + ' MB · ' + iPct + '% · 已等 ' + iSecs + ' 秒'
+      : '已下 ' + fmtMb(sumAll(g_got)) + ' MB · 已等 ' + iSecs + ' 秒';
     el.innerHTML = '<div style="font-size:15px;color:#e2e6ec">' + g_stage + '</div>' + sBar +
       '<div style="margin-top:8px;font-size:12px;color:#8a929b">' + sInfo + '</div>';
   }
@@ -50,15 +66,15 @@
     stage(label(u));
     try {
       var iLen = Number(resp.headers.get('content-length')) || 0;
-      if (!resp.body || !iLen || typeof resp.clone !== 'function') return resp;
+      if (!resp.body || typeof resp.clone !== 'function') return resp;
+      noteSize(u, iLen);
       var oCopy = resp.clone();
-      g_total += iLen;
       paint();
       var oReader = oCopy.body.getReader();
       var pump = function () {
         return oReader.read().then(function (r) {
           if (r.done) { return; }
-          g_done += r.value.byteLength;
+          noteGot(u, r.value.byteLength);
           paint();
           return pump();
         }).catch(function () { /* 复制流出错不影响原始响应 */ });
@@ -90,16 +106,16 @@
     var os = XMLHttpRequest.prototype.send;
     XMLHttpRequest.prototype.send = function () {
       var oXhr = this;
-      var s = label(this.__mvUrl);
+      var sUrl = this.__mvUrl || '';
+      var s = label(sUrl);
       if (s) {
         stage(s);
         var iSeen = 0;
-        var bTotal = false;
         this.addEventListener('progress', function (e) {
           try {
             if (!e.lengthComputable || !e.total) { return; }
-            if (!bTotal) { bTotal = true; g_total += e.total; }
-            g_done += Math.max(0, e.loaded - iSeen);
+            noteSize(sUrl, e.total);
+            noteGot(sUrl, Math.max(0, e.loaded - iSeen));
             iSeen = e.loaded;
             paint();
           } catch (err) { /* 忽略 */ }
@@ -107,7 +123,7 @@
         this.addEventListener('loadend', function () {
           try {
             if (!iSeen && oXhr.response && oXhr.response.byteLength) {
-              g_done += oXhr.response.byteLength;
+              noteGot(sUrl, oXhr.response.byteLength);
               paint();
             }
           } catch (err) { /* 忽略 */ }
@@ -118,6 +134,12 @@
   }
 
   g_timer = setInterval(paint, 1000);
+
+  if (window.navigator && navigator.serviceWorker) {
+    try {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* 没有也不影响玩 */ });
+    } catch (e) { /* 忽略 */ }
+  }
 })();
 </script><script src="./cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
