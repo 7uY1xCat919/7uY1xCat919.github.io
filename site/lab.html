@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#191934">
-<title>阿猫的游戏实验室</title>
+<title>阿猫的游戏大厅</title>
 <link rel="icon" href="./pixels/paw.png">
 <link rel="stylesheet" href="../hero/tokens.css">
 <style>
@@ -407,14 +407,17 @@ a[href="#snow"] img{object-position:50% 68%}
 }
 
 </style>
+<link rel="stylesheet" href="./hall.css">
 </head>
 <body>
 <main id="shelf">
 <header>
-  <h1><img src="./pixels/paw.png" alt="">阿猫的游戏实验室</h1>
+  <h1><img src="./pixels/paw.png" alt="">阿猫的游戏大厅</h1>
+  <input id="gameSearch" type="search" aria-label="搜索游戏" placeholder="搜游戏或玩法" autocomplete="off">
   <a class="back-home" href="./index.html#v-hero">◀ 回首页</a><div id="groups" role="group" aria-label="游戏分组"></div>
 </header>
-<div id="activities">
+<p id="matchStatus" role="status" hidden></p>
+<div id="activities" hidden>
 <a id="lanternDoor" hidden>
  <img alt="">
  <span><b>灯会开幕</b><small>小镇 · 三站联动</small></span>
@@ -525,7 +528,9 @@ function select(i){
   journal?.display(series[i][0]);
   $('shelf').classList.toggle('wide',series[i][1].length>4);
   [...$('groups').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  $('games').replaceChildren(...series[i][1].map(([id,title,mission,art])=>{
+  $('games').replaceChildren(...series[i][1].map(gameCard));
+}
+function gameCard([id,title,mission,art]){
     const link=document.createElement('a');
     link.className='game';link.href=linkTo(id)+(web&&clientRoute(id)?'#client':'');
     const img=new Image();img.alt='';img.src=art;
@@ -537,7 +542,6 @@ function select(i){
     }
     text.append(name,detail);label.append(text);link.append(img,label);
     return link;
-  }));
 }
 series.forEach(([title],i)=>{
   const b=document.createElement('button');b.textContent=title;
@@ -805,7 +809,7 @@ function designShelf(){
       text('第 '+n+' 关  ✓','#91f9dc',24,398,y+94,460);
       text(results[n],'#f5f1ea',23,398,y+138,482);
     });
-    text('阿猫的游戏实验室   ·   '+$('journalScore').textContent,'#ffe19a',25,58,963,845);
+    text('阿猫的游戏大厅   ·   '+$('journalScore').textContent,'#ffe19a',25,58,963,845);
     const link=document.createElement('a');
     link.download='阿猫的策划工坊.png';link.href=canvas.toDataURL();link.click();
   };
@@ -885,5 +889,6 @@ $('leave').onclick=()=>{location.hash=location.hash.startsWith('#calls/')?'calls
 window.addEventListener('hashchange',openGame);
 select(group);openGame();
 </script>
+<script src="./hall.js"></script>
 </body>
 </html>

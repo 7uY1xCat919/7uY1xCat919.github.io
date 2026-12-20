@@ -90,3 +90,6 @@ footer {padding:1rem 0 2.5rem}
   .play:before {width:43px;height:43px}
   .play strong {font-size:.93rem}
 }
+
+@media(max-width:540px){header .brand span{display:none}header nav{gap:.8rem}header{padding-inline:12px}}
+@media(max-width:360px){header nav{gap:.6rem}header a{font-size:.78rem}}

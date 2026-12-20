@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#502f33">
+<title>游戏后端案例 · 阿猫的工作台</title>
+<link rel="icon" href="./pixels/paw.png">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./meadow.css?v=402">
+<link rel="stylesheet" href="./workshop.css">
+</head>
+<body>
+<header class="site-head over-work">
+  <a class="site-head__brand" href="./index.html"><img src="./pixels/paw.png" alt="">阿猫<span>的个人站</span></a>
+  <nav class="site-nav" aria-label="站内导航">
+    <a href="./lab.html">游戏大厅</a>
+    <a href="./town.html">冒险小镇</a>
+    <a href="./about.html">关于阿猫</a>
+  </nav>
+</header>
+<main>
+<section class="view workshop" id="v-work" aria-labelledby="work-title">
+  <h2 id="work-title">阿猫的工作台<i class="keepsake" aria-hidden="true"></i></h2>
+  <nav aria-label="选择互动案例">
+    <a data-case="case-01" href="./case-01.html" aria-current="true"><i aria-hidden="true"></i>整理宝箱</a>
+    <a data-case="case-02" href="./case-02.html"><i aria-hidden="true"></i>体力同步</a>
+    <a data-case="case-03" href="./case-03.html"><i aria-hidden="true"></i>事件刷新</a>
+    <a data-case="case-04" href="./case-04.html" data-story="读模拟原理"><i aria-hidden="true"></i>奖励重试</a>
+  </nav>
+  <div class="bench">
+    <div class="binding">
+      <span>游戏后端 · 互动案例</span>
+      <a class="story" href="./case-01.html#story">读完整案例 →</a>
+    </div>
+    <div id="experiments"></div>
+    <div class="trail" hidden>
+      <a class="more" href="./case-01.html#story">读完整案例</a>
+      <a class="resume-case" href="#v-work" hidden>← 返回实验</a>
+      <a class="next-case" href="./case-02.html"><i aria-hidden="true"></i><span>体力同步</span> →</a>
+    </div>
+    <p class="case-fallback" hidden>实验暂时无法加载。<a>直接读案例 →</a></p>
+  </div>
+  <noscript>请通过上方链接阅读案例和模拟原理。</noscript>
+  <a class="library" href="./about.html#cases">返回案例目录 →</a>
+</section>
+</main>
+<script src="./workshop.js?v=402"></script>
+</body>
+</html>

@@ -9,7 +9,6 @@
     tab.href = '#' + id;
     return { id, url, tab, frame: null };
   });
-  const shortcuts = document.querySelectorAll('.site-nav a[href="#v-work"], .invite a[href="#v-work"]');
   const story = workHost.querySelector('.story');
   const back = workHost.querySelector('.resume-case');
   const trail = workHost.querySelector('.trail');
@@ -60,7 +59,6 @@
     resume = null;
     reading = hash === '#' + current.id + '-story';
     const { id, tab, url } = current;
-    shortcuts.forEach(link => { link.href = '#' + id; });
     for (const item of cases) {
       if (item === current) item.tab.setAttribute('aria-current', 'true');
       else item.tab.removeAttribute('aria-current');
@@ -92,8 +90,8 @@
     story.textContent = reading ? '← 返回实验' : more.textContent + ' →';
     more.href = '#' + id + '-story';
     const following = cases[cases.indexOf(current)+1] || (library ? null : cases[0]);
-    next.href = following ? '#' + following.id : library.hash;
-    next.querySelector('span').textContent = following ? following.tab.textContent : '去书房';
+    next.href = following ? '#' + following.id : library.getAttribute('href');
+    next.querySelector('span').textContent = following ? following.tab.textContent : '案例目录';
     displayStatus();
     back.href = '#' + id;
     workHost.classList.toggle('reading', reading);
@@ -173,11 +171,11 @@
     });
   });
   // 手动滚回草地或读到下方后，再点同一锚点不会触发 hashchange。
-  [...shortcuts, ...cases.map(item => item.tab)].forEach(link => link.addEventListener('click', event => {
+  cases.map(item => item.tab).forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (link.hash === location.hash) revealBench(true);
   }));
-  // 草地停留期间不请求案例。直达链接和键盘导航仍然立即响应。
+  // 直达链接和键盘导航优先加载当前案例。
   function route(event) {
     if ((reading && !location.hash) || location.hash === '#v-work' ||
         cases.some(({id})=>location.hash === '#'+id || location.hash === '#'+id+'-story')) showCase(event);

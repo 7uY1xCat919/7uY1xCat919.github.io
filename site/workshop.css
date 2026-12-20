@@ -308,7 +308,7 @@
 }
 .next-case[href="#case-03"] {--next:100%}
 .next-case[href="#case-01"] {--next:0%}
-.next-case[href="#v-graph"] i {background:url('./pixels/bindings.png') left center/300% 100% no-repeat}
+.next-case[href$="about.html#cases"] i {background:url('./pixels/bindings.png') left center/300% 100% no-repeat}
 .workshop:has(.trail:not([hidden]) [href="#v-graph"]) > .library {display:none}
 @media(max-width:420px) {
   .trail a:not([hidden]) {font-size:.85rem}

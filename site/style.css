@@ -1,4 +1,4 @@
-/* 首页外壳与书房页脚 */
+/* 草地与工作台的公共样式 */
 
 *,
 *::before,
@@ -59,22 +59,3 @@ a { color: inherit; text-decoration: none; }
 
 
 .view--hero { height: 100dvh; }
-
-/* ---------- 整页进度 ---------- */
-
-.site-progress {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: 40;
-  height: 1px;
-  background: rgb(239 231 218 / 0.08);
-  pointer-events: none;
-}
-
-.site-progress i {
-  display: block;
-  height: 100%;
-  background: var(--copper);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}

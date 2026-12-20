@@ -96,7 +96,7 @@
   function open() {
     id=location.hash.match(/^#case-(01|02|04)$/)?.[1] || '01';
     const back=get('#back');
-    back.href='./index.html#case-'+id;
+    back.href='./workshop.html#case-'+id;
     for (const tab of document.querySelectorAll('nav a')) {
       if (tab.hash==='#case-'+id) {
         tab.setAttribute('aria-current','page');
@@ -116,7 +116,7 @@
   get('.newer').onclick=()=>{index++;render()};
   action.onclick=()=>{
     if(id==='02'){calls=!calls;render();return}
-    if(journals[id].select(rows[index])) location.href='./index.html#case-'+id+'-replay';
+    if(journals[id].select(rows[index])) location.href='./workshop.html#case-'+id+'-replay';
     else open();
   };
   window.addEventListener('hashchange',open);

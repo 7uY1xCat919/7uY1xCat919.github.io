@@ -22,161 +22,50 @@
 <meta name="twitter:image" content="https://7uy1xcat919.github.io/og.png">
 <link rel="icon" href="./pixels/paw.png">
 <link rel="stylesheet" href="../hero/tokens.css">
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./meadow.css">
-<link rel="stylesheet" href="./workshop.css">
-<link rel="stylesheet" href="./study.css">
+<link rel="stylesheet" href="./style.css?v=402">
+<link rel="stylesheet" href="./meadow.css?v=402">
+<link rel="stylesheet" href="./picks.css">
 </head>
 <body>
-
 <header class="site-head on-grass">
   <a class="site-head__brand" href="#v-hero"><img src="./pixels/paw.png" alt="">阿猫<span>的个人站</span></a>
   <nav class="site-nav" aria-label="站内导航">
-    <a href="#v-work">作品</a>
-    <details class="lab">
-      <summary>实验室</summary>
-      <div class="lab-list">
-        <a class="hall-link" href="./lab.html"><b>游戏大厅</b><small>全部 31 款</small></a>
-        <a class="calls-link" href="./lab.html#calls"><b>故障来电</b><small>接听玩家报障</small></a>
-        <a class="night-link" href="./night.html#night"><b>远征夜班</b><small>四站联演 · 领纪念票</small></a>
-        <a class="town-link" href="./town.html"><b>阿猫冒险小镇</b><small>灯会开幕 · 月光号</small></a>
-        <a class="campaign-link" href="./campaign.html"><b>合服首战</b><small>合服、组队、重连、发奖 ▶</small></a>
-        <div class="lab-filter" role="group" aria-label="按玩法选游戏" hidden>
-          <button type="button" aria-pressed="true" aria-controls="shelf-design">策划</button>
-          <button type="button" aria-pressed="false" aria-controls="shelf-0">客户端</button>
-          <button type="button" aria-pressed="false" aria-controls="shelf-1">跨服</button>
-          <button type="button" aria-pressed="false" aria-controls="shelf-2">运维</button>
-          <button type="button" aria-pressed="false" aria-controls="shelf-3">组队</button>
-          <button type="button" aria-pressed="false" aria-controls="shelf-4">资产</button>
-        </div>
-        <div class="lab-shelf" id="shelf-design" role="group" aria-label="游戏策划">
-          <a class="balance-link" href="./balance.html"><b>职业平衡实验室</b><small>改技能看胜率</small></a>
-          <a class="economy-link" href="./economy.html"><b>猫币经济模拟器</b><small>鱼价和购买力</small></a>
-          <a class="growth-link" href="./growth.html"><b>冒险者成长之路</b><small>安排升级时机</small></a>
-          <a class="festival-link" href="./festival.html"><b>节日活动策划室</b><small>排节庆日程</small></a>
-        </div>
-        <div class="lab-shelf" id="shelf-0" role="group" aria-label="客户端">
-          <a class="combo-link" href="./combo.html"><b>连招训练场</b><small>按键与接招</small></a>
-          <a class="impact-link" href="./impact.html"><b>打击感实验室</b><small>顿帧与击退</small></a>
-          <a class="arena-link" href="./arena.html"><b>延迟竞技场</b><small>纠正挑战 · 2.0</small></a>
-          <a class="replay-link" href="./replay.html#client"><b>战斗回放侦探</b><small>帧侦查 · 2.0</small></a>
-          <a class="crowd-link" href="./crowd.html"><b>百怪同屏</b><small>特效与绘制</small></a>
-          <a class="world-link" href="./world.html"><b>无缝大世界</b><small>预取与卸载</small></a>
-        </div>
-        <div class="lab-shelf" id="shelf-1" role="group" aria-label="跨服">
-          <a class="merge-link" href="./merge.html"><b>合服搬家局</b><small>重名与归属</small></a>
-          <a class="tick-link" href="./tick.html"><b>战斗服过载夜</b><small>分配每帧时间</small></a>
-          <a class="rescue-link" href="./rescue.html"><b>掉线救援船</b><small>重连与补报</small></a>
-          <a class="auction-link" href="./auction.html"><b>拍卖行最后一秒</b><small>竞价与退款</small></a>
-          <a class="mine-link" href="./mine.html"><b>迷雾矿洞</b><small>续证与接管</small></a>
-        </div>
-        <div class="lab-shelf" id="shelf-2" role="group" aria-label="运维">
-          <a class="gate-link" href="./gate.html"><b>百人开服夜</b><small>限流与排队</small></a>
-          <a class="radio-link" href="./radio.html"><b>世界频道风暴</b><small>调度消息</small></a>
-          <a class="rail-link" href="./rail.html"><b>灰度发布列车</b><small>试跑与回滚</small></a>
-          <a class="pantry-link" href="./pantry.html"><b>缓存雪崩食堂</b><small>预热与合单</small></a>
-          <a class="clock-link" href="./clock.html"><b>公会钟楼</b><small>活动补办</small></a>
-          <a class="snow-link" href="./snow.html"><b>雪原观测站</b><small>视野同步</small></a>
-        </div>
-        <div class="lab-shelf" id="shelf-3" role="group" aria-label="组队">
-          <a class="expedition-link" href="./expedition.html"><b>跨区组队远征</b><small>延迟与选服</small></a>
-          <a class="tavern-link" href="./tavern.html"><b>匹配酒馆</b><small>组队与等待</small></a>
-          <a class="dock-link" href="./dock.html"><b>副本调度港</b><small>分配泊位</small></a>
-          <a class="raid-link" href="./raid.html"><b>跨服首领战</b><small>伤害与尾刀</small></a>
-        </div>
-        <div class="lab-shelf" id="shelf-4" role="group" aria-label="资产">
-          <a class="repair-link" href="./repair.html"><b>存档修复工坊</b><small>重放流水</small></a>
-          <a class="ferry-link" href="./ferry.html"><b>跨服迁移大作战</b><small>存档与回滚</small></a>
-          <a class="season-link" href="./season.html"><b>赛季结榜夜</b><small>封榜与补发</small></a>
-          <a class="market-link" href="./market.html"><b>双人交易所</b><small>并发与超卖</small></a>
-          <a class="shift-link" href="./shift.html"><b>阿猫值班室</b><small>查日志找道具</small></a>
-        </div>
-      </div>
-    </details>
-    <a class="post-link" href="./post.html" aria-label="海风邮局"><span>海风</span>邮局</a>
-    <a href="#v-graph">找游戏</a>
-    <a href="./about.html">关于</a>
-    <a href="#lookup" id="nav-search" aria-label="搜索游戏（Ctrl+K）"><span class="sr-only">搜索</span><i aria-hidden="true"></i></a>
+    <a href="./lab.html">游戏大厅</a>
+    <a href="./town.html">冒险小镇</a>
+    <a href="./about.html">关于阿猫</a>
   </nav>
 </header>
-
 <main>
 <section class="view view--hero" id="v-hero" aria-label="阿猫的草地">
   <div class="resting" role="img" aria-label="坐在草地上的阿猫"></div>
   <canvas hidden tabindex="0" role="button" aria-label="逗逗阿猫。把鱼移近，等她抬爪再躲开。也可以按空格放鱼，抬爪时再按一次躲开。"></canvas>
   <h1 class="hello">嗨，我是阿猫！</h1>
-  <div class="invite">
-    <a href="#v-work">看看我的作品 <i aria-hidden="true"></i></a>
-    <a href="./town.html" class="town-invite">去小镇办灯会 →</a>
-  </div>
+  <div class="invite"><a href="#games">挑个游戏<i aria-hidden="true"></i></a></div>
   <a href="./market.html" class="landmark stall" aria-label="去双人交易所抢购霜月剑"><img src="./pixels/stall.png" width="48" height="48" alt=""><span>双人交易所 →</span></a>
   <a href="./post.html" class="landmark postbox" aria-label="去海风邮局送信"><img src="./pixels/postbox.png" width="36" height="44" alt=""><span>海风邮局 →</span></a>
 </section>
-
-<section class="view workshop" id="v-work" aria-labelledby="work-title">
-  <h2 id="work-title">阿猫的工作台<i class="keepsake" aria-hidden="true"></i></h2>
-  <nav aria-label="选择互动案例">
-    <a data-case="case-01" href="./case-01.html" aria-current="true"><i aria-hidden="true"></i>整理宝箱</a>
-    <a data-case="case-02" href="./case-02.html"><i aria-hidden="true"></i>体力同步</a>
-    <a data-case="case-03" href="./case-03.html"><i aria-hidden="true"></i>事件刷新</a>
-    <a data-case="case-04" href="./case-04.html" data-story="读模拟原理"><i aria-hidden="true"></i>奖励重试</a>
-  </nav>
-  <div class="bench">
-    <div class="binding">
-      <span>游戏后端 · 互动案例</span>
-      <a class="story" href="./case-01.html#story">读完整案例 →</a>
-    </div>
-    <div id="experiments"></div>
-    <div class="trail" hidden>
-      <a class="more" href="./case-01.html#story">读完整案例</a>
-      <a class="resume-case" href="#v-work" hidden>← 返回实验</a>
-      <a class="next-case" href="./case-02.html"><i aria-hidden="true"></i><span>体力同步</span> →</a>
-    </div>
-    <p class="case-fallback" hidden>实验暂时无法加载。<a>直接读案例 →</a></p>
+<section class="picks" id="games" aria-labelledby="pick-title" tabindex="-1">
+  <div class="pick-inner">
+    <h2 id="pick-title">今天玩什么？<i class="keepsake" aria-hidden="true"></i></h2>
+    <nav class="posters" aria-label="阿猫推荐">
+      <a href="./gate.html" class="pick">
+        <img loading="lazy" src="./pixels/pick-gate.png" alt="">
+        <span><b>百人开服夜</b><small>让一百只小猫顺利进城。</small></span>
+      </a>
+      <a href="./arena.html" class="pick">
+        <img loading="lazy" src="./pixels/pick-arena.png" alt="">
+        <span><b>延迟竞技场</b><small>躲开了，为什么还掉血？</small></span>
+      </a>
+      <a href="./growth.html" class="pick">
+        <img loading="lazy" src="./pixels/pick-growth.png" alt="">
+        <span><b>冒险者成长之路</b><small>分配奖励，让勇者升级。</small></span>
+      </a>
+    </nav>
+    <a class="all-games" href="./lab.html#all">查看全部 31 款游戏 <i aria-hidden="true"></i></a>
   </div>
-  <noscript>请通过上方链接阅读案例和模拟原理。</noscript>
-  <a class="library" href="#v-graph">去书房找游戏 ↓</a>
 </section>
-
-<section class="view study" id="v-graph" aria-labelledby="study-title">
-  <div class="study-inner">
-    <div class="window">
-      <img loading="lazy" src="./pixels/study.png" width="176" height="140" alt="月光下，阿猫趴在摊开的书上。">
-      <button type="button" class="wake" aria-label="叫醒阿猫，搜索游戏" aria-controls="lookup" hidden></button>
-      <i class="keepsake" aria-hidden="true"></i>
-    </div>
-    <div class="shelf">
-      <h2 id="study-title">阿猫的书房</h2>
-      <form class="lookup" role="search" action="./lab.html" hidden>
-        <input type="search" id="lookup" autocomplete="off" aria-label="搜索游戏" placeholder="搜游戏、玩法或分区">
-        <button type="submit">搜索</button>
-      </form>
-      <nav class="volumes" aria-label="游戏推荐">
-        <a href="./town.html#lantern"><i aria-hidden="true"></i><span>灯会开幕<small>安排摊位、放行游客、点亮烟花</small></span></a>
-        <a href="./night.html#night"><i aria-hidden="true"></i><span>远征夜班<small>连闯四站，领取纪念票</small></span></a>
-        <a href="./lab.html"><i aria-hidden="true"></i><span>游戏大厅<small>挑一款游戏，开始实验</small></span></a>
-      </nav>
-      <div class="matches" hidden>
-        <div><span role="status" id="hits"></span><button type="button" id="clear-search">清空</button></div>
-        <nav aria-label="匹配的游戏"></nav>
-      </div>
-      <p id="fresh"></p>
-    </div>
-  </div>
-  <footer class="study-footer">
-    <a href="#v-hero">↑ 回到草地</a>
-    <a href="./about.html">关于阿猫</a>
-    <a href="./town.html">冒险小镇</a>
-  </footer>
-</section>
-
 </main>
-<div class="site-progress" aria-hidden="true"><i id="pbar"></i></div>
-
-<p class="sr-only" id="live" aria-live="polite"></p>
-
 <script src="./kitten.js"></script>
-<script src="./workshop.js?v=games"></script>
-<script src="./boot.js?v=games"></script>
+<script src="./boot.js?v=402"></script>
 </body>
 </html>

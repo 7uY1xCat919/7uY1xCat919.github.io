@@ -1,0 +1,61 @@
+.picks {
+  --gold:#ffcf67;
+  --outline:#21182c;
+  --paper:#fff0c9;
+  --pixel:4px;
+  display:grid;
+  align-items:center;
+  min-height:100svh;
+  text-align:center;
+  color:var(--paper);
+  padding:clamp(96px,14svh,180px) clamp(24px,6vw,100px) clamp(105px,18svh,198px);
+  background:
+    url('./pixels/night-valley.png') center bottom / max(100%,1050px) auto no-repeat,
+    radial-gradient(circle at 25% 80%,#ffedba 1px,transparent 1.6px) 0 0/127px 113px,
+    radial-gradient(circle at 60% 15%,#b5bdfa 1px,transparent 1.6px) 0 0/173px 155px,
+    linear-gradient(#181b3b,#393a6b 55%,#a36285);
+  image-rendering:pixelated;
+  outline:0;
+}
+.pick-inner{width:min(100%,1152px);margin:auto}
+.picks h2{font-size:clamp(1.6rem,3.5vw,2.65rem);letter-spacing:.05em;margin:0 auto clamp(28px,5svh,55px);line-height:1.28;text-shadow:0 4px #170f32}
+.picks h2:before,.picks h2:after{
+  content:'';display:inline-block;vertical-align:middle;background:var(--gold);
+  width:4px;height:4px;margin:0 .85em .18em;box-shadow:-4px 0 var(--gold),4px 0 var(--gold),0 -4px var(--gold),0 4px var(--gold),0 -8px var(--gold),0 8px var(--gold);
+}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.15vw,32px)}
+.pick,.all-games{
+  --rim:0 -4px var(--outline),0 4px var(--outline),-4px 0 var(--outline),4px 0 var(--outline),0 9px var(--outline);
+  box-shadow:var(--rim);
+  color:#382636;
+}
+.pick {display:grid;grid-template-rows:auto 1fr;background:var(--paper);text-align:left}
+.pick img{display:block;width:100%;aspect-ratio:2.04;object-fit:cover;background:#27203c}
+.pick span{display:flex;flex-direction:column;justify-content:center;padding:16px 16px 21px;box-shadow:inset 0 3px #fffbe2,inset 0 -5px #ddaa76;border-top:4px solid var(--outline)}
+.pick b{font-size:clamp(1.05rem,1.48vw,1.35rem);line-height:1.4}
+.pick small{font-size:clamp(.85rem,1.06vw,1rem);line-height:1.5;margin-top:5px;color:#664438}
+.all-games{display:inline-flex;align-items:center;gap:16px;background:var(--gold);font-weight:800;font-size:clamp(1rem,1.4vw,1.18rem);margin-top:clamp(34px,6svh,68px);padding:15px 26px 19px;box-shadow:var(--rim),inset 0 4px #ffed9c,inset 0 -5px #e89146}
+.all-games i{background:currentColor;width:4px;height:4px;box-shadow:-4px -4px,-8px -8px,-4px 4px,-8px 8px;margin-left:5px}
+.pick:hover,.pick:focus-visible{background:#ffdb80}
+.all-games:hover{background:#ffe18e}
+.picks a:focus-visible{outline:3px solid #fff;outline-offset:9px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .picks a{transition:transform .14s steps(2)}
+  .picks a:hover{transform:translateY(-5px)}
+}
+@media(max-width:800px) {
+  .picks{padding:90px 6vw 104px}
+  .pick-inner{max-width:530px}
+  .posters{grid-template-columns:1fr;gap:19px}
+  .pick{grid-template-columns:38% 1fr;grid-template-rows:1fr}
+  .pick img{height:100%;min-height:102px;aspect-ratio:auto;min-width:0}
+  .pick span{border-top:0;border-left:4px solid var(--outline);padding:13px 12px 16px}
+  .pick b{font-size:1rem}
+  .pick small{font-size:.85rem}
+  .picks h2{margin-bottom:26px}
+  .all-games{margin-top:32px}
+}
+@media(max-width:359px){.pick{grid-template-columns:34% 1fr}.pick span{padding-inline:9px}.pick small{font-size:.8rem}}
+.picks h2{position:relative;width:fit-content}
+.picks .keepsake{display:none;position:absolute;right:-1.25em;top:-.55em;width:1.35em;height:1em;background:url('./pixels/fish.png') center/contain no-repeat;transform:rotate(14deg)}
+#v-hero[data-keepsake] ~ .picks .keepsake{display:block}
