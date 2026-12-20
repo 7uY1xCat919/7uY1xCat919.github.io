@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191933">
+  <title>百人开服夜 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="掌管像素城门，在 16 秒内接待一百位冒险者。调节服务器、限流、排队与重试，比较每轮开服战报。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./gate.css">
+  <script defer src="./gate-engine.js"></script>
+  <script defer src="./gate-scene.js"></script>
+  <script defer src="./gate.js"></script>
+  <script defer src="./town-return.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img width="34" height="32" src="./pixels/paw.png" alt="">百人开服夜</h1>
+    <button hidden id="choose" aria-haspopup="dialog">第一夜 · 百人齐到</button>
+    <nav aria-label="开服夜导航">
+      <button hidden id="sound" aria-label="音效" aria-pressed="false"><i aria-hidden="true"></i></button>
+      <button hidden id="help" aria-haspopup="dialog">玩法<span>说明</span></button>
+      <a href="./index.html#v-hero" id="home">回首页</a>
+    </nav>
+  </header>
+  <noscript>
+    <h2>守住城门，让一百位冒险者进城</h2>
+    <p>在 16 秒内调节放行速度，安排排队和重试。请在浏览器中启用 JavaScript 后重新打开本页，游戏可以离线运行。</p>
+  </noscript>
+  <main hidden>
+    <section id="field" aria-label="城门实况">
+      <canvas id="town" aria-hidden="true"></canvas>
+      <canvas id="crowd" aria-hidden="true"></canvas>
+      <div class="hud" id="players">
+        <div class="readout">已进服 <strong id="joined">0</strong><span>/ 100</span></div>
+        <div class="bar"><i id="progress"></i></div>
+        <div class="stats">排队 <b id="line">0</b> 待重试 <b id="waiting">0</b></div>
+      </div>
+      <div class="hud" id="clock">
+        <div class="readout">剩余 <strong id="left">16</strong><span>秒</span></div>
+        <div class="bar"><i id="timebar"></i></div>
+        <div class="stats">重试 <b id="retries">0</b> 消耗 <b id="spent">0</b></div>
+      </div>
+      <div id="countdown" hidden></div>
+    </section>
+    <section id="deck" aria-label="调度台">
+      <div class="wrap">
+        <div class="news">
+          <strong id="state">等待开服</strong>
+          <p id="news" role="status"></p>
+          <button id="reset">重置</button>
+        </div>
+        <div id="controls">
+          <div class="gauge">
+            <label for="power">服务器容量 <b id="capacity"></b></label>
+            <input id="power" type="range" min="0" max="3" value="1" aria-describedby="cost">
+            <small id="cost"></small>
+          </div>
+          <div class="gauge">
+            <label for="rate">每秒放行 <b id="limit"></b></label>
+            <input id="rate" type="range" min="0" max="11" value="11" aria-describedby="load">
+            <small id="load"></small>
+          </div>
+          <div id="switches">
+            <label><input type="checkbox" id="queue"><span>排队候场</span><small id="slots"></small></label>
+            <label><input type="checkbox" id="spread"><span>错峰重试</span><small>2–5 秒</small></label>
+          </div>
+          <div id="actions">
+            <button class="primary" id="start">开始挑战</button>
+            <button id="step">走 1 秒</button>
+            <button id="fast">直接结算</button>
+          </div>
+        </div>
+        <div id="replay" hidden>
+          <div class="heading">
+            <label for="seek" id="mark">第 1 秒</label>
+            <button id="current" aria-pressed="true">本轮</button>
+            <button id="prior" aria-pressed="false">同夜上轮</button>
+            <button id="return">回到战报</button>
+          </div>
+          <input id="seek" type="range" min="1" max="16" value="1">
+          <p id="policy"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="levels" aria-labelledby="levels-title">
+    <div class="heading"><h2 id="levels-title">选择开服夜</h2><button class="close">返回</button></div>
+    <p>切换场次会重开本轮。已结算的战报保留在当前页面中。</p>
+    <div id="nights"></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="heading"><h2 id="guide-title">城门值守手册</h2><button class="close">返回</button></div>
+    <p id="task"></p>
+    <h3>每秒会发生什么</h3>
+    <p>城门先放行排队的人，再接待新来和重试的玩家。进到服务器的人数超过当秒容量时，争抢资源会让处理能力降到一半，向下取整。剩下的人回去重试。</p>
+    <p><b>排队候场</b>　没放行的玩家可以在门外排队，队满才重试。关闭排队后，已排队的人保留位置。</p>
+    <p><b>错峰重试</b>　默认下一秒一起重试。打开后，每人按编号和尝试次数等 2–5 秒再来。已约好的重试时间不变。</p>
+    <h3>怎样获得三颗星</h3>
+    <p>16 秒内全部进服得一星。全员进服后，重试次数和资源消耗各达标再得一星。容量越大，每秒耗费的晶石越多。每秒处理 6、10、14、18 人，四档分别消耗 1、2、3、4 颗。</p>
+    <p>随时暂停调节，下一秒生效。「走 1 秒」可逐步操作。「直接结算」会按当前配置跑完余下的时间。点选战报柱形图后，进入「现场回放」可在同一秒切换两轮。</p>
+    <p class="fine">本地模拟使用固定玩家顺序与简化的过载规则。平均用时从首次抵达算到成功进服，包含处理的那一秒，只统计已进服的人。</p>
+  </dialog>
+  <dialog id="report" aria-labelledby="report-title">
+    <div class="heading"><h2 id="report-title">开服战报</h2><button class="close">看城门</button></div>
+    <div class="award"><span id="grade"></span><b id="outcome"></b></div>
+    <p id="diagnosis"></p>
+    <table>
+      <thead><tr><th>开服战报</th><th>本轮</th><th>同夜上轮</th></tr></thead>
+      <tbody id="figures"></tbody>
+    </table>
+    <div class="heading replay-heading"><h3>每秒进服人数 <small>红色为过载</small></h3><button id="watch">现场回放</button></div>
+    <div id="bars" role="group" aria-label="点选秒数查看当时的配置"></div>
+    <p id="detail" role="status"></p>
+    <div class="end-actions"><button id="repeat" class="primary">再试一次</button><button id="nextNight">下一夜</button></div>
+  </dialog>
+</body>
+</html>

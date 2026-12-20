@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 01 · 宝箱为什么不能整理？ · 阿猫 个人站</title>
+<meta name="description" content="宝箱整理会报错，个人背包却正常。试试三种处理方案，检查客户端和服务端各做了什么。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="案例 01 · 宝箱为什么不能整理？ · 阿猫 个人站">
+<meta property="og:description" content="宝箱整理会报错，个人背包却正常。试试三种处理方案，检查客户端和服务端各做了什么。">
+<meta property="og:url" content="https://7uy1xcat919.github.io/site/case-01.html">
+<meta property="og:image" content="https://7uy1xcat919.github.io/og.png">
+<meta property="og:image:alt" content="阿猫的个人站 · 游戏后端互动案例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+<link rel="stylesheet" href="./experiment.css">
+<link rel="stylesheet" href="./containers.css">
+<link rel="stylesheet" href="./paper.css">
+<script defer src="../src/experiment-journal.js"></script>
+<script defer src="./containers.js"></script>
+<script src="./play.js"></script>
+</head>
+<body>
+
+<main class="wrap case-page">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">案例 01</span>
+  </div>
+
+  <h1 class="title--plain">宝箱为什么不能整理？</h1>
+
+  <p class="meta">游戏后端 · 2026 <a href="#story" class="skip-experiment">直接读完整案例 ↓</a></p>
+
+  <p class="lede">策划给我提了个问题。地图宝箱点「整理」就报错，换成个人背包却能正常整理。同一个按钮，两种结果，你会从哪里查起？</p>
+
+  <section class="experiment" id="containers" aria-labelledby="container-title" hidden>
+    <div class="experiment-head">
+      <h2 id="container-title">
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M2 1h10v2h2v2h2v14H2zm2 2v14h10V7h-4V3zm2 6h6v2H6zm0 4h5v2H6z"/>
+        </svg>
+        策划反馈 <span>#001</span>
+      </h2>
+      <button type="button" id="reset-containers">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 10a8.5 8.5 0 1 1 .5 6M4 4v6h6"/>
+        </svg>重置
+      </button>
+    </div>
+
+    <p class="issue">整理宝箱报错，背包正常。<b>怎么修？</b></p>
+    <div class="container-pair choices" role="radiogroup" aria-label="选择要整理的容器">
+      <label>
+        <input type="radio" name="container" value="chest" checked>
+        <svg class="object" viewBox="0 0 112 88" aria-hidden="true">
+          <g stroke="#10191d" stroke-width="2" stroke-linejoin="round">
+            <path fill="#77482f" d="m12 39 59 7 28-9v31L69 80 12 69Z"/>
+            <path fill="#ac633b" d="m12 39 58 8v33L12 69Z"/>
+            <path fill="none" stroke="#653b2b" d="m12 51 58 9 29-10M12 60l58 10 29-11"/>
+            <path fill="#553627" d="M12 39V28Q12 16 26 13l18-5 42 5q13 2 13 18v6l-29 11Z"/>
+            <path fill="#c77742" d="M12 39V28Q12 16 26 13l18-5 42 5Q70 13 70 34v14Z"/>
+            <path fill="none" stroke="#7d452c" d="m13 25 57 7m-51-16 56 6"/>
+            <path fill="#9a734d" d="M12 39v-6l58 8 29-10v6L70 48Zm0 30v-6l58 10 29-11v6L70 80Z"/>
+            <path fill="#e9ae62" d="M17 70V29q0-15 17-19l8-2Q25 16 25 30v42Zm39 7V34q0-19 19-23l10 2Q65 18 65 35v44Z"/>
+            <path fill="#f1bf73" d="m33 35 16 2v14l-8 5-8-7Z"/>
+            <path fill="#493123" d="m39 48 1-4a2 2 0 1 1 2 0l1 4Z"/>
+          </g>
+          <path fill="none" stroke="#ffe2a1" stroke-width="2" d="M19 30q0-11 9-15m30 20q0-11 9-17m-32 20 12 1"/>
+          <path stroke="#533e2b" stroke-width="3" stroke-linecap="round" d="M21 37h0m0 27h0m39-21h0m0 28h0"/>
+        </svg>
+        <span><b>地图宝箱</b>无主人</span>
+      </label>
+      <label>
+        <input type="radio" name="container" value="pack">
+        <svg class="object" viewBox="0 0 112 88" aria-hidden="true">
+          <g stroke="#10191d" stroke-width="2" stroke-linejoin="round">
+            <path fill="none" stroke="#b48657" stroke-width="5" d="M46 19Q44 4 57 6q11 1 9 13"/>
+            <path fill="#425955" d="M23 69V34Q23 9 52 12l18 3q15 2 15 24v27q0 9-11 12L57 82Z"/>
+            <path fill="#7e9a8b" d="M23 70V33Q22 11 45 13l12 2q16 2 16 24v31q0 14-15 12l-26-4q-9-1-9-8Z"/>
+            <path fill="#59766d" d="m74 49 15-5 1 23-16 6ZM29 54l35 5v19l-35-6Z"/>
+            <path fill="#9db2a1" d="m28 53 37 5v6l-37-5Zm46-4 15-5v7l-15 5Z"/>
+            <path fill="#8fa9a0" d="M21 28Q24 11 42 13l15 2q16 2 17 19l-3 11-25 5-25-13Z"/>
+            <path fill="#af7747" d="m31 17 7-3v39l-7-1Zm24-2 7 1v41l-7-1Z"/>
+            <path fill="#dbb270" d="m29 36 11 1v8l-11-1Zm24 3 11 1v8l-11-1Z"/>
+          </g>
+          <path stroke="#d0e0cb" stroke-width="2" fill="none" d="M24 29q1-6 6-9m10-4 12 1M31 56l32 4"/>
+        </svg>
+        <span><b>个人背包</b>有主人</span>
+      </label>
+    </div>
+
+    <fieldset class="policies">
+      <legend class="visually-hidden">选择处理方案</legend>
+      <div>
+        <label><input type="radio" name="policy" value="original" checked><span>原版</span></label>
+        <label><input type="radio" name="policy" value="relax"><span>放宽校验</span></label>
+        <label><input type="radio" name="policy" value="disable"><span>禁用按钮</span></label>
+      </div>
+    </fieldset>
+    <p id="policy-note"></p>
+
+    <div class="container-pair comparison" data-policy="original">
+      <div id="before">
+        <h3 id="before-title">原版</h3>
+        <div class="slots" role="img"></div>
+        <button class="sort" type="button" aria-labelledby="before-title before-action"><span id="before-action"></span></button>
+        <dl>
+          <div><dt>客户端</dt><dd class="client"></dd></div>
+          <div><dt>服务端</dt><dd class="server"></dd></div>
+          <div><dt>请求次数</dt><dd class="count"></dd></div>
+        </dl>
+      </div>
+      <div id="after" hidden>
+        <h3 id="after-title">所选方案</h3>
+        <div class="slots" role="img"></div>
+        <button class="sort" type="button" aria-labelledby="after-title after-action" aria-describedby="trace">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+          </svg><span id="after-action"></span>
+        </button>
+        <dl>
+          <div><dt>客户端</dt><dd class="client"></dd></div>
+          <div><dt>服务端</dt><dd class="server"></dd></div>
+          <div><dt>请求次数</dt><dd class="count"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="request-action">
+      <button type="button" id="direct-sort" aria-controls="trace">绕过按钮，直接请求</button>
+      <p id="trace" role="status"></p>
+    </div>
+    <div class="verification">
+      <button type="button" id="probe" aria-controls="verdict">验证这套方案</button>
+      <span>宝箱不许整理，背包要能用。验证不计入请求次数。</span>
+    </div>
+    <div id="verdict" role="status"></div>
+    <details id="reflection" class="reflection">
+      <summary>阿猫最后怎么选？</summary>
+      <p>我和策划确认过，公共宝箱本来就不允许整理。所以我保留了服务端的校验，只让客户端在无主容器上禁用按钮。这样玩家点不到无效操作，背包也照常能用。</p>
+      <p>试试分别验证「放宽校验」和「禁用按钮」。如果有人直接向服务端发送整理请求，哪种改法还能守住这条规则？</p>
+    </details>
+  </section>
+
+  <section id="story">
+    <h2><span class="n">01</span>发生了什么</h2>
+    <p>
+      顺着操作往下查，请求发出去了，是服务端把它拦下来的。
+      拦截不是报错，是一条规则在正常生效——这时问题从「修 bug」变成了「这条规则对不对」。
+    </p>
+    <p>
+      根因：服务端只允许<b>有主人的容器</b>被打开，而宝箱是地图上的公共物件，没有主人。
+      规则没有误伤，它拦的正是它该拦的东西。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>我怎么判断</h2>
+    <p>
+      让野生容器也能打开，改一行判断就行，五分钟后策划就能继续测。但它会留下一个
+      <b>无主容器也能被打开</b>的口子，以后会被别的需求用到，而没人记得它当初只是为了
+      让一个按钮不报错。
+    </p>
+    <p>
+      所以我先去确认了一句话：宝箱是不是本来就不该能整理。答案是「是」。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>最后怎么改</h2>
+    <p>
+      不该能整理的东西，按钮就不该给出「可以整理」的样子。
+      改法是<b>在客户端也加一道拦截</b>，服务端那条规则一个字没动，
+      玩家体验从「点了报错」变成「本来就不能点」。
+    </p>
+  </section>
+
+  <div class="quote">
+    最省的办法不是修它，是证明它不是问题——然后再把请求挡在最前面。
+  </div>
+
+  <div class="back">
+    <a href="./index.html#case-01">回工作台试玩</a>
+    <a href="./about.html">关于阿猫</a>
+  </div>
+
+</main>
+
+<template id="sort-replay">
+  <div class="sort-replay">
+    <div class="replay-head">
+      <h2 id="replay-title"></h2>
+      <span>不改写原日志</span>
+    </div>
+    <div class="replay-source">
+      <i aria-hidden="true"></i>
+      <p><b></b><span></span></p>
+    </div>
+    <fieldset class="policies replay-choices">
+      <legend>换个方案</legend>
+      <div></div>
+    </fieldset>
+    <div class="container-pair trials">
+      <div id="recorded">
+        <h3>上次<span></span></h3>
+        <div class="slots" role="img"></div>
+        <p class="occupancy"></p>
+        <p class="outcome"></p>
+      </div>
+      <div id="retry">
+        <h3>这次<span></span></h3>
+        <div class="slots" role="img"></div>
+        <p class="occupancy"></p>
+        <p class="outcome"></p>
+      </div>
+    </div>
+    <button type="button" id="replay-run" aria-controls="retry replay-note"></button>
+    <p id="replay-note" role="status" aria-atomic="true"></p>
+    <div class="replay-foot">
+      <a target="_top">← 返回日志</a>
+      <button type="button" id="exit-replay">退出复现</button>
+    </div>
+  </div>
+</template>
+</body>
+</html>

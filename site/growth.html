@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#142532">
+ <title>冒险者成长之路 · 阿猫的游戏策划实验室</title>
+ <meta name="description" content="为冒险猫安排沿途战利品。换一换经验、鱼干与双击的掉落顺序，沿着同一条山路挑战狮王。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./growth.css">
+ <script defer src="./design-log.js"></script>
+ <script defer src="./growth-engine.js"></script>
+ <script defer src="./growth-scene.js"></script>
+ <script defer src="./growth.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" alt="" width="28" height="27">冒险者成长之路</h1>
+ <nav aria-label="山路"><button id="levels" aria-haspopup="dialog">选关</button><button id="help" aria-haspopup="dialog">玩法</button><a id="home" href="./index.html#v-hero">回首页</a></nav>
+</header>
+<main hidden>
+ <section id="field" aria-labelledby="title">
+  <div class="row" id="hud"><h2 id="title"></h2><b id="rank"></b><b id="hp"></b><b id="atk"></b><b id="xp"></b></div>
+  <canvas id="trail" width="400" height="148" aria-hidden="true"></canvas>
+ </section>
+ <section id="desk" aria-label="安排战利品">
+  <div id="board" role="group" aria-label="点两格交换战利品"></div>
+  <div class="row" id="advice">
+   <div role="status" aria-atomic="true"><h2 id="head"></h2><p id="tip"></p></div>
+   <button id="hint" aria-haspopup="dialog">提示</button>
+  </div>
+  <div id="controls">
+   <button id="reset">重置</button><button id="run">出发 ▶</button>
+   <button id="next" hidden>下一关 ▶</button><button id="compare" aria-haspopup="dialog">对比</button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 帮阿猫规划成长路线。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

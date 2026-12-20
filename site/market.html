@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#352433">
+  <title>双人交易所 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="只有最后一把霜月剑，两人同时抢购。拖动请求、逐步回放，试试看怎样防住超卖和重复扣款。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./market.css">
+  <script defer src="./market-engine.js"></script>
+  <script defer src="./market-scene.js"></script>
+  <script defer src="./market.js"></script>
+  <script defer src="./town-return.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="./pixels/paw.png" width="34" height="32" alt="">双人交易所</h1>
+    <nav aria-label="交易所导航">
+      <button id="help" aria-haspopup="dialog">玩法说明</button>
+      <a href="./index.html#v-hero" id="home">回首页</a>
+    </nav>
+  </header>
+  <main>
+    <section id="market" aria-label="霜月剑摊位">
+      <canvas id="town" aria-hidden="true"></canvas>
+      <canvas id="actors" aria-hidden="true"></canvas>
+      <div id="rabbit" class="buyer">
+        <b>棉花兔</b>
+        <div><i class="sprite coin" aria-hidden="true"></i><span class="sr">金币</span><strong>100</strong><i class="sprite sword" aria-hidden="true"></i><span class="sr">霜月剑</span><strong>0</strong></div>
+        <small>准备抢购</small>
+      </div>
+      <div id="penguin" class="buyer">
+        <b>豆豆企鹅</b>
+        <div><i class="sprite coin" aria-hidden="true"></i><span class="sr">金币</span><strong>100</strong><i class="sprite sword" aria-hidden="true"></i><span class="sr">霜月剑</span><strong>0</strong></div>
+        <small>准备抢购</small>
+      </div>
+      <div id="board"><b>霜月剑</b><i class="sprite coin" aria-hidden="true"></i>30<span class="sr">金币</span><strong>库存 <span id="stock">1</span></strong></div>
+    </section>
+    <section id="bench" aria-labelledby="bench-title">
+      <div class="inner">
+        <div class="topline">
+          <h2 id="bench-title">交易时间线</h2>
+          <span class="guide">拖动换序，点按跳步</span>
+          <button id="undo" disabled>撤销</button>
+          <button id="reset">重置</button>
+        </div>
+        <div id="track" role="group" aria-label="执行顺序。拖动卡片，或聚焦后用左右方向键换序。"></div>
+        <label class="sr" for="scrub">回放到第几步</label>
+        <input id="scrub" type="range" min="0" max="6" step="1" value="0">
+        <div class="replay">
+          <div class="buttons">
+            <button id="prev" aria-label="上一步"><i></i></button>
+            <button id="play">播放</button>
+            <button id="next" aria-label="下一步"><i></i></button>
+          </div>
+          <div class="event">
+            <span id="counter">0 / 6</span>
+            <div id="story" role="status" aria-atomic="true"><noscript>启用 JavaScript 即可离线体验交易回放。</noscript></div>
+          </div>
+        </div>
+        <div class="options">
+          <div class="checks">
+            <label><input type="checkbox" id="retry">模拟扣款重试</label>
+            <label><input type="checkbox" id="reserve">先占库存</label>
+            <label><input type="checkbox" id="dedupe">同单去重</label>
+          </div>
+          <button id="solve" aria-haspopup="dialog">验算全部 20 种顺序</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <div class="line"><h2 id="manual-title">交易所玩法</h2><button class="close">返回</button></div>
+    <p>两位买家各带 100 金币，摊位仅有一把价值 30 金币的剑。目标是只发一把剑，拿剑的人恰好付 30，另一位不扣钱。</p>
+    <h3>调顺序，再回放</h3>
+    <p>拖动卡片，或用左右方向键移动焦点所在的卡片。可以越过另一人的步骤，自己的步骤要按顺序走。在「验算全部」里也能点选任意顺序。</p>
+    <p>点卡片跳到这步结束，拖进度条可以倒回。改规则时保留当前进度，按新规则从头推算到同一步。</p>
+    <h3>三项实验</h3>
+    <p><b>模拟扣款重试</b>　棉花兔付款成功后收不到回执，会带上原单号再试一次。没抢到时跳过付款和重试。</p>
+    <p><b>先占库存</b>　默认先查数量，发货时才减库存。勾选后，查询和预留在同一步完成，发货时使用预留的剑。</p>
+    <p><b>同单去重</b>　收银台记住已付款的单号，重试直接返回原结果。</p>
+    <p class="fine">这是本地模拟。每一步都不可分割，只考虑图中的两笔订单和一次可选重试，不模拟交易取消、余额不足或服务崩溃。</p>
+  </dialog>
+  <dialog id="audit" aria-labelledby="audit-title">
+    <div class="line"><h2 id="audit-title">全部交易顺序</h2><button class="close">返回</button></div>
+    <p id="totals"></p>
+    <p id="lesson"></p>
+    <div class="line filters"><span>点一行载入回放</span><label><input id="bad" type="checkbox">只看异常</label></div>
+    <div id="sequences"></div>
+  </dialog>
+</body>
+</html>

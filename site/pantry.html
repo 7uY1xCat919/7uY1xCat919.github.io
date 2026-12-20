@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#392536">
+  <title>缓存雪崩食堂 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="指挥三只猫厨师，预热餐台、错开过期时间、合并同款订单。看看能不能用三口锅扛住晚高峰。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./pantry.css">
+  <script defer src="./pantry-engine.js"></script>
+  <script defer src="./pantry-scene.js"></script>
+  <script defer src="./pantry.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" width="30" height="28" alt="">缓存雪崩食堂</h1>
+  <nav aria-label="食堂导航">
+    <button id="menu" aria-haspopup="dialog">换班</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<p id="loading">正在准备开店，请启用 JavaScript。</p>
+<main hidden>
+  <div class="shift"><h2 id="name"></h2><span id="wave"></span><button id="log" aria-haspopup="dialog">账单</button></div>
+  <div id="kitchen">
+    <canvas id="cafe" width="348" height="119" aria-hidden="true"></canvas>
+    <div id="stalls" role="group" aria-label="每轮可选一个餐台，再点一次取消"></div>
+  </div>
+  <section id="board" aria-label="开锅计划">
+    <div id="load"><b id="count"></b><span id="pots" aria-hidden="true"><i></i><i></i><i></i></span><span id="total"></span></div>
+    <div id="talk" role="status"><button id="hint" aria-expanded="false" aria-controls="clue">提示</button><b id="message"></b><p id="detail"></p><p id="clue"></p><button id="rescue" hidden>回到关键轮</button></div>
+    <div id="controls">
+      <button id="undo">退一轮</button>
+      <button id="serve">开锅</button>
+      <button id="reset">重来</button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="caption">
+  <div class="top"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

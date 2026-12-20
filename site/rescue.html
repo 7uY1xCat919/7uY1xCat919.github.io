@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#112942">
+  <title>掉线救援船 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="驾着阿猫的救援船重连战场，捞起漂流的战报，追上服务器的最新进度。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./rescue.css">
+  <script defer src="./rescue-engine.js"></script>
+  <script defer src="./rescue-scene.js"></script>
+  <script defer src="./rescue.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" width="28" height="27" alt="">掉线救援船</h1>
+  <nav aria-label="救援船导航">
+    <button id="levels" aria-haspopup="dialog">选关</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<main hidden>
+  <section id="water" aria-labelledby="title">
+    <canvas id="sea" width="360" height="122" aria-hidden="true"></canvas>
+    <div class="row" id="status"><h2 id="title"></h2><strong id="waves"></strong></div>
+    <div id="gauges">
+      <div>船上已收<b id="ack"></b></div>
+      <div>服务器保留<b id="range"></b></div>
+      <div>角色血量<b id="hp"></b></div>
+    </div>
+  </section>
+  <section id="work" aria-labelledby="job">
+    <div class="row"><h3 id="job"></h3><span id="stash"></span></div>
+    <div id="actions"></div>
+  </section>
+  <div class="row" id="report">
+    <div role="status" aria-atomic="true"><strong id="head"></strong><p id="note"></p></div>
+    <button id="hint" aria-haspopup="dialog">提示</button>
+  </div>
+  <footer>
+    <button id="undo">撤销</button><button id="reset">重来</button>
+    <button id="log" aria-haspopup="dialog">航海日志</button><button id="next">下一关 ▶</button>
+  </footer>
+</main>
+<noscript>请启用 JavaScript 登上救援船。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#24182d">
+ <title>连招训练场 · 阿猫的客户端实验室</title>
+ <meta name="description" content="操控阿猫在夕阳道场接上轻击与重击。把同一段按键交给两套输入缓冲和动作取消规则，看看何时会断招。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./combo.css">
+ <script defer src="./combo-engine.js"></script>
+ <script defer src="./combo-scene.js"></script>
+ <script defer src="./combo.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" alt="" width="29" height="28">连招训练场</h1>
+ <nav aria-label="道场">
+  <button id="levels" aria-haspopup="dialog">选关</button>
+  <button id="help" aria-haspopup="dialog">玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<main hidden>
+ <section id="stage" aria-label="夕阳道场">
+  <canvas id="dojo" width="384" height="146" aria-hidden="true"></canvas>
+  <div class="row" id="hud"><h2 id="title"></h2><span id="goal"></span></div>
+  <span id="hits"></span>
+ </section>
+ <section id="desk" aria-label="训练控制">
+  <div class="row" id="route"><div id="sequence" aria-label="出招顺序"></div><button id="hint" aria-haspopup="dialog">提示</button></div>
+  <div id="rhythm">
+   <div id="track" aria-hidden="true">
+    <div id="yellow"></div><div id="cyan"></div><div id="green"></div><i id="needle"></i>
+   </div>
+   <div class="row" id="legend"><span>黄 · 暂存</span><span>青 · 取消</span><span>绿 · 接招</span></div>
+  </div>
+  <div id="feedback" role="status"><b id="head"></b><span id="tip"></span></div>
+  <div id="pad">
+    <button id="light" aria-keyshortcuts="J"><kbd>J</kbd> 轻击</button>
+    <button id="heavy" aria-keyshortcuts="K"><kbd>K</kbd> 重击</button>
+  </div>
+  <div id="toggles">
+    <button id="buffer" aria-pressed="true">输入缓冲</button>
+    <button id="cancel" aria-pressed="true">动作取消</button>
+    <button id="slow" aria-pressed="false">半速练习</button>
+  </div>
+  <div id="actions">
+   <button id="reset" aria-keyshortcuts="R">重练</button>
+   <button id="replay" aria-haspopup="dialog" disabled>实录对照</button>
+   <button id="next" hidden>下一关 ▶</button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 开始训练。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+ <section id="compare" aria-label="同一段按键，两套规则" hidden>
+  <p id="tape"></p>
+  <div class="pair">
+   <article><h3>实录 <span id="baseRules"></span></h3><canvas id="original" width="384" height="146" aria-hidden="true"></canvas><p id="baseResult"></p></article>
+   <article><h3>对照 <span id="altRules"></span></h3><canvas id="alternative" width="384" height="146" aria-hidden="true"></canvas><p id="altResult"></p></article>
+  </div>
+  <div id="playback"><i></i></div>
+  <div id="options">
+   <button id="testBuffer" aria-pressed="true">对照缓冲</button>
+   <button id="testCancel" aria-pressed="true">对照取消</button>
+   <button id="again">重放 ▶</button>
+  </div>
+ </section>
+</dialog>
+</body>
+</html>

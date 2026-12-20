@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241e39">
+  <title>阿猫值班室 · 夜班工单</title>
+  <meta name="description" content="在阿猫的像素值班室接手三个虚构的游戏故障。查日志，找回道具，再让服务器重试一次。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./shift.css">
+  <script defer src="./shift-engine.js"></script>
+  <script defer src="./shift-room.js"></script>
+  <script defer src="./shift.js"></script>
+  <script defer src="./town-return.js"></script>
+</head>
+<body data-phase="intro">
+  <header>
+    <h1><img src="./pixels/paw.png" width="34" height="32" alt="">阿猫值班室</h1>
+    <nav aria-label="值班导航">
+      <button id="book" aria-haspopup="dialog">值班簿 <span id="score">0/3</span></button>
+      <a href="./index.html#v-hero" id="home">回首页</a>
+    </nav>
+  </header>
+  <main>
+    <canvas id="room" aria-hidden="true"></canvas>
+    <div id="status" role="status"></div>
+    <div class="desk">
+      <article id="paper" aria-labelledby="title">
+        <h2 id="title">夜班工单</h2>
+        <noscript>这是一个离线推理游戏。请启用 JavaScript 以接手工单。</noscript>
+      </article>
+    </div>
+  </main>
+  <dialog id="list" aria-labelledby="list-title">
+    <div class="line"><h2 id="list-title">夜班值班簿</h2><button id="back">返回</button></div>
+    <p id="summary"></p>
+    <div id="tickets"></div>
+    <small id="storage"></small>
+  </dialog>
+</body>
+</html>

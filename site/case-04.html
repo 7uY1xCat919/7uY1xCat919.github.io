@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模拟实验 04 · 领取超时了，再点一次呢？ · 阿猫个人站</title>
+<meta name="description" content="用两只模拟背包试试领取超时、重试和新奖励。看懂同一笔奖励怎样只发一次。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="模拟实验 04 · 领取超时了，再点一次呢？ · 阿猫个人站">
+<meta property="og:description" content="同样显示领取超时，金币到底发出去了吗？试着让请求或回执丢失，再对照两只背包。">
+<meta property="og:url" content="https://7uy1xcat919.github.io/site/case-04.html">
+<meta property="og:image" content="https://7uy1xcat919.github.io/og.png">
+<meta property="og:image:alt" content="阿猫的个人站 · 游戏后端互动实验">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="./pixels/paw.png">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+<link rel="stylesheet" href="./experiment.css">
+<link rel="stylesheet" href="./rewards.css">
+<link rel="stylesheet" href="./paper.css">
+<script defer src="../src/experiment-journal.js"></script>
+<script defer src="./rewards.js"></script>
+<script src="./play.js"></script>
+</head>
+<body>
+<main class="wrap case-page">
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">模拟实验 04</span>
+  </div>
+  <h1 class="title--plain">领取超时了，再点一次呢？</h1>
+  <p class="meta">游戏后端 · 模拟实验 <a href="#story" class="skip-experiment">直接读原理 ↓</a></p>
+  <p class="lede">通关奖励是 100 金币。你点了领取，屏幕上只显示「超时」。这时背包里有多少钱？再点一次呢？</p>
+
+  <section class="experiment" id="rewards" aria-labelledby="reward-title" hidden>
+    <div class="experiment-head">
+      <h2 id="reward-title">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M3 1h5v2h2V1h5v2h-2v2h4v5H1V5h4V3H3zm5 6v1h2V7zM2 11h6v6H2zm8 0h6v6h-6z" fill-rule="evenodd"/>
+        </svg>
+        模拟实验 <span>#004</span>
+      </h2>
+      <button type="button" id="new-reward" disabled>＋ 新奖励</button>
+      <button type="button" id="reward-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 10a8.5 8.5 0 1 1 .5 6M4 4v6h6"/>
+        </svg>重置
+      </button>
+    </div>
+    <p class="issue">领取超时，<b>再点一次会多领吗？</b></p>
+    <fieldset class="policies" id="network">
+      <legend>下一次领取</legend>
+      <div>
+        <label><input type="radio" name="network" value="request" id="drop-request"><span>请求丢失</span></label>
+        <label><input type="radio" name="network" value="reply" id="drop-reply" checked><span>回执丢失</span></label>
+        <label><input type="radio" name="network" value="ok" id="deliver"><span>正常送达</span></label>
+      </div>
+    </fieldset>
+    <div class="reward-ticket">
+      <i class="parcel" aria-hidden="true"></i>
+      <div class="order">
+        <select id="reward-id" aria-label="切换奖励单"></select>
+        <span>通关奖励 · 100 金币</span>
+      </div>
+      <button type="button" id="claim">领取奖励</button>
+    </div>
+    <div id="reward-result" role="status" aria-atomic="true">
+      <p class="receipt"><b>客户端</b><span id="response"></span></p>
+      <ol id="request-path" aria-label="最近一次领取的过程">
+        <li>发出请求</li>
+        <li>处理奖励</li>
+        <li>返回回执</li>
+      </ol>
+      <div class="wallets">
+        <div id="ordinary">
+          <h3>每次请求都发</h3>
+          <div class="purse"><i aria-hidden="true"></i><strong>0</strong> 金币</div>
+          <span class="change"></span>
+        </div>
+        <div id="once">
+          <h3>同一单只发一次</h3>
+          <div class="purse"><i aria-hidden="true"></i><strong>0</strong> 金币</div>
+          <span class="change"></span>
+        </div>
+      </div>
+      <p id="reward-note"></p>
+    </div>
+    <details id="reward-history" hidden>
+      <summary>请求记录 <span id="request-count"></span></summary>
+      <table>
+        <caption>最近 6 次请求，最新一笔在上方。两列数字是本次实际增加的金币。</caption>
+        <thead><tr><th scope="col">请求</th><th scope="col">单号</th><th scope="col">每次发</th><th scope="col">按单发</th><th scope="col">网络</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+    <details class="reflection">
+      <summary>为什么要看奖励单号？</summary>
+      <p>一次通关只产生一张奖励单。重试时沿用原单号。如果上次请求没到，服务端这次才会发奖。如果已经有了成功记录，补一份回执就够了。</p>
+      <p>试试领完第二笔，再切回第一张单。即使中间隔了别的请求，第一笔也只能到账一次。</p>
+    </details>
+  </section>
+
+  <section id="story">
+    <h2><span class="n">01</span>同一次超时，两种可能</h2>
+    <p>玩家只看见「领取超时」。可能是请求没到服务端，也可能是服务端已经发奖，回执却没送达。只看这一行提示，客户端分不清是哪一种。</p>
+    <p>用一张新单试「请求丢失」。服务端没收到请求，两只背包都没变。重试时请求终于送到，两边才各加 100 金币。</p>
+    <p>再用一张新单试「回执丢失」。服务端已经发了金币，玩家却看到相同的超时提示。实验里的两只背包显示服务端的实际余额，玩家这时还不知道结果。</p>
+  </section>
+  <section>
+    <h2><span class="n">02</span>一次通关可以有好几次请求</h2>
+    <p>以回执丢失为例。玩家通关，获得奖励单 <b>#001</b>。第一次请求让金币从 0 变成 100。玩家重试时，请求编号变了，手里的奖励单还是 #001。</p>
+    <p>如果每次请求都发奖，余额就会变成 200。按单号记录领取结果，第二次就能直接返回第一笔的成功回执，余额保持在 100。多次提交同一笔操作，最终效果和执行一次相同，这就是这里的<b>幂等性</b>。</p>
+  </section>
+  <section>
+    <h2><span class="n">03</span>下一笔还能正常领吗？</h2>
+    <p>下一次通关又奖励 100 金币。只看玩家和金额，可能误把它当作重试。给这次通关分配新单号 <b>#002</b>，第二笔就能独立入账。</p>
+    <p>在真实系统里，服务端还要核对领取资格和奖励内容。如果余额与领取记录存放在同一数据库，可以让它们在同一事务中写入，并为同一玩家的奖励单设置唯一约束，避免两个同时到达的请求各发一份。</p>
+    <p>这个示例只模拟一位玩家，按点击顺序在本页内存里处理请求。刷新会清空记录，没有连接实际游戏或账户。</p>
+  </section>
+  <div class="back">
+    <a href="./index.html#case-04">回工作台试玩</a>
+    <a href="./about.html">关于阿猫</a>
+  </div>
+</main>
+<template id="reward-replay">
+  <div class="reward-replay">
+    <div class="replay-head">
+      <h2 id="replay-title"></h2>
+      <span>不改写原日志</span>
+    </div>
+    <div class="reward-ticket">
+      <i class="parcel" aria-hidden="true"></i>
+      <div class="order"><b></b><span></span></div>
+    </div>
+    <table class="timeout-board" aria-label="两种超时下的客户端提示和背包余额，单位为金币">
+      <thead>
+        <tr><th scope="col" class="round"></th><th scope="col">请求丢失</th><th scope="col">回执丢失</th></tr>
+      </thead>
+      <tbody>
+        <tr class="client-row"><th scope="row">客户端</th><td></td><td></td></tr>
+        <tr class="amounts per-request">
+          <th scope="row"><i aria-hidden="true"></i>每次请求都发</th>
+          <td><span></span><strong></strong></td><td><span></span><strong></strong></td>
+        </tr>
+        <tr class="amounts per-order">
+          <th scope="row"><i aria-hidden="true"></i>一单只发一次</th>
+          <td><span></span><strong></strong></td><td><span></span><strong></strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" id="replay-run" aria-controls="replay-note"></button>
+    <p id="replay-note" role="status" aria-atomic="true"></p>
+    <div class="replay-foot">
+      <a target="_top">← 返回日志</a>
+      <button id="restart-replay" type="button">回到起点</button>
+      <button id="exit-replay" type="button">退出复现</button>
+    </div>
+  </div>
+</template>
+</body>
+</html>

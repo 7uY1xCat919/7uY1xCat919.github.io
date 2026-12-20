@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>海风邮局 · 阿猫的个人站</title>
+<meta name="description" content="和阿猫一起开船送信。穿过六片海域，避开逆流，算准潮汐，找出一条最短邮路。">
+<meta name="theme-color" content="#78c8f6">
+<link rel="icon" href="./pixels/paw.png">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./post.css">
+<script defer src="./post-routes.js"></script>
+<script defer src="./post-sea.js"></script>
+<script defer src="./post.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <header>
+    <h1><i class="icon letter" aria-hidden="true"></i>海风邮局</h1>
+    <nav aria-label="邮局导航">
+      <a href="./island.html" class="workshop-entry" aria-label="造岛工坊"><span>造岛</span>工坊</a>
+      <button id="levels" hidden>选关</button>
+      <button id="rules" hidden>玩法</button>
+      <a href="./index.html#v-hero" class="home"><img src="./pixels/paw.png" width="20" height="19" alt="">回首页</a>
+    </nav>
+  </header>
+  <section id="voyage" hidden aria-labelledby="title">
+    <h2 id="title"><span id="number"></span><span id="name"></span><span hidden id="tide"></span></h2>
+    <div id="water">
+      <div id="map" role="group" aria-label="海图，方向键选择相邻岛屿，回车靠岸">
+        <canvas id="lines" aria-hidden="true"></canvas>
+        <div id="ports"></div>
+        <i id="boat" class="art" aria-hidden="true"></i>
+      </div>
+    </div>
+    <footer>
+      <div id="speech"><p id="status"></p></div>
+      <div id="dock">
+        <div class="stats">
+          <span><i class="icon letter" aria-hidden="true"></i>已送 <b id="mail"></b></span>
+          <span>航程 <b id="steps"></b> 步</span>
+          <button id="list">航线表</button>
+        </div>
+        <div class="actions">
+          <button id="undo" aria-keyshortcuts="z"><i class="undo" aria-hidden="true"></i>撤回</button>
+          <button id="restart"><i class="reset" aria-hidden="true"></i>重来</button>
+          <button id="hint" aria-pressed="false"><i class="scope" aria-hidden="true"></i>探路</button>
+        </div>
+      </div>
+    </footer>
+    <p class="sr" role="status" id="live"></p>
+  </section>
+  <p id="fallback">阿猫正准备出航。互动海图需要启用脚本，送完所有信才能停靠灯塔。<a href="./index.html#v-work">回工作台</a></p>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="paper">
+    <div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭，返回海图"></button></div>
+    <div id="content"></div>
+  </div>
+</dialog>
+<img id="sheet" src="./pixels/sea-post.png" width="256" height="168" hidden alt="">
+</body>
+</html>

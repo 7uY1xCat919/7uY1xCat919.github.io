@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15182d">
+  <title>迷雾矿洞 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="在晶矿深处派出两支猫猫矿队，给矿证续期、安排接管，守住只交付一次的矿井闸门。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./mine.css">
+  <script defer src="./mine-engine.js"></script>
+  <script defer src="./mine-scene.js"></script>
+  <script defer src="./mine.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">迷雾矿洞</h1>
+  <nav aria-label="矿井入口">
+    <button id="levels" aria-haspopup="dialog">选关</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<main hidden>
+  <section id="field" aria-label="矿轨">
+    <canvas width="384" height="124" id="mine" aria-hidden="true"></canvas>
+    <div id="status"><h2 id="title"></h2><span id="timer"></span><span id="score"></span></div>
+  </section>
+  <section id="desk" aria-label="派车调度">
+    <p id="story"></p>
+    <div id="rails"></div>
+    <div id="gate" hidden>
+      <strong id="receipt"></strong>
+      <div><button class="gold" id="accept">确认入库</button><button id="reject">退回回执</button></div>
+    </div>
+    <div id="chat">
+      <div role="status"><strong id="head"></strong><p id="tip"></p></div>
+      <button class="mint" id="hint" aria-haspopup="dialog">提示</button>
+    </div>
+    <div id="controls">
+      <button id="undo">撤销</button>
+      <button class="gold" id="wait">前进 1 分</button>
+      <button id="log" aria-haspopup="dialog">账本</button>
+      <button id="reset">重开</button>
+    </div>
+  </section>
+</main>
+<noscript>请启用 JavaScript 调度矿车。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+  <div class="heading"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#15152e">
+  <title>跨服首领战 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="三个区服同时挑战霜角王。回放每次写入，修复血量回跳、重复扣血与尾刀归属。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./raid.css">
+  <script defer src="./raid-engine.js"></script>
+  <script defer src="./raid-scene.js"></script>
+  <script defer src="./raid.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" width="30" height="28" alt="">跨服首领战</h1>
+  <nav aria-label="战场导航">
+    <button id="choose" aria-haspopup="dialog">战役</button>
+    <button id="guide" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<p id="loading">正在准备雪原战场。请启用 JavaScript 后游玩。</p>
+<main hidden>
+  <section id="field" aria-label="雪原战况">
+    <canvas id="peak" width="404" height="166" aria-hidden="true"></canvas>
+    <div id="boss"><div>霜角王 <span><b id="hp">120</b> / 120</span></div><div id="meter"><i></i></div></div>
+    <div id="round"></div>
+    <button id="score" aria-haspopup="dialog">对账</button>
+    <div id="delta" aria-hidden="true" hidden></div>
+    <div id="teams"></div>
+  </section>
+  <section id="desk" aria-label="战斗回放">
+    <div class="row">
+      <h2>伤害记录 <b id="counter"></b></h2>
+      <div class="actions">
+        <button class="text" id="shuffle">换个顺序</button>
+        <button class="text" id="reset">还原现场</button>
+      </div>
+    </div>
+    <div id="events" role="group" aria-label="选择一招查看结算"></div>
+    <div id="report" role="status"></div>
+    <div id="rulesHead" class="row">
+      <h2>结算规则 <b id="budget"></b></h2>
+      <button id="explain" class="text" aria-haspopup="dialog">规则说明</button>
+    </div>
+    <div id="cards" role="group" aria-label="选择结算规则"></div>
+    <div id="controls">
+      <button id="prev" aria-label="后退一步">◀</button>
+      <button id="play" class="gold">播放战斗</button>
+      <button id="next" aria-label="前进一步">▶</button>
+      <button id="test">验算</button>
+    </div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <div class="row"><h2 id="heading"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>

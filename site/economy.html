@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#13293a">
+ <title>猫币经济模拟器 · 阿猫的游戏策划实验室</title>
+ <meta name="description" content="经营七天猫港鱼市。给小猫发赏金、办烟花节、调冷藏船，核对猫币流向与鱼价变化。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./economy.css">
+ <script defer src="./design-log.js"></script>
+ <script defer src="./economy-engine.js"></script>
+ <script defer src="./economy-scene.js"></script>
+ <script defer src="./economy.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" alt="" width="29" height="28">猫币经济模拟器</h1>
+ <nav aria-label="猫港鱼市">
+  <button id="levels" aria-haspopup="dialog">选关</button>
+  <button id="help" aria-haspopup="dialog">玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<main hidden>
+ <section id="market" aria-labelledby="title">
+  <canvas id="stage" width="360" height="120" aria-hidden="true"></canvas>
+  <div class="row" id="hud"><h2 id="title"></h2><strong id="day"></strong><strong id="total"></strong></div>
+  <p id="mission"></p>
+ </section>
+ <section id="desk" aria-label="每日经营">
+  <div id="week" aria-label="七日到货和活动收支，点按查看明细" role="group"></div>
+  <div class="row" id="stocks"><strong id="cash"></strong><span id="price"></span><span id="power"></span></div>
+  <div id="orders" role="group" aria-label="选择今天的行动"></div>
+  <div id="advice" class="row">
+   <div role="status" aria-atomic="true"><h2 id="head"></h2><p id="tip"></p></div>
+   <button id="hint" aria-haspopup="dialog">提示</button>
+  </div>
+  <div id="controls">
+   <button id="undo">撤销</button>
+   <button id="trade" class="gold"></button>
+   <button id="next" class="gold" hidden></button>
+   <button id="ledger" aria-haspopup="dialog">账本</button>
+   <button id="compare" aria-haspopup="dialog">对比</button>
+   <button id="reset">重开</button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 进入猫港鱼市。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

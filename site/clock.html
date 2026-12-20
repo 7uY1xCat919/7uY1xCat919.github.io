@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142d36">
+  <title>公会钟楼 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="替公会守钟，在停机后重排两座港口的活动。找回漏掉的钟声，避免重复敲钟，赶在最后的开场时刻前送达。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./clock.css">
+  <script defer src="./clock-engine.js"></script>
+  <script defer src="./clock-scene.js"></script>
+  <script defer src="./clock.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">公会钟楼</h1>
+  <nav aria-label="守钟人">
+    <button id="chapters" aria-haspopup="dialog">选关</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<main hidden>
+  <div id="tower">
+    <canvas width="384" height="108" id="village" aria-hidden="true"></canvas>
+    <div id="status">
+      <h2 id="title"></h2>
+      <span id="time"></span>
+      <button id="book" aria-haspopup="dialog">交接簿</button>
+    </div>
+  </div>
+  <div id="desk">
+    <p id="story"></p>
+    <div id="events" role="group" aria-label="按补办顺序选场次，再点一次可取下"></div>
+    <div id="rope"><span id="rule">每隔 2 分钟敲一场</span><ol id="order" aria-label="敲钟顺序"></ol></div>
+    <div id="chat">
+      <div role="status"><strong id="head"></strong><p id="tip"></p></div>
+      <button id="hint" class="accent" aria-haspopup="dialog">提示</button>
+    </div>
+    <div id="actions">
+      <button id="undo">撤销</button>
+      <button id="run" class="gold">敲钟试跑</button>
+      <button id="reset">重排</button>
+      <button id="review" aria-haspopup="dialog">复盘</button>
+    </div>
+  </div>
+</main>
+<noscript>请打开 JavaScript 才能敲钟。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+  <div class="heading"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 02 · 弓手的体力同步该写在哪？ · 阿猫 个人站</title>
+<meta name="description" content="弓手也要同步体力了。选一个改动位置，看看两种写法会怎样影响其他职业。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="案例 02 · 弓手的体力同步该写在哪？ · 阿猫 个人站">
+<meta property="og:description" content="弓手也要同步体力了。选一个改动位置，看看两种写法会怎样影响其他职业。">
+<meta property="og:url" content="https://7uy1xcat919.github.io/site/case-02.html">
+<meta property="og:image" content="https://7uy1xcat919.github.io/og.png">
+<meta property="og:image:alt" content="阿猫的个人站 · 游戏后端互动案例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+<link rel="stylesheet" href="./experiment.css">
+<link rel="stylesheet" href="./dependencies.css">
+<link rel="stylesheet" href="./paper.css">
+<script defer src="../src/experiment-journal.js"></script>
+<script defer src="./dependencies.js"></script>
+<script src="./play.js"></script>
+</head>
+<body>
+
+<main class="wrap case-page">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">案例 02</span>
+  </div>
+
+  <h1 class="title--plain">弓手的体力同步该写在哪？</h1>
+
+  <p class="meta">游戏后端 · 2026 <a href="#story" class="skip-experiment">直接读完整案例 ↓</a></p>
+
+  <p class="lede">
+    当时只有一个职业需要同步体力，我得决定谁来判断「该不该同步」。实验里再加一个弓手，
+    就能看清这次选择对下个需求的影响。职业名和体力值都是示例。
+  </p>
+
+  <section class="experiment" id="dependencies" aria-labelledby="dep-title" hidden>
+    <div class="experiment-head">
+      <h2 id="dep-title">
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M2 1h10v2h2v2h2v14H2zm2 2v14h10V7h-4V3zm2 6h6v2H6zm0 4h5v2H6z"/>
+        </svg>
+        需求变更 <span>#002</span>
+      </h2>
+      <button type="button" id="dep-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 10a8.5 8.5 0 1 1 .5 6M4 4v6h6"/>
+        </svg>重置
+      </button>
+    </div>
+    <p class="issue"><span id="dep-task">剑士已经在同步体力，弓手也要加上。</span><b>你会改哪里？</b></p>
+    <fieldset class="policies">
+      <legend class="visually-hidden">选择改动位置</legend>
+      <div>
+        <label><input type="radio" name="owner" value="central"><span>改体力基类</span></label>
+        <label><input type="radio" name="owner" value="local"><span id="role-choice">改弓手模块</span></label>
+      </div>
+    </fieldset>
+    <p id="dep-change" role="status"></p>
+    <div class="professions" role="group" aria-label="需要同步体力的职业">
+      <label>
+        <input type="checkbox" value="剑士" checked>
+        <svg viewBox="0 0 76 72" aria-hidden="true">
+          <g stroke="#141b20" stroke-width="2" stroke-linejoin="round">
+            <path fill="#a9bbbe" d="M20 41 51 9 68 5l-5 17-31 31Z"/>
+            <path fill="#64818a" d="M68 5 63 22 32 53l-6-6Z"/>
+            <path fill="#895539" d="m25 43 8 8-18 17-8-8Z"/>
+            <path fill="#e1a263" d="m11 38 5-6 7 6 14 14 6 7-6 5-9-13-5-5Z"/>
+            <path fill="#ecbd78" d="m6 57 6 1 5 6-3 5-8-3-3-6Z"/>
+            <path fill="#bf6440" d="m20 44 8-5 6 7-5 8Z"/>
+          </g>
+          <path stroke="#f3eee0" stroke-width="2.5" d="M25 40 53 11l12-3"/>
+          <path stroke="#e9c88f" stroke-width="2" d="m12 54 6 6m-2-10 6 6"/>
+        </svg>
+        <span>剑士</span>
+      </label>
+      <label>
+        <input type="checkbox" value="弓手">
+        <svg viewBox="0 0 76 72" aria-hidden="true">
+          <g stroke-linejoin="round" stroke-linecap="round">
+            <path stroke="#b5bbae" stroke-width="1.6" fill="none" d="m8 9 6 50 51 5"/>
+            <path fill="#ab6337" stroke="#211b18" stroke-width="2" d="M6 5q8 5 19 4 14-1 29 14t12 30l3 14-7-4-2-11q1-14-12-25T24 15l-12-2Z"/>
+            <path fill="none" stroke="#f3bb71" stroke-width="2.5" d="M10 9q29-2 42 16 16 16 13 36"/>
+            <path stroke="#e1cd9e" stroke-width="3" d="M10 63 62 11"/>
+            <path fill="#a4bfaf" stroke="#192321" stroke-width="1.5" d="m52 10 17-5-6 17-3-9ZM22 50l-2 11-14 7 4-7-6 1 6-13 10-3Z"/>
+            <path stroke="#506f6a" stroke-width="2" d="M9 63 23 49"/>
+            <path stroke="#673b28" stroke-width="4" d="m41 17 15 14"/>
+            <path stroke="#ebba7d" stroke-width="2" d="m44 22 3-4m2 9 3-5m1 9 4-4"/>
+          </g>
+        </svg>
+        <span>弓手</span>
+      </label>
+      <label>
+        <input type="checkbox" value="法师">
+        <svg viewBox="0 0 76 72" aria-hidden="true">
+          <g stroke="#191b20" stroke-width="1.8" stroke-linejoin="round">
+            <path fill="#965536" d="m8 62 37-40 8 8-41 37Z"/>
+            <path fill="#a7c9bf" d="M39 20 48 6l17-3 3 18-15 11Z"/>
+            <path fill="#527987" d="M39 20 56 16 65 3l3 18-15 11Z"/>
+            <path fill="#799f97" d="M39 20 56 16l-3 16Z"/>
+            <path fill="#dda065" d="m30 28 6-18 5 12 11 9 11 3-14 8-12-7Z"/>
+            <path fill="#f6c582" d="m24 40 7-7 9 8-7 7Z"/>
+          </g>
+          <path fill="none" stroke="#f6d294" stroke-width="2" d="m12 61 17-18m5-16 15 11"/>
+          <path fill="#e9ede0" d="m42 18 7-10 13-3-12 6Zm-19-7 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm37 32 1 4 5 2-5 1-1 5-2-5-4-1 4-2Z"/>
+        </svg>
+        <span>法师</span>
+      </label>
+    </div>
+    <template id="dep-graph">
+      <div class="diagram" aria-hidden="true">
+        <div class="base-node">体力基类</div>
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+          <defs>
+            <marker markerWidth="12" markerHeight="18" refX="12" refY="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+              <polygon points="0,0 12,9 0,18"/>
+            </marker>
+          </defs>
+          <path d="M100 0V12Q100 28 84 28H66Q50 28 50 44V60"/>
+          <path d="M150 0V60"/>
+          <path d="M200 0V12Q200 28 216 28H234Q250 28 250 44V60"/>
+        </svg>
+        <div class="role-nodes"></div>
+      </div>
+      <dl>
+        <div><dt>改动位置</dt><dd class="location"></dd></div>
+        <div><dt>基类依赖的职业</dt><dd class="references"></dd></div>
+      </dl>
+    </template>
+    <div class="dep-pair">
+      <div id="central"><h3>基类判断职业</h3></div>
+      <div id="local"><h3>职业调用基类</h3></div>
+    </div>
+    <p class="dep-key">箭头指向依赖的模块，填色标出本次改动。</p>
+    <button type="button" id="spend">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2 14 8 4 14Z"/></svg>
+      <span>让三人各消耗 10 点体力</span>
+    </button>
+    <p id="dep-result" role="status"></p>
+    <details id="dep-log" hidden>
+      <summary>本轮调用记录</summary>
+      <table>
+        <thead><tr><th scope="col">职业</th><th scope="col">基类判断职业</th><th scope="col">职业调用基类</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p>职业名和数值均为示例。左图的箭头表示基类引用了职业标识，右图的箭头表示职业调用了体力接口。这里只统计基类判断职业的次数，不估算运行耗时。</p>
+    </details>
+    <details class="reflection">
+      <summary>阿猫最后怎么选？</summary>
+      <p>我把调用写在职业模块里。体力基类只负责提供同步能力，以后增删一个职业的同步规则，就只改那个职业。</p>
+      <p>试着只勾弓手，再让三人消耗体力。两边都只同步弓手，看看剑士和法师各走了哪些步骤。</p>
+    </details>
+  </section>
+
+  <section id="story">
+    <h2><span class="n">01</span>为什么会想到写进基类</h2>
+    <p>
+      基类最省事：加一处，所有子类都拿到。放在需求层面看，这是「复用」。
+      但复用有一个前提——<b>被复用的那段代码，对复用它的东西一无所知</b>。
+    </p>
+    <p>
+      而体力同步只对某一种职业有意义，写进基类就意味着基类里要出现一句判断：
+      「当前对象是不是那个职业」。基类从此知道了一个它本不该知道的细节。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>三个代价</h2>
+    <ul>
+      <li>基类里多一个分支，而这个分支对所有职业都要求值——哪怕其中绝大多数永远走不到。</li>
+      <li>以后别的模块要复用这个职业的逻辑时，<b>同样的判断要再写一遍</b>，两处判断迟早不一致。</li>
+      <li>习惯一旦形成，基类会变成「谁都能往里塞一点」的地方，最后没人能说清它到底管什么。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>实际做法</h2>
+    <p>
+      在那个职业自己的类里加函数，<b>调用</b>体力模块的基类能力，而不是让基类调用它。
+      方向反过来，基类就永远不需要知道有这么一个职业存在。
+    </p>
+    <p>
+      结果是：新增的职业逻辑全部收在一个文件里，体力模块一行没动。
+      以后要支持第二个职业，改的还是那个职业自己的类。
+    </p>
+  </section>
+
+  <div class="quote">
+    判断「是不是这个职业」的知识，只应该存在于那个职业的模块里。
+  </div>
+
+  <div class="back">
+    <a href="./index.html#case-02">回工作台试玩</a>
+    <a href="./about.html">关于阿猫</a>
+  </div>
+
+</main>
+
+</body>
+</html>

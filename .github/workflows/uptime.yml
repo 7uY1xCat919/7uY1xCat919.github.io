@@ -1,0 +1,50 @@
+name: uptime
+
+# 线上站可用性：只在别处跑不了的检查放在这里 —— 具体的页面内容由本地探针负责，
+# 这里只回答一个问题：这些地址现在还打得开吗。
+on:
+  schedule:
+    - cron: '0 1 * * 1' # 每周一 09:00 北京时间
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 逐个地址看状态码
+        run: |
+          set -eu
+          base="https://7uy1xcat919.github.io"
+          fail=0
+          for p in / /og.png /404.html \
+                   /site/index.html /site/about.html /site/process.html \
+                   /site/notes.html /site/timeline.html \
+                   /site/case-01.html /site/case-02.html /site/case-03.html \
+                   /hero/index.html /scroll/index.html /ask/index.html \
+                   /site/lab.html /site/town.html /site/boot.js; do
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 "$base$p" || echo 000)
+            size=$(wc -c < /tmp/body | tr -d ' ')
+            echo "$code  $size  $p"
+            if [ "$code" != "200" ] || [ "$size" -lt 200 ]; then fail=1; fi
+          done
+          if [ "$fail" != "0" ]; then echo "::error::有地址打不开或内容为空"; exit 1; fi
+
+      - name: 不存在的地址要返回 404（而不是 200 的空白页）
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+            "https://7uy1xcat919.github.io/definitely-not-a-page-13.html" || echo 000)
+          echo "404 期望，实际 $code"
+          [ "$code" = "404" ] || { echo "::error::自定义 404 没生效"; exit 1; }
+
+      - name: 确认已撤回的数据不再提供
+        run: |
+          set -eu
+          for path in /site/public-index.js /site/guides.js /scroll/data/public-graph.js /scroll/data/vault-graph.js /scroll/data/vault-graph.json /ask/data/answer.js; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://7uy1xcat919.github.io$path")
+            [ "$code" = "404" ] || { echo "::error::$path 应返回 404，实际 $code"; exit 1; }
+          done

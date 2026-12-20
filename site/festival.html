@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#211633">
+ <title>节日活动策划室 · 阿猫的游戏策划室</title>
+ <meta name="description" content="给九只猫排一场三夜灯会。安排摊位和礼券，错开体力消耗，对照每晚谁来了、谁错过了。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./festival.css">
+ <script defer src="./design-log.js"></script>
+ <script defer src="./festival-engine.js"></script>
+ <script defer src="./festival-scene.js"></script>
+ <script defer src="./festival.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" alt="" width="26" height="25">节日活动策划室</h1>
+ <nav aria-label="灯会"><button id="levels" aria-haspopup="dialog">选关</button><button id="help" aria-haspopup="dialog">玩法</button><a id="home" href="./index.html#v-hero">回首页</a></nav>
+</header>
+<main hidden>
+ <section id="theater" aria-labelledby="title">
+  <canvas id="stage" width="384" height="144" aria-hidden="true"></canvas>
+  <div class="row" id="goalbar"><h2 id="title"></h2><div id="goal"></div></div>
+  <div id="teams" aria-label="本夜各队的选择"></div>
+ </section>
+ <section id="desk" aria-label="三夜排期">
+  <div id="grid" role="group" aria-label="点格子开摊或撤摊，点夜次查看客群"></div>
+  <div id="advice" class="row"><div role="status" aria-atomic="true"><h2 id="head"></h2><p id="tip"></p></div><button id="hint" aria-haspopup="dialog">提示</button></div>
+  <div id="controls"><button id="reset">重排</button><button id="run"></button><button id="compare" aria-haspopup="dialog">对照</button></div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 为猫咪安排灯会。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

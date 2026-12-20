@@ -1,0 +1,96 @@
+/* 工作台实验共用的题面、方案选择和复盘。 */
+.case-page { max-width: calc(34rem + 2 * var(--gutter)) }
+.case-page .lede { max-width: none; margin-bottom: var(--space-5) }
+html:not(.reading) .case-page:has(.experiment:not([hidden])) .lede { display: none }
+.skip-experiment { color: var(--sage); font-size: var(--fs-meta); float: right }
+#story { scroll-margin-top: var(--space-6) }
+.experiment {
+  scroll-margin-top: var(--space-5);
+  padding: var(--space-4) 0 var(--space-5);
+  border-block: 1px solid var(--hairline);
+  font-size: .875rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.experiment [hidden] { display: none }
+.experiment .visually-hidden {
+  position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+}
+.experiment-head, .experiment button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.experiment-head { justify-content: space-between }
+.experiment-head h2 { margin: 0; align-items: center; gap: .5rem; font-size: 1rem; color: #ffcf77 }
+.experiment-head h2 span { font: .85rem Consolas, monospace }
+.experiment button {
+  justify-content: center;
+  min-height: 44px;
+  color: var(--bone);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 var(--space-2);
+}
+.experiment :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px }
+.experiment-head button:hover, .experiment summary:hover { color: #ffdc80 }
+.experiment .issue { margin: .25rem 0 1rem; font-size: 1rem; color: var(--bone) }
+.issue b { white-space: nowrap }
+.policies { padding: 0; margin: 1.15rem 0 .5rem; border: none; min-width: 0 }
+.policies div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: .4rem }
+.policies label { position: relative; cursor: pointer }
+.policies input { position: absolute; opacity: 0; inset: 0; width: 100%; margin: 0; cursor: pointer }
+.policies span {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; min-height: 44px; border-radius: 4px; background: var(--plate);
+  border: 1px solid var(--hairline);
+}
+.policies label:hover span { border-color: var(--sage) }
+.policies input:checked + span { background: #ffdc80; color: var(--ink); border-color: #ffdc80 }
+.policies input:focus-visible + span { outline: 2px solid var(--bone); outline-offset: 3px }
+.experiment summary { color: var(--sage); cursor: pointer; min-height: 44px; padding: .65rem 0 .5rem }
+.experiment details p { margin: .35rem 0 var(--space-2) }
+.experiment .reflection { margin-top: .6rem; border-top: 1px solid var(--hairline) }
+.experiment .reflection summary { color: #ffdc80 }
+@media(max-width:540px) {
+  .experiment .issue { font-size: .93rem; margin-bottom: .75rem }
+  .policies { margin-top: .8rem }
+}
+@media(max-width:360px) {
+  .policies span { font-size: .78rem }
+}
+@media(prefers-reduced-motion:reduce) {
+  .experiment * { transition: none !important }
+}
+.experiment-journal {display:flex;align-items:center;flex-wrap:wrap;gap:0 .8rem}
+.experiment-journal a:not([hidden]) {
+  display:inline-flex;align-items:center;min-height:40px;
+  color:var(--log-link,var(--sage));font-weight:750;text-decoration:underline;text-underline-offset:4px;
+}
+.experiment-journal span {color:var(--bone-dim);font-size:.8rem}
+
+/* 工作台从两篇日志返回时共用同一套复现控件。 */
+.replay-head,.replay-foot {display:flex;justify-content:space-between;align-items:center;gap:.4rem;flex-wrap:wrap}
+.replay-head h2 {margin:0;font-size:1.08rem;color:var(--accent);line-height:1.4}
+.replay-head {min-height:38px;font-size:.82rem;color:var(--bone-dim)}
+.replay-foot a,.experiment #exit-replay {
+  display:inline-flex;align-items:center;min-height:40px;
+  color:var(--sage);font-weight:700;padding-inline:0;text-decoration:none;
+}
+.replay-foot a:hover,.experiment #exit-replay:hover {text-decoration:underline;text-underline-offset:4px}
+.experiment #replay-run {
+  width:100%;background:#24664f;font-size:1rem;font-weight:700;color:#fffbea;
+  border:2px solid #284438;box-shadow:inset 0 3px #559773,inset 0 -3px #1a564b
+}
+.experiment #replay-run:hover {background:#1b5a4b}
+.experiment #replay-run:active {transform:translateY(1px)}
+#replay-note {color:var(--bone);margin:.65rem 0;min-height:1.6em;text-wrap:pretty}
+.replay-foot {border-top:2px dashed var(--hairline);font-size:.87rem;color:var(--bone-dim)}
+.experiment #exit-replay {color:var(--bone-dim);font-weight:550}
+@media(max-width:540px) {
+  .replay-head h2 {font-size:1rem}
+  #replay-note {min-height:3.2em}
+}

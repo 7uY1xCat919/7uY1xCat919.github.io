@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#271b36">
+ <title>战斗回放侦探 2.0 · 阿猫的游戏实验室</title>
+ <meta name="description" content="拖动像素猫战斗时间轴，找出战报分歧。切换到客户端，重放同一段操作，在三种帧率下修复短按丢失与冰盾时机。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./replay.css">
+ <script defer src="./replay-engine.js"></script>
+ <script defer src="./replay-scene.js"></script>
+ <script defer src="./replay.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" width="30" height="28" alt="">战斗回放侦探</h1>
+ <div id="modes" role="group" aria-label="侦查模式" hidden>
+  <button id="serverMode" aria-pressed="true">战报还原</button>
+  <button id="clientMode" aria-pressed="false">客户端 · 帧侦查</button>
+ </div>
+ <nav aria-label="战斗档案">
+  <button id="cases" aria-haspopup="dialog" hidden>案件</button>
+  <button id="help" aria-haspopup="dialog" hidden>玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<noscript>请启用 JavaScript 后开始侦查。</noscript>
+<main hidden>
+ <div id="title" class="row"><h2 id="name"></h2><b id="match"></b></div>
+ <section id="arena" aria-label="赤枫与白雪的战斗">
+   <canvas id="duel" width="462" height="134" aria-hidden="true"></canvas>
+   <div class="view" id="report"><b>原战报</b><div class="hp"><span></span><span></span></div><p></p></div>
+   <div class="view" id="local"><b>复算</b><div class="hp"><span></span><span></span></div><p></p></div>
+ </section>
+ <section id="lab" aria-label="回放与修复">
+   <div id="timeline">
+    <div class="row"><button id="play">▶ 播放</button><input id="seek" type="range" aria-label="战斗时间轴" min="1" max="7" value="1" step="1"><b id="frame"></b></div>
+    <div id="slots" role="group" aria-label="选择战斗帧"></div>
+   </div>
+   <div id="message" role="status"><b id="status"></b><p id="explain"></p></div>
+   <div id="editor" hidden>
+    <div id="patches" role="group" aria-label="补入指令"></div>
+    <div id="pair" class="row"><b id="sequence"></b><button id="swap">交换顺序</button></div>
+    <div id="dial" class="row"><button id="minus" aria-label="减小种子">−</button><b id="seed"></b><button id="plus" aria-label="增大种子">＋</button></div>
+   </div>
+   <div id="controls">
+    <button id="reset" aria-haspopup="dialog">重来</button>
+    <button id="hint">提示</button>
+    <button id="lock" class="gold">锁定此帧</button>
+    <button id="verify" class="gold">重新验算</button>
+    <button id="next" class="gold">下一案</button>
+   </div>
+ </section>
+ <section id="frameLab" aria-label="客户端帧侦查" hidden>
+  <div id="speeds" role="group" aria-label="复现帧率">
+   <button id="cPlay">▶ 慢放</button>
+   <button id="fps30">30 帧</button>
+   <button id="fps60">60 帧</button>
+   <button id="fps120">120 帧</button>
+  </div>
+  <div id="strikes" role="group" aria-label="选择受击时刻">
+   <button id="strike1">第 1 击</button>
+   <button id="strike2">第 2 击</button>
+   <button id="strike3">第 3 击</button>
+  </div>
+  <div id="trace">
+   <b id="tap"></b>
+   <div id="ruler" aria-hidden="true"><span id="pulse"></span><div id="dots"></div><i id="cursor"></i></div>
+   <span id="sample"></span>
+  </div>
+  <div id="diagnosis" role="status"><b id="finding"></b><p id="reason"></p></div>
+  <div id="fixes" role="group" aria-label="选择修复方案">
+   <button id="inputFix">记录按键事件</button>
+   <button id="clockFix">动画按时间走</button>
+  </div>
+  <div id="clientActions">
+   <button id="cHint">提示</button>
+   <button id="cCheck" class="gold">跨帧率复验</button>
+   <button id="cNext" hidden>下一案</button>
+  </div>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffefc4">
+  <title>阿猫冒险小镇 · 灯会开幕</title>
+  <meta name="description" content="带阿猫逛一座像素海岛。办三夜灯会，排摊位、调度城门、在广场放烟花。也可以接首航委托或逛五间店。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./town.css">
+  <link rel="stylesheet" href="./voyage.css">
+  <script defer src="./voyage-engine.js"></script>
+  <script defer src="./voyage.js"></script>
+  <script defer src="./town-engine.js"></script>
+  <script defer src="./town-scene.js"></script>
+  <link rel="stylesheet" href="./fair.css">
+  <link rel="stylesheet" href="./fair-plan.css">
+  <link rel="stylesheet" href="./fair-gate.css">
+  <link rel="stylesheet" href="./fair-square.css">
+  <script defer src="./festival-engine.js"></script>
+  <script defer src="./festival-scene.js"></script>
+  <script defer src="./fair-plan.js"></script>
+  <script defer src="./fair-gate.js"></script>
+  <script defer src="./fair-square.js"></script>
+  <script defer src="./fair-art.js"></script>
+  <script defer src="./fair-engine.js"></script>
+  <script defer src="./fair.js"></script>
+  <script defer src="./town.js"></script>
+</head>
+<body>
+<header>
+  <h1><img width="32" height="30" src="./pixels/paw.png" alt="">阿猫冒险小镇</h1>
+  <nav aria-label="小镇导航">
+    <button id="lantern" hidden aria-haspopup="dialog">灯会<span>开幕</span></button>
+    <button id="quest" class="sunny" hidden aria-haspopup="dialog">首航</button>
+    <button id="album" hidden aria-haspopup="dialog">足迹 <b id="count">0 / 5</b></button>
+    <button id="help" hidden aria-haspopup="dialog">玩法</button>
+    <a class="button" id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<main hidden>
+  <div id="view">
+    <canvas id="ocean" aria-hidden="true"></canvas>
+    <div id="land">
+      <canvas id="scene" tabindex="0" aria-label="小镇地图。按方向键或 WASD 行走，靠近门口按回车。也可以用 Tab 键选择建筑。" role="application"></canvas>
+      <div id="places" role="group" aria-label="选择目的地"></div>
+      <button class="resident" id="bunny" aria-label="和棉花兔说话" aria-haspopup="dialog"><canvas width="48" height="48"></canvas></button>
+      <button class="resident" id="bird" aria-label="和豆豆企鹅说话" aria-haspopup="dialog"><canvas width="48" height="48"></canvas></button>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="message" role="status"><strong id="title"></strong><span id="desc"></span></div>
+    <button class="sunny" id="action"></button>
+  </div>
+</main>
+<section id="fallback" aria-label="游戏直达链接">
+  <h2>游戏后端实验室</h2>
+  <p id="loading">正在准备小镇，也可以直接打开游戏。</p>
+  <p><a class="button" href="./shift.html">阿猫值班室</a></p>
+  <p><a class="button" href="./gate.html">百人开服夜</a></p>
+  <p><a class="button" href="./arena.html">延迟竞技场</a></p>
+  <p><a class="button" href="./tavern.html">匹配酒馆</a></p>
+  <p><a class="button" href="./market.html">双人交易所</a></p>
+</section>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">带阿猫逛逛</h2>
+  <p>点地面自由走动，或按住方向键、WASD 行走。点建筑自动走到门口，再点一次或按回车进入。</p>
+  <p>点「灯会」接委托。跟随金色路标到工坊排期、城门放行、广场放烟花。打开灯会手册可以直接进站，或暂时收摊。足迹中仍可进原来的五间店。</p>
+  <p>走近镇民按回车，或点镇民和「首航」，帮月光号出海。当前标签页会记住委托进度和首航纪念卡。</p>
+  <p>打开「足迹」可以查看玩法和直接进店。每走进一栋建筑就盖一个章，五枚集齐，海岛亮灯。</p>
+  <p>游戏里点「回小镇」回到门口。离开建筑会结束里面的对局。小镇只在当前标签页记住足迹。</p>
+  <form method="dialog"><button class="sunny">出发</button></form>
+</dialog>
+<dialog id="book" aria-labelledby="bookTitle">
+  <div class="bookHead"><h2 id="bookTitle">小镇足迹</h2><form method="dialog"><button>回地图</button></form></div>
+  <p id="progress"></p>
+  <div id="rooms"></div>
+  <button id="lights" class="sunny" hidden></button>
+</dialog>
+<dialog id="fairDesk" aria-labelledby="fairTitle">
+  <div class="fairTop"><h2 id="fairTitle" tabindex="-1">灯会开幕</h2><button id="fairMap">回地图</button></div>
+  <canvas id="fairBanner" width="360" height="100" aria-hidden="true"></canvas>
+  <div id="fairStory"></div>
+</dialog>
+<dialog id="fairStation" aria-labelledby="fairStop">
+  <div class="fairTop"><h2 id="fairStop" tabindex="-1"></h2><button id="fairBack">回地图</button></div>
+  <div id="fairGame"></div>
+</dialog>
+<dialog id="journey" aria-labelledby="voyageTitle">
+  <div class="bookHead">
+    <h2 id="voyageTitle">月光号的首航</h2>
+    <form method="dialog"><button>回地图</button></form>
+  </div>
+  <div id="seascape">
+    <canvas id="bay" width="252" height="88" role="img" aria-label="月夜的灯塔与帆船"></canvas>
+    <div id="mirrors" role="group" aria-label="转动反光镜" hidden></div>
+  </div>
+  <div id="chapter"><b id="speaker"></b><span id="progressText"></span></div>
+  <p id="speech" aria-live="polite"></p>
+  <div id="options">
+    <button id="clue" hidden>提示</button>
+    <button id="card" hidden>保存纪念卡</button>
+    <button id="advance" class="sunny"></button>
+  </div>
+</dialog>
+<dialog id="play" aria-label="游戏现场">
+  <div id="assignment" hidden><span id="objective" role="status"></span><button id="deliver" hidden>带回小镇</button></div>
+  <button id="rescue">回小镇</button>
+</dialog>
+</body>
+</html>

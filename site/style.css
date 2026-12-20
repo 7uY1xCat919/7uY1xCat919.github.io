@@ -1,0 +1,80 @@
+/* 首页外壳与书房页脚 */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 外壳条 ---------- */
+
+.site-head {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(var(--gutter, 2rem) * 0.85) var(--gutter, 2rem) 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.site-head__brand,.site-nav {pointer-events:auto}
+.site-nav {display:flex;color:var(--bone)}
+.site-head:not(.on-grass) .site-nav a:is(.is-on,:hover){color:#ffdc80}
+
+/* ---------- 页面分区 ---------- */
+
+.view {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+
+.view--hero { height: 100dvh; }
+
+/* ---------- 整页进度 ---------- */
+
+.site-progress {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  height: 1px;
+  background: rgb(239 231 218 / 0.08);
+  pointer-events: none;
+}
+
+.site-progress i {
+  display: block;
+  height: 100%;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}

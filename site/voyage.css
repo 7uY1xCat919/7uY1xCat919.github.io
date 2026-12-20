@@ -1,0 +1,50 @@
+/* Islanders stand beside the path rather than on top of destination signs. */
+.resident{position:absolute;transform:translate(-50%,-100%);padding:0;min-height:0;background:none;border:none;box-shadow:none;aspect-ratio:1}
+.resident:before{content:'';position:absolute;bottom:0;left:10%;width:80%;height:19%;border-radius:50%;background:#43333755}
+.resident canvas{width:100%;display:block;position:relative}
+.resident[data-note]:after{content:attr(data-note);position:absolute;left:50%;bottom:98%;transform:translateX(-50%);font:900 clamp(14px,1.45vw,20px)/1.2 var(--font-sans);background:#ffdd66;color:#592338;border:2px solid var(--ink);box-shadow:0 2px #63343d;min-width:1.25em;padding-bottom:1px}
+.resident:hover canvas,.resident:focus-visible canvas{translate:0 -2px}
+#journey{width:586px;padding:16px 18px 21px}
+#journey .bookHead button{min-height:36px;padding:4px 11px 6px;font-size:.9rem}
+#seascape{position:relative;margin:12px 0 15px;border:3px solid var(--ink);background:#152850;box-shadow:0 3px #d29a64}
+#bay{display:block;width:100%;height:auto}
+#mirrors{position:absolute;inset:0}
+#mirrors button{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;width:12%;padding:0;min-height:0;min-width:28px;border:2px solid #100f31;background:#304572;box-shadow:inset 0 0 0 2px #7485b6,0 3px #100f31}
+#mirrors button.active{background:#703e49;box-shadow:inset 0 0 0 2px #ffb842,0 3px #100f31}
+#mirrors button:before{content:'';position:absolute;top:44%;left:5%;width:91%;height:12%;background:#eeffff;transform:rotate(-45deg);box-shadow:0 3px #41c4db}
+#mirrors button[data-back]:before{transform:rotate(45deg)}
+#mirrors button.active:before{background:#fffeb3;box-shadow:0 3px #f99937}
+#mirrors button:focus-visible,#mirrors button.suggest{outline:3px solid #fff;outline-offset:1px}
+#mirrors button.suggest{background:#008877}
+#chapter,#options,#assignment{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#speaker{font-size:1.16rem;color:#125351}
+#progressText{font-size:.88rem;color:#803928}
+#speech{margin:6px 0 16px;min-height:3.32em}
+#options button{min-height:46px;padding-inline:12px}
+#advance{flex:1}
+#advance:disabled{background:#d8c4a9;box-shadow:inset 0 -3px #b18e72;cursor:default;color:#584143}
+#play[open]{display:flex;flex-direction:column}
+#play iframe{flex:1;min-height:0}
+#assignment{padding:5px 12px;background:#193d4b;color:#fff2bf;justify-content:center;font-size:.9rem;border-bottom:2px solid #7cbdac;min-height:44px}
+#assignment button{padding:3px 12px 5px;color:var(--ink);min-height:33px;background:var(--gold);font-size:.9rem;flex:none}
+@media(max-width:536px){
+  #count{display:none}
+  nav,header{gap:4px}
+  nav button,nav .button{padding-inline:6px;font-size:.8rem}
+  h1{letter-spacing:0;font-size:1rem}
+  #assignment{font-size:.78rem}
+  #journey{padding:11px 11px 17px}
+  #journey h2{font-size:1.16rem}
+  #speech{font-size:.94rem}
+  #options button{padding-inline:6px}
+}
+@media(max-width:390px){h1 img{display:none}}
+@media(max-width:350px){h1{font-size:.87rem}nav button,nav .button{font-size:.74rem;padding-inline:4px}}
+@media(max-height:610px) and (orientation:landscape){
+  #journey{width:92vw;max-width:840px;padding:10px 14px 15px}
+  #journey[open]{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px 16px}
+  #journey .bookHead{grid-column:1/-1}
+  #seascape{grid-row:2/5;margin:0}
+  #speech{margin:0;font-size:.85rem}
+  #options button{min-height:38px;font-size:.8rem;padding-inline:5px}
+}

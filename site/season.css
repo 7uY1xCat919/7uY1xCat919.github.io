@@ -1,0 +1,174 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--red:#a74051;--gold:#ffd16a;--text:#fff2cf;--sub:#e7c5ba;--mint:#8de8d1;--ink:#1a1023;--paper:#fff0bf}
+body{margin:0;font:650 1rem/1.5 var(--font-sans,system-ui,sans-serif);background:#24192e;color:var(--text);font-variant-numeric:tabular-nums}
+img,canvas{image-rendering:pixelated}
+header,main,#loading{width:min(95%,944px);margin:auto}
+header,nav,h1,.row,.actions,#marquee,#strip,.person,.pick,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:13px 1px}
+h1,h2,p,form{margin:0}
+h1{font-size:1.35rem;letter-spacing:.025em}
+h2{font-size:1.07rem}
+button,nav a{font:inherit;font-weight:750;color:inherit;text-decoration:none;min-height:40px;border:2px solid var(--ink);background:#59364a;border-radius:0;box-shadow:inset 0 2px #895266,inset 0 -4px #372036,0 2px var(--ink);padding:5px 14px 8px;cursor:pointer;touch-action:manipulation}
+button:active:not(:disabled){translate:0 2px}
+button:disabled{opacity:.56;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav a,.actions button,#board{border:0;box-shadow:none;background:none;padding:5px 3px}
+.actions button,#board{color:var(--sub);min-height:36px;font-size:.9rem}
+@media(hover:hover){button:hover:not(:disabled),a:hover{filter:brightness(1.15)}.actions button:hover:not(:disabled),#board:hover{color:var(--gold)}}
+#screen{border:4px solid var(--ink);background:#351e36;position:relative}
+#marquee,#strip{padding:0 18px;background:#4a263e}
+#marquee{display:grid;grid-template-columns:1fr auto 1fr;min-height:43px;box-shadow:inset 0 2px #734050;border-bottom:2px solid var(--ink)}
+#marquee b{color:var(--gold);font-size:1rem}
+#board{justify-self:end;color:var(--text)}
+#status{font-size:.9rem;letter-spacing:.12em;color:#ffdc8f}
+#status:before,#status:after{content:'◆';font-size:.68em;margin:0 .85em;color:#fd9360;vertical-align:2px}
+#theatre{position:relative;--step:25%;isolation:isolate}
+#stage{display:block;width:100%;height:auto}
+#theatre div{position:absolute;left:50%;transform:translateX(-50%);bottom:0;min-width:19%;padding:3px 10px 4px;color:#fff6d7;background:#331f38;border:2px solid var(--ink);box-shadow:inset 0 0 0 2px #77445a;font-size:clamp(.85rem,1.6vw,1.05rem);font-weight:800;text-align:center;white-space:nowrap}
+#theatre #podium0{color:#ffe07b;box-shadow:inset 0 0 0 2px #b77042}
+#theatre #podium1{left:calc(50% - var(--step));color:#dde4ff}
+#theatre #podium2{left:calc(50% + var(--step));color:#ffbe98}
+#strip{border-top:3px solid var(--ink);min-height:39px;font-size:.91rem;background:#341e34}
+#fourth{white-space:nowrap;color:#ffd5b1}
+#news{text-align:right;color:var(--mint)}
+#desk{padding:10px 20px 16px;border:4px solid var(--ink);border-top:0;background:#432939;box-shadow:inset 0 3px #6f4050;margin-bottom:24px}
+#heading{color:var(--gold)}
+#ticket{margin:5px 0 14px;min-height:105px;background:var(--paper);color:#3d2436;padding:13px 20px 16px;border:3px solid var(--ink);box-shadow:inset 0 3px #fff8dd,inset 0 -5px #d7955f,0 3px #27162b;display:flex;align-items:center;gap:16px;position:relative}
+#ticket:before,#ticket:after{content:'';position:absolute;top:calc(50% - 7px);width:8px;height:14px;background:var(--ink)}
+#ticket:before{left:0}#ticket:after{right:0}
+#ticket canvas{width:65px;height:65px;flex:none}
+#ticket .copy{flex:1}
+#ticket b{font-size:1.17rem}
+#ticket p{font-weight:560;font-size:.96rem;margin-top:4px}
+#ticket em{font-style:normal;color:#136055}
+#ticket.error{background:#ffcfb8}#ticket.win{background:#cff5d6}
+#ticket .values{display:flex;justify-content:space-evenly;gap:18px;text-align:center;border-left:2px dashed #ce9768;padding-inline:22px 4px;flex:0 0 44%}
+#ticket small{display:block;font-size:.84rem;color:#774238}
+#ticket .values b{font-size:1.2rem}
+#choices{display:grid;gap:12px;grid-auto-flow:column;grid-auto-columns:1fr}
+#choices button{min-height:53px;font-size:1.06rem}
+#choices small{display:block;font-size:.84rem}
+.gold{color:#351a29;background:var(--gold);box-shadow:inset 0 3px #ffec9e,inset 0 -5px #d77742,0 2px var(--ink)}
+.teal{background:#79e2ce;color:#162938;box-shadow:inset 0 3px #bdffea,inset 0 -5px #3f9d9c,0 2px var(--ink)}
+.pick{justify-content:center;text-align:left;line-height:1.4}
+.pick canvas{width:46px;height:46px}
+#hint{margin-top:12px;color:#f9d8bd;text-align:center;font-size:.91rem;font-weight:540;min-height:1.5em}
+dialog{border:4px solid var(--ink);background:#3c2236;color:var(--text);width:min(94%,506px);max-height:90dvh;padding:18px;box-shadow:inset 0 0 0 3px #955053}
+dialog::backdrop{background:#140f27bf}
+dialog h2,#detail b{color:var(--gold)}#detail{display:grid;gap:10px;margin:14px 0 0}
+#detail p{font-weight:530;font-size:.94rem}#detail p>b{display:block;margin-bottom:2px}
+#detail .person{border-bottom:1px dashed #915864;padding-bottom:5px}
+.person canvas{width:46px;height:46px}
+.person div{margin-right:auto}
+.person small{display:block;color:#ebc7bd}
+#detail button{min-height:46px}
+#detail button.gold{color:#31172e}
+#detail .line{font-size:.92rem;padding:5px 9px 8px;text-align:left;gap:5px}
+#detail .line span{color:#ffe0b7;font-size:.8rem}
+#detail .winner{color:var(--mint)}
+@media(min-width:801px) and (max-height:780px){
+ header,main{width:min(94%,845px)}header{padding-block:7px}
+ #desk{padding:5px 16px 11px}
+ #ticket{padding-block:9px 12px;min-height:86px}
+ #choices button{min-height:46px}
+ #hint{margin-top:9px}
+}
+@media(max-width:800px){
+ header{padding:8px 0}h1{font-size:1.08rem}
+ header,nav,h1,.row,.actions{gap:6px}
+ header,main{width:97%}
+ #marquee,#strip{padding-inline:10px;min-height:36px}
+ #theatre div{font-size:.86rem;padding-block:1px 3px}
+ #desk{padding:6px 12px 13px}
+ #ticket{gap:9px;padding:11px 15px 14px}
+ #ticket canvas{width:51px;height:51px}
+ #ticket .values{padding-left:14px;gap:9px}
+ #ticket b,#ticket .values b{font-size:1.02rem}
+ #ticket p,#ticket small,#strip,#hint{font-size:.85rem}
+ #choices{gap:7px}#choices button{padding-inline:6px;font-size:.96rem}
+}
+@media(max-width:620px){
+ header{padding:9px 4px 10px}
+ header h1 img{width:23px;height:22px}
+ nav button,nav a{font-size:.8rem;min-height:36px;padding:5px 7px 7px}nav a{padding-inline:2px}
+ #screen,#desk{border-width:3px}
+ #marquee{display:flex;gap:4px}
+ #marquee b,h2{font-size:.91rem}
+ #status,.actions button,#board{font-size:.79rem;letter-spacing:0}
+ #status:before,#status:after{display:none}
+ #theatre div{min-width:26%;padding:2px 4px 3px;font-size:clamp(.75rem,3.45vw,.91rem)}
+ #strip{font-size:.76rem;min-height:38px;gap:6px;padding:5px 8px}
+ #desk{padding:8px 10px 14px}
+ #ticket{min-height:127px;flex-wrap:wrap;align-content:center;gap:8px;padding-inline:15px}
+ #ticket .values{border:0;border-top:2px dashed #ce9768;flex-basis:100%;padding:5px 0 0}
+ #ticket canvas{width:46px;height:46px}
+ #ticket p{font-size:.84rem}
+ #choices button{font-size:.88rem;min-height:49px}
+ .pick{flex-direction:column;gap:2px;text-align:center}
+ #choices small{font-size:.75rem}
+ #choices:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+ #choices:has(button:nth-child(4)) button{min-height:42px}
+ #hint{font-size:.82rem}
+ dialog{padding:13px}
+ #detail .line{font-size:.82rem}#detail .line span{font-size:.75rem}
+}
+@media(max-width:365px){
+ header h1 img{display:none}
+ #marquee b,#heading{font-size:.82rem}
+ #status,#board,.actions button{font-size:.73rem}
+ #marquee{padding-inline:5px}
+ #ticket b{font-size:.93rem}
+ #ticket{padding-inline:12px}
+ #choices button{font-size:.8rem}
+ #strip{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled){translate:none}}
+
+.policies{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#detail .policies button{min-height:39px;font-size:.93rem;padding-inline:4px}
+.policies button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#1a4651;box-shadow:inset 0 -3px #14333b}
+.summary{background:#281931;padding:10px 12px}
+#detail .summary p{font-size:.86rem;margin-top:3px}
+#detail .wrong{color:#ffac95}
+.sample .row{margin:2px 0 6px}
+#detail .sample .person{padding:4px 0}
+#detail .sample .person span{margin-right:auto}
+#detail .sample canvas{width:36px;height:36px}
+#detail .sample button{font-size:.84rem;padding-inline:9px;min-height:36px}
+@media(max-width:480px){.sample,.summary strong{font-size:.82rem}#detail .sample .person{gap:5px}}
+
+/* Leave the medal and all decision buttons visible on short screens. */
+@media(max-width:620px),(orientation:landscape) and (max-height:500px){
+ #theatre div{padding:1px 4px 2px;font-size:clamp(.71rem,3.25vw,.88rem);min-width:26%;line-height:1.27}
+}
+@media(max-width:620px) and (max-height:680px),(min-width:640px) and (max-height:500px) and (orientation:landscape){
+ header{padding-block:4px 6px}
+ #desk{padding:3px 7px 7px}
+ #ticket{min-height:72px;margin:1px 0 9px;gap:5px;padding:6px 12px 9px;flex-wrap:wrap;align-content:center}
+ #ticket b{font-size:.86rem}
+ #ticket p{margin:1px 0 0;font-size:.76rem;line-height:1.34}
+ #ticket canvas{width:37px;height:37px}
+ #ticket .values{flex-basis:100%;border:0;border-top:1px dashed #c28160;padding:4px 0 0;line-height:1.26}
+ #ticket small{font-size:.73rem}
+ #ticket .values b{font-size:.86rem}
+ .actions{gap:6px}.actions button,#board{min-height:30px;padding:3px 2px;font-size:.74rem}
+ #marquee{min-height:30px;padding-inline:5px}
+ #heading,#marquee b{font-size:.8rem}
+ #strip{min-height:27px;font-size:.7rem;gap:4px;padding:3px 6px}
+ #choices,.pick{gap:4px}
+ #choices button{min-height:39px;font-size:.78rem;padding:3px 3px 6px}
+ #choices .pick{flex-direction:column;gap:1px;text-align:center}
+ .pick canvas{width:29px;height:29px}
+ #choices:has(button:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+ #choices:has(button:nth-child(4)) button{min-height:34px}
+ #hint{font-size:.73rem;line-height:1.35;margin-top:7px}
+}
+@media(min-width:640px) and (max-height:500px) and (orientation:landscape){
+ main{display:grid;grid-template-columns:46% 54%;align-items:start}
+ #status{font-size:.71rem;letter-spacing:0}
+ #status:before,#status:after{display:none}
+ #theatre div{font-size:.7rem}
+ #screen,#desk{border-width:3px}
+ #desk{border-top:3px solid var(--ink);margin-bottom:0}
+}

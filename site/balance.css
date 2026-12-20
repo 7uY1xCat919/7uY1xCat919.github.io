@@ -1,0 +1,165 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--night:#171731;--rim:#100f23;--panel:#2c2c50;--tile:#434471;--gold:#ffda80;--mint:#96ffde;--cream:#fff4dc;--faint:#d1d1ef;--bad:#ffaf9e;--g:9px}
+body{margin:auto;padding:0 12px 10px;max-width:872px;background:var(--night);color:var(--cream);font:650 16px/1.4 var(--font-sans);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+h1,h2,p{font-size:1em;margin:0}
+h1{font-size:1.25em}
+h1 img{image-rendering:pixelated;vertical-align:middle;margin-right:9px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:var(--g)}
+header{padding:9px 0}
+nav{gap:4px}
+button,a{display:grid;place-content:center;min-height:42px;border:2px solid var(--rim);padding:6px 13px;font:inherit;font-weight:740;line-height:1.26;cursor:pointer;touch-action:manipulation;text-decoration:none;color:inherit;background:var(--tile);box-shadow:inset 0 2px #fff2,inset 0 -4px #0003}
+button:disabled{cursor:default;box-shadow:none}
+button:enabled:active{box-shadow:inset 0 4px #0003}
+@media(hover:hover){button:enabled:hover,a:hover{filter:brightness(1.16)}}
+:focus-visible{position:relative;outline:3px solid #fff;outline-offset:1px;z-index:2}
+main,dialog{background:var(--panel);border:4px solid var(--rim)}
+#view{position:relative}
+#action{position:absolute;bottom:0;background:#17142be6;padding:3px 0;font-size:.95em;text-align:center;width:100%;line-height:1.2}
+#action span{color:var(--coat)}
+#battle{width:100%;height:auto;display:block;image-rendering:pixelated}
+#hud{position:absolute;top:0;left:0;right:0;height:13%;padding:0 4%;background:#161128db;font-size:.98em}
+#hud span{width:37%}
+#right{text-align:right}
+#round,#caption,#title,#guide span:last-child,#close{color:var(--gold)}
+#player,#controls,#pairs,#task,#board,.line{display:grid;gap:var(--g)}
+#player{grid-template-columns:1fr 1.25fr 1fr 1fr;background:var(--rim);padding:3px;gap:3px}
+#player button{min-height:38px;border:0;padding:4px;background:#343458}
+#version,#watch,#sheet b,#head{color:var(--mint)}
+#version[aria-pressed=false]{color:var(--gold)}
+#table,#bench,#task{padding:var(--g) 13px}
+#goal,#guide{margin-bottom:6px}
+#target,#guide,#tip{color:var(--faint);font-size:.93em}
+#guide{padding-inline:3px}
+#pairs{grid-auto-flow:column;grid-auto-columns:1fr}
+#pairs button{padding:7px 0;gap:4px;position:relative;line-height:1.2}
+#pairs button:only-child{display:flex;justify-content:space-evenly;align-items:center}
+#pairs button[aria-pressed=true]{background:var(--night);border-color:var(--gold)}
+#pairs b{color:var(--muted,var(--faint))}
+#pairs .good{--muted:var(--mint)}
+#pairs .miss{--muted:var(--bad)}
+#bench{background:#20203b}
+.line{grid-template-columns:5.8em repeat(7,1fr) 2.55em;gap:5px;align-items:center}
+[data-role="0"]{--coat:#ffb085}
+[data-role="1"]{--coat:#97e5ff}
+[data-role="2"]{--coat:#e8b3ff}
+.line strong,.line output{color:var(--coat);text-align:center}
+.line small{font-size:.88em;margin-left:.4em}
+.line button{padding:3px 0;position:relative;min-height:43px}
+.line button:nth-of-type(2){margin-right:4px}
+.line button[aria-pressed=true]{background:var(--coat);color:var(--rim)}
+.line button:disabled{background:#2d2d4b;color:#a1a1c5}
+.line button.repeat{color:var(--coat);box-shadow:inset 0 -4px var(--coat)}
+.line button.played:after{content:"";position:absolute;top:3px;left:3px;border:3px solid currentColor;border-right-color:transparent;border-bottom-color:transparent}
+.line.fixed button{border:0;background:var(--night);min-height:36px}
+.line.fixed button[aria-pressed=true]{color:var(--coat);outline:1px solid var(--coat);outline-offset:-3px}
+.line.fixed small{color:var(--faint)}
+#controls{grid-template-columns:1fr 2.35fr 1fr}
+#controls button{min-height:46px}
+#advice{padding:8px 12px;min-height:68px;border-left:5px solid var(--mint);background:var(--night)}
+#advice.bad{border-color:var(--bad)}
+.bad #head{color:var(--bad)}
+#tip{margin-top:2px}
+#hint{flex-shrink:0;color:var(--night);background:var(--mint)}
+.gold{background:var(--gold);color:var(--night)}
+dialog{width:min(94vw,530px);max-height:91dvh;color:var(--cream);padding:15px}
+dialog::backdrop{background:#0a091dd9}
+#sheet{display:grid;gap:11px;margin-top:12px}
+#sheet p{line-height:1.55}
+#sheet button{padding:10px}
+.report{padding:9px;background:var(--night);border-left:4px solid var(--gold)}
+#sample{width:100%;height:32px;accent-color:var(--gold)}
+@media(max-height:840px) and (min-width:761px){
+ body{max-width:764px;--g:6px;font-size:15px}
+ header{padding:5px 0}
+ #guide,#goal{margin-bottom:4px}
+ .line button,#controls button{min-height:39px}
+ #advice{min-height:59px;padding:6px 9px}
+ #player button{min-height:35px}
+}
+@media(max-width:760px){
+ body{font-size:14px;--g:7px;padding-inline:7px}
+ header{padding:6px 0;gap:3px}
+ h1{font-size:1.1em}
+ h1 img{width:21px;height:auto;margin-right:5px}
+ nav{gap:3px}
+ button,a{padding-inline:8px}
+ main{border-width:3px}
+ #table,#bench,#task{padding-inline:7px}
+ #pairs button{font-size:.94em}
+ .line{grid-template-columns:3.1em repeat(7,1fr) 2.3em;gap:3px}
+ .line small{display:block;line-height:1.1;margin:0}
+ .line button:nth-of-type(2){margin-right:1px}
+ #hud{font-size:clamp(12px,3.3vw,15px)}
+ #advice{padding:6px;min-height:80px}
+}
+@media(max-width:390px){
+ body{font-size:13px;--g:5px;padding-inline:4px}
+ h1 img{width:18px;margin-right:4px}
+ nav{gap:2px}
+ button,a{padding-inline:6px;min-height:39px}
+ #table,#bench,#task{padding-inline:4px}
+ #pairs{gap:3px}
+ #pairs button{font-size:12px;padding-block:5px}
+ .line{grid-template-columns:2.6em repeat(7,1fr) 2.4em;gap:2px}
+ .line button,.line.fixed button{min-height:36px}
+ #controls button{min-height:40px}
+ #advice{min-height:75px;padding:5px}
+ #player button{min-height:35px}
+ #goal,#guide{margin-bottom:4px}
+ #hud{height:15%;font-size:12px;padding-inline:2%}
+}
+@media(max-height:710px) and (min-width:761px), (min-width:560px) and (max-width:760px) and (max-height:619px){
+ body{font-size:13px;--g:5px;padding-inline:5px}
+ header{padding:3px 0}
+ button,a{min-height:36px;padding:4px 6px}
+ main{display:grid;grid-template-columns:41% 1fr;column-gap:5px;padding:3px}
+ #arena{grid-column:1;grid-row:1/3;align-self:center}
+ #hud{font-size:12px;min-height:16px;line-height:1.3;height:16%;padding-inline:2%}
+ #action{font-size:12px;padding:1px}
+ #player{grid-template-columns:1fr 1fr}
+ #player button{min-height:34px}
+ #table,#bench{grid-column:2;padding:5px}
+ #bench{grid-row:2/4;align-self:center}
+ #task{display:contents}
+ #advice{grid-column:1;grid-row:3/5;min-height:83px;padding:5px}
+ #controls{grid-column:2;grid-row:4;padding:5px}
+ #pairs button{font-size:12px;padding-block:4px}
+ #goal,#guide{margin-bottom:4px}
+ .line{grid-template-columns:2.6em repeat(7,1fr) 2.4em;gap:2px}
+ .line small{display:block;margin:0}
+ .line button,#controls button{min-height:36px}
+ .line button:nth-of-type(2){margin-right:1px}
+}
+@media(min-width:761px) and (max-height:710px) and (min-height:440px){
+ body{max-width:1060px;font-size:15px;--g:8px}
+ header{padding:10px 0}
+ main{grid-template-columns:45% 1fr;gap:8px;padding:8px}
+ #hud,#action,#pairs button{font-size:14px}
+ #player{grid-template-columns:1fr 1.3fr 1fr 1fr}
+ .line button,#player button,#controls button{min-height:42px}
+ #table,#bench{padding:6px}
+ #controls{padding:0 6px}
+}
+@media(max-width:559px) and (max-height:695px), (min-width:560px) and (max-width:760px) and (min-height:620px) and (max-height:760px){
+ body{font-size:13px;--g:5px}
+ body{max-width:calc(300dvh - 1340px)}
+ #advice{min-height:74px}
+ .line button,.line.fixed button{min-height:36px}
+ #pairs button{padding-block:4px}
+ #controls button{min-height:40px}
+ #guide,#goal{margin-bottom:4px}
+ #player button{min-height:35px}
+ #action{font-size:12px;padding:1px}
+}
+@media(max-width:559px) and (max-height:554px){
+ body{max-width:420px;--g:3px}
+ header{padding:2px 0}
+ button,a,#controls button,#player button,.line button,.line.fixed button{min-height:31px;padding-block:3px}
+ #advice{min-height:58px;padding:3px 5px}
+ #pairs button{padding-block:3px}
+ #guide,#goal{margin-bottom:2px}
+}
+@media(max-width:559px) and (min-height:555px){
+ body{min-width:min(100%,320px)}
+}

@@ -1,0 +1,116 @@
+/* 仅给工作台内嵌的实验和手记使用浅色纸面。独立文章保留深色阅读样式。 */
+html.paper {
+  --ink:#fff5d8;
+  --plate:#ffebbd;
+  --bone:#432a31;
+  --bone-dim:#71503f;
+  --sage:#236b59;
+  --sage-dim:#568469;
+  --copper:#a34025;
+  --hairline:#d8b379;
+  --hairline-soft:#ebd9b6;
+  --accent:#8e391d;
+  --gold:#ffce62;
+  --frame:#693d35;
+  --fs-meta:clamp(.8rem,2vw,.9rem);
+}
+.paper body {color:var(--bone)}
+.paper h1 {color:var(--bone);background:none}
+.paper :is(p,li,.meta,.quote) {color:#5c4134}
+.paper :is(.meta,.lede) {color:var(--bone-dim)}
+.paper .quote {border-color:#bb6339}
+.paper .experiment-head h2 {color:var(--accent);font-weight:750}
+.paper .experiment-head button {color:var(--bone-dim);padding-right:2px}
+.paper .experiment-head button:hover,.paper .experiment summary:hover {color:var(--accent)}
+.paper .experiment .issue {font-size:1.07rem;margin:0 0 1rem;text-wrap:pretty}
+.paper .experiment .issue b {color:#844027}
+.paper .experiment :is(button,.policies span,.professions label,.choices label,.base-node,.role-nodes span) {
+  border-radius:0;
+}
+.paper .experiment :is(.policies span,.professions label,.choices label) {
+  border:2px solid #c19256;
+  background:#ffeac1;
+  box-shadow:inset 0 3px #fff9df,inset 0 -3px #f2cc92;
+}
+.paper .experiment :is(.professions,.choices) input {color-scheme:light;accent-color:#8e3d27}
+.paper .experiment :is(.policies label:hover span,.professions label:hover,.choices label:hover) {border-color:var(--frame)}
+.paper .experiment :is(.choices label,.professions label):has(:checked) {
+  border-color:#a94a24;
+  background:#ffdf8f;
+  box-shadow:inset 0 3px #fff0b3,inset 0 -3px #f6ae50;
+}
+.paper .policies input:checked + span {
+  background:var(--gold);
+  color:var(--bone);
+  border-color:var(--frame);
+  box-shadow:inset 0 3px #fff1a0,inset 0 -3px #ee9b43;
+}
+.paper .policies input:focus-visible + span,.paper .experiment :focus-visible {
+  outline:3px solid #266653;
+  outline-offset:2px;
+}
+.paper .experiment .reflection summary {color:var(--accent);font-weight:700}
+.paper .experiment .reflection {border-top-style:dashed;border-top-width:2px}
+.paper :is(.choices,.professions) svg {display:none}
+.paper :is(.choices,.professions) label::before {
+  content:'';
+  display:block;
+  width:72px;
+  height:72px;
+  image-rendering:pixelated;
+  background:url('./pixels/items.png') var(--col,0%) var(--row,0%)/300% 300% no-repeat;
+}
+.paper .choices label:has([value="pack"]) {--row:100%}
+.paper .professions label {--col:50%}
+.paper .professions label:first-child {--row:100%}
+.paper .professions label:nth-child(2):has(:checked) {--row:50%}
+.paper .professions label:last-child {--col:100%;--row:100%}
+.paper .professions label::before {width:54px;height:54px}
+.paper #containers .sort:enabled,.paper #dependencies #spend,.paper #rerun {
+  border:2px solid #284438;
+  background:#29725b;
+  color:#fffbea;
+  box-shadow:inset 0 3px #559773,inset 0 -3px #1a564b;
+}
+.paper #containers .sort:enabled:hover,.paper #dependencies #spend:hover,.paper #rerun:hover {background:#1b5a4b}
+.paper #containers .sort:disabled {border:2px dashed #b79566}
+.paper #containers #probe,.paper .map-tools button {
+  border:2px solid #af7b4b;
+  color:var(--bone);
+  background:#ffeab6;
+  font-weight:600;
+}
+.paper #containers #probe:hover,.paper .map-tools button:hover {border-color:var(--frame)}
+.paper .map-tools button[aria-disabled=true] {background:var(--gold);border-color:var(--frame)}
+.paper .comparison #after h3,.paper #verdict .fail b,
+.paper .chosen h3,.paper .dep-pair .chosen .location,
+.paper [data-owner="central"] #dep-log tr > :nth-child(2),
+.paper [data-owner="local"] #dep-log tr > :nth-child(3),
+.paper [data-method="retry"] .results > :first-child h3,
+.paper [data-method="direct"] .results > :last-child h3,
+.paper #event-number {color:var(--accent);font-weight:700}
+.paper #dep-log td {font-variant-numeric:tabular-nums}
+.paper .plots .crosshair {stroke:#40243d;fill:none;stroke-width:3.5}
+.paper .results strong {font-weight:650}
+@media (max-width:540px) {
+  .paper .experiment .issue {font-size:.97rem;margin-bottom:.8rem}
+  .paper .choices label::before {width:48px;height:48px}
+  .paper .professions label::before {width:45px;height:45px;margin-top:.25rem}
+  .paper .professions label {padding-top:1.1rem}
+}
+@media (max-width:360px) {
+  .paper #dep-log table,.paper .dep-pair dl {font-size:.74rem}
+}
+
+.paper .slots span::before {
+  background:#edc385;
+  box-shadow:inset 0 0 0 2px #a46740,inset 0 5px #d79a60,inset 0 -4px #ffdf99;
+}
+.paper .slots.stacked span:nth-child(-n+3)::before {background:#ffda81}
+.paper .slots i::before {filter:drop-shadow(0 2px #76412a4d)}
+.paper .slots b {color:#fff6cd}
+.paper #containers #probe {color:#582f25;border:2px solid #a5683a}
+.paper #verdict .pass b {color:#21634f}
+@media(max-width:360px) {
+  .paper .choices label::before {width:39px;height:39px}
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#241827">
+ <title>拍卖行最后一秒 · 阿猫的游戏后端实验室</title>
+ <meta name="description" content="带上拍卖槌，按服务器收件顺序处理出价，裁定谁能带走珍宝，并把落败者的金币退回。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./auction.css">
+ <script defer src="./auction-engine.js"></script>
+ <script defer src="./auction-scene.js"></script>
+ <script defer src="./auction.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" width="29" height="28" alt="">拍卖行最后一秒</h1>
+ <nav aria-label="拍卖行">
+  <button id="levels" aria-haspopup="dialog">选关</button>
+  <button id="help" aria-haspopup="dialog">玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<main hidden>
+ <section id="stage" aria-label="竞价台">
+  <canvas id="hall" width="360" height="122" aria-hidden="true"></canvas>
+  <div class="row" id="hud"><h2 id="title"></h2><b id="treasure"></b><b id="price"></b></div>
+ </section>
+ <section id="desk" aria-label="拍卖记录">
+  <div class="row" id="summary"><span id="brief"></span><button id="ledger" aria-haspopup="dialog">账本</button></div>
+  <div id="bids" role="group" aria-label="按到达时间选取出价单"></div>
+  <section id="advice" class="row" aria-label="本步任务">
+    <div role="status"><h2 id="head"></h2><p id="tip"></p></div>
+    <button id="hint" aria-haspopup="dialog">提示</button>
+  </section>
+  <div id="controls">
+   <button id="undo">撤销</button>
+   <div id="action"></div>
+   <button id="reset">重开</button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 开始拍卖。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

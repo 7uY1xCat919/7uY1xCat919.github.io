@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d36">
+<title>无缝大世界 · 阿猫的客户端实验室</title>
+<meta name="description" content="带阿猫从蜂蜜风车走到雪湾灯塔。沿途加载地图，比较同一条路开关预取后的等待次数。">
+<link rel="icon" href="./pixels/paw.png">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./world.css">
+<script defer src="./world-engine.js"></script>
+<script defer src="./world-scene.js"></script>
+<script defer src="./world.js"></script>
+</head>
+<body>
+<header>
+ <h1><img width="26" height="25" src="./pixels/paw.png" alt="">无缝大世界</h1>
+ <nav aria-label="探索工具">
+  <button id="stats" aria-haspopup="dialog">对比</button>
+  <button id="help" aria-haspopup="dialog">玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<main hidden>
+ <section id="field" aria-label="阿猫的旅途">
+  <div id="place" class="row"><strong id="zone"></strong><span id="progress"></span></div>
+  <div id="view">
+   <canvas id="world" width="288" height="160" tabindex="0" role="application" aria-label="探索地图。按方向键或 WASD 走路，也可以点地面寻路。"></canvas>
+   <span id="waiting" hidden>正在展开地图…</span>
+  </div>
+ </section>
+ <section id="desk" aria-label="地图状态与操作">
+  <div id="metric"><span>驻留 <b id="live"></b> 块</span><span>卸载 <b id="freed"></b> 块</span><span>等图 <b id="pauses"></b> 次</span></div>
+  <div id="quest" class="row">
+   <div><h2 id="objective"></h2><p id="advice" role="status"></p></div>
+   <button id="hint" aria-haspopup="dialog">提示</button>
+  </div>
+  <div id="actions">
+   <button id="preload" aria-pressed="true">预取 开</button>
+   <button id="grid" aria-pressed="false">分块线</button>
+   <button id="reset">重走</button>
+   <button id="guide" class="gold">跟随向导</button>
+  </div>
+  <div id="pad" role="group" aria-label="按住方向移动">
+   <button id="west" aria-label="向西走">←</button><button id="north" aria-label="向北走">↑</button>
+   <button id="south" aria-label="向南走">↓</button><button id="east" aria-label="向东走">→</button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 后开始旅途。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

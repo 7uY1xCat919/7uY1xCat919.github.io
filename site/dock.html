@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18253e">
+  <title>副本调度港 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="当一班副本调度员。整队不能拆，房间到期才释放。试着让每一艘猫船都能准时进港。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./dock.css">
+  <script defer src="./dock-engine.js"></script>
+  <script defer src="./dock-scene.js"></script>
+  <script defer src="./dock.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">副本调度港</h1>
+  <nav aria-label="港口导航">
+    <button id="levels" aria-haspopup="dialog">选关</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<noscript>请启用 JavaScript 以启动港口。</noscript>
+<main hidden>
+  <section id="port" aria-label="港口">
+    <div class="bar"><h2 id="level"></h2><span id="count"></span></div>
+    <canvas id="sea" width="384" height="144" aria-hidden="true"></canvas>
+  </section>
+  <section id="desk" aria-label="副本调度">
+    <div id="forecast">
+      <div id="arrival" role="status"></div>
+      <div id="queue"></div>
+      <button id="book" aria-haspopup="dialog">船期表</button>
+    </div>
+    <div id="piers" role="group" aria-label="选择整队停靠的码头"></div>
+    <div id="report">
+      <div role="status"><b id="status"></b><p id="reason"></p></div>
+      <button id="hint" aria-controls="advice" aria-expanded="false">提示</button>
+      <p id="advice" role="status"></p>
+    </div>
+    <div id="controls">
+      <button id="undo">撤销</button>
+      <button id="reset">重开本关</button>
+      <button id="action" class="gold">调度记录</button>
+    </div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="caption">
+  <div class="bar"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>

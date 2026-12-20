@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#281b29">
+  <title>匹配酒馆 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="给两支三人小队安排对手，照顾双排、治疗和等不及的客人。四夜排阵谜题，比较先到先排、战力平衡和自己的选择。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./tavern.css">
+  <script defer src="./tavern-engine.js"></script>
+  <script defer src="./tavern-scene.js"></script>
+  <script defer src="./tavern.js"></script>
+  <script defer src="./town-return.js"></script>
+</head>
+<body>
+<header>
+  <h1><img width="32" height="30" src="./pixels/paw.png" alt="">匹配酒馆</h1>
+  <nav aria-label="酒馆导航">
+    <button id="help" aria-haspopup="dialog" hidden>玩法</button>
+    <a href="./index.html#v-hero" id="home">回首页</a>
+  </nav>
+</header>
+<noscript>开启 JavaScript 后就能给冒险者安排座位，体验四夜匹配谜题。</noscript>
+<main hidden>
+  <div class="rail">
+    <button id="night" aria-haspopup="dialog"></button>
+    <span id="goal"></span>
+    <div class="book"><span id="round"></span><button id="book" aria-haspopup="dialog">来客簿</button></div>
+  </div>
+  <div class="hall" role="group" aria-label="选择要安排的队伍">
+    <canvas id="room" width="480" height="138" aria-hidden="true"></canvas>
+    <button class="team" id="berry"><span>莓果队 <b id="sum0">0</b></span></button>
+    <div class="gap" id="gap">VS</div>
+    <button class="team" id="mint"><span>薄荷队 <b id="sum1">0</b></span></button>
+    <div class="seats" id="seats0"></div>
+    <div class="seats" id="seats1"></div>
+  </div>
+  <div class="toolbar">
+    <div role="status" id="line"></div>
+    <div class="tools">
+      <button id="undo">撤销</button>
+      <button id="clear">清桌</button>
+      <button id="hint">提示</button>
+    </div>
+  </div>
+  <section id="queue" aria-label="等候的冒险者"></section>
+  <div class="footer">
+    <button id="back">上一桌</button>
+    <button id="compare" aria-haspopup="dialog">策略对比</button>
+    <button id="serve" class="primary">确认对局</button>
+  </div>
+  <div id="diagnosis" hidden>
+    <div role="alert" id="problems"></div>
+    <button id="adjust">试用建议</button>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">今晚你来安排对手</h2>
+  <p>卡片数字是战力。点一位客人加入亮框队伍，满三人后自动换队。也可以先选队伍再点客人，或把卡片拖到桌边。再点一次已入座的客人就能撤下。</p>
+  <p>每桌两队各三人，战力差要符合本夜的要求。带相同「双排」标记的伙伴必须同队。若本夜需要治疗，两队都要有治疗。</p>
+  <p>每桌结束后，留下的人排到队首。标「末轮」的客人再坐冷板凳就会离开。没有真实倒计时，你可以慢慢想。</p>
+  <p>打开「来客簿」预览后续预约。选齐本桌的客人后，还能预估下一桌的战力差。「策略对比」可以试用两种自动匹配。「提示」每次帮你调整一组座位。「上一桌」可撤回刚刚确认的对局。</p>
+  <p>按数字 1 到 8 选客人，按 A 或 D 换队，按 Z 撤销。四夜独立，切换会重新开局。所有数据都来自这间虚构酒馆。</p>
+  <form method="dialog"><button class="primary">知道了</button></form>
+</dialog>
+<dialog id="chapters" aria-labelledby="chapterTitle">
+  <h2 id="chapterTitle">挑一个晚上</h2>
+  <div id="levels"></div>
+  <p>选中任一晚都会从第一桌开始。本次通关记录保留到刷新。</p>
+  <form method="dialog"><button>回到当前桌</button></form>
+</dialog>
+<dialog id="ledger" aria-labelledby="ledgerTitle">
+  <div class="bookhead"><h2 id="ledgerTitle">今晚的来客簿</h2>
+    <form method="dialog"><button>继续排座</button></form>
+  </div>
+  <p id="lookahead"></p>
+  <div id="arrivals"></div>
+</dialog>
+<dialog id="policies" aria-labelledby="policyTitle">
+  <h2 id="policyTitle">这桌怎么排？</h2>
+  <div id="methods"></div>
+  <p id="space"></p>
+  <form method="dialog"><button>回酒馆</button></form>
+</dialog>
+<dialog id="receipt" aria-labelledby="resultTitle">
+  <h2 id="resultTitle"></h2>
+  <p id="tally"></p>
+  <div id="matches"></div>
+  <p id="lesson"></p>
+  <div class="options">
+    <button id="return">看这一桌</button>
+    <button id="restart">重开本夜</button>
+    <button class="primary" id="next">下一桌</button>
+  </div>
+</dialog>
+</body>
+</html>

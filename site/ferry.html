@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153948">
+  <title>跨服迁移大作战 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="驾驶猫猫飞艇在两座空岛之间迁移角色。编排停写、传输与交接顺序，解决回执丢失、目标服停机和旧存档覆盖。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./ferry.css">
+  <script defer src="./ferry-engine.js"></script>
+  <script defer src="./ferry-scene.js"></script>
+  <script defer src="./ferry.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" alt="" width="31" height="29">跨服迁移大作战</h1>
+  <nav aria-label="航行导航">
+    <button id="flights" aria-haspopup="dialog">航线</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<p id="loading">正在准备飞艇，请启用 JavaScript。</p>
+<main hidden>
+  <section id="field" aria-label="两区迁移状态">
+    <canvas id="sky" width="396" height="144" aria-hidden="true"></canvas>
+    <div class="island" id="coral">
+      <div><b>一区<span> · 珊瑚港</span></b><strong id="leftMode"></strong></div>
+      <p id="leftBag"></p>
+    </div>
+    <div class="island" id="mint">
+      <div><b>二区<span> · 薄荷湾</span></b><strong id="rightMode"></strong></div>
+      <p id="rightBag"></p>
+    </div>
+  </section>
+  <div id="registry">
+    <span id="owner"></span><span id="writers"></span><button id="log" aria-haspopup="dialog">航行日志</button>
+  </div>
+  <section id="desk" aria-label="指令编排">
+    <div class="row">
+      <h2 id="name"></h2>
+      <div class="links"><button id="undo">撤销</button><button id="reset">复原</button></div>
+    </div>
+    <div id="queue" role="group" aria-label="迁移顺序，点两张指令卡互换，也可用左右方向键移动"></div>
+    <div id="message">
+      <button id="hint" aria-controls="clue" aria-expanded="false">提示</button>
+      <div role="status"><b id="headline"></b><p id="reason"></p></div>
+      <div id="clue" role="status"></div>
+    </div>
+    <div id="responses" role="group" aria-label="故障处理方式" hidden></div>
+    <div id="controls">
+      <button id="back" aria-label="退回上一步">◀</button>
+      <button id="go" class="gold">启动迁移</button>
+      <button id="step">单步</button>
+      <button id="lab" class="mint" aria-haspopup="dialog">故障演练</button>
+    </div>
+    <p id="tip">拖动指令卡，或点两张卡互换顺序。</p>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="caption">
+  <div class="row"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,92 @@
+* {box-sizing:border-box}
+body {
+  --text:#432a31;
+  --green:#1b624f;
+  --rule:#dbb878;
+  margin:0;
+  color:var(--text);
+  background:#fff6df;
+  font:1rem/1.85 var(--font-sans);
+}
+a {color:inherit;text-decoration:none}
+a:focus-visible {outline:3px solid #238572;outline-offset:3px}
+header,footer,nav,.brand,li {display:flex;align-items:center}
+header,footer {justify-content:space-between}
+header {padding:.55rem clamp(1.2rem,5vw,5rem);background:#502f33;color:#fff4dc;font-weight:700}
+.brand {gap:.5rem;letter-spacing:.04em}
+img {image-rendering:pixelated}
+nav {gap:clamp(1.25rem,3.5vw,2.5rem)}
+header a {font-size:.96rem;line-height:44px}
+header a:hover,header [aria-current] {color:#ffce62}
+header a:focus-visible {outline-color:#ffce62}
+main,footer {width:min(100% - 3.2rem,47rem);margin:auto}
+section {padding:2rem 0;border-bottom:2px dashed var(--rule)}
+.intro {display:flex;flex-direction:row-reverse;align-items:center;gap:2rem;padding:3rem 0}
+.intro img {width:34%;height:auto;flex:none}
+h1,h2,p,ol {margin:0}
+h1 {font-size:clamp(2rem,4vw,2.7rem);letter-spacing:.025em;line-height:1.3}
+h2 {font-size:1.4rem}
+p {color:#654738;margin-top:.6rem}
+.intro b,.play strong {color:var(--text)}
+.github,.read,#experiments a,footer a {font-size:.93rem;color:var(--green);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.github {margin-top:.5rem}
+ol {list-style:none;padding:0;margin-top:1rem}
+li {gap:1rem}
+li + li {border-top:1px solid #e6ca93;--item-x:50%}
+li:nth-child(3) {--item-x:100%}
+.play {
+  flex:1;
+  display:grid;
+  grid-template-columns:72px 1fr;
+  align-items:center;
+  column-gap:1.25rem;
+  padding:1.05rem 0;
+}
+.play:before {
+  content:'';
+  grid-row:span 2;
+  width:72px;
+  height:72px;
+  image-rendering:pixelated;
+  background:url('./pixels/items.png') var(--item-x,0%) 0% / 300% 300%;
+}
+.play[href$="#case-04"]::before {
+  background-image:url('./pixels/rewards.png');
+  background-size:100% 300%;
+  background-position-x:0;
+}
+.play:is(:hover,:focus-visible)::before {background-position-y:50%}
+.play strong {font-size:1.12rem;line-height:1.55}
+.play strong:after {content:' ▶ 试玩';font-size:.85rem;color:var(--green);white-space:nowrap}
+.play span {font-size:.93rem;line-height:1.65;color:#72523c}
+li a:hover strong,main a:hover,footer a:hover {color:#a34025}
+#experiments nav {flex-wrap:wrap;row-gap:0;margin-top:.75rem}
+footer {padding:1rem 0 2.5rem}
+@media(max-width:640px) {
+  header {padding:.35rem 1rem}
+  header a {font-size:.85rem}
+  .brand {gap:.4rem}
+  .brand img {width:25.5px;height:24px}
+  nav {gap:1rem}
+  main,footer {width:calc(100% - 2.6rem)}
+  .intro {display:block;padding:1.4rem 0 .9rem}
+  .intro img {width:10.5rem;display:block;margin:0 auto .5rem}
+  .intro h1 {font-size:1.7rem;text-align:center}
+  h2 {font-size:1.18rem}
+  p {font-size:.94rem}
+  section {padding:1.35rem 0}
+  li {display:block;position:relative}
+  .play {grid-template-columns:54px 1fr;column-gap:.8rem;padding:.95rem 0 .7rem}
+  .play:before {width:54px;height:54px;align-self:start}
+  .play strong {font-size:1rem;line-height:1.6}
+  .play span {font-size:.87rem;margin-top:.25rem}
+  .play strong:after {content:'▶ 试玩';display:block;margin-top:.4rem}
+  .read {position:absolute;right:.2rem;top:2.1rem;font-size:.82rem}
+}
+@media(max-width:359px) {
+  nav {gap:.75rem}
+  .brand img {width:21px;height:20px}
+  .play {grid-template-columns:43px 1fr;column-gap:.55rem}
+  .play:before {width:43px;height:43px}
+  .play strong {font-size:.93rem}
+}

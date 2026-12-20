@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#242036">
+ <title>打击感实验室 · 阿猫的客户端实验室</title>
+ <meta name="description" content="挥动阿猫的小锤，把果冻打进金色靶心。给同一击换两套顿帧、击退、火花和镜头震动，慢放比较。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./impact.css">
+ <script defer src="./impact-engine.js"></script>
+ <script defer src="./impact-scene.js"></script>
+ <script defer src="./impact.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" alt="" width="28" height="28">打击感实验室</h1>
+ <nav aria-label="练习场">
+  <button id="levels" aria-haspopup="dialog">选关</button>
+  <button id="help" aria-haspopup="dialog">玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<main hidden>
+ <canvas id="stage" width="360" height="132" aria-hidden="true"></canvas>
+ <div class="row bar"><h2 id="title"></h2><span id="goal"></span><b id="score"></b></div>
+ <section id="board" aria-label="瞄准与打击">
+  <div class="row">
+   <label for="aim" id="power">蓄力 0%</label>
+   <span id="band"></span>
+  </div>
+  <input id="aim" type="range" min="0" max="100" value="0">
+  <div class="row actions">
+   <button id="hit">按住蓄力 · 松开挥锤</button>
+   <button id="next" hidden>下一关 ▶</button>
+   <button id="compare" aria-haspopup="dialog" disabled>对比回放</button>
+  </div>
+  <div class="row advice">
+   <div role="status" aria-atomic="true"><h3 id="head"></h3><p id="tip"></p></div>
+   <button id="hint" aria-haspopup="dialog">提示</button>
+  </div>
+  <div class="row switch">
+   <strong>手感</strong>
+   <button id="a" aria-pressed="false">A</button>
+   <button id="b" aria-pressed="true">B</button>
+   <button id="sound" aria-pressed="false">音效关</button>
+   <button id="reset">还原</button>
+  </div>
+  <div id="settings" role="group" aria-label="点按更换数值">
+   <button id="stop">顿帧<b></b></button>
+   <button id="force">击退<b></b></button>
+   <button id="fx">火花<b></b></button>
+   <button id="shake">震动<b></b></button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 后挥锤。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#171932">
+ <title>战斗服过载夜 · 阿猫的游戏后端实验室</title>
+ <meta name="description" content="巨兽攻城！为千人团战安排每帧 10 毫秒的服务器时间，处理伤害、远处怪物和战报积压。">
+ <link rel="icon" href="./pixels/paw.png">
+ <link rel="stylesheet" href="../hero/tokens.css">
+ <link rel="stylesheet" href="./tick.css">
+ <script defer src="./tick-engine.js"></script>
+ <script defer src="./tick-scene.js"></script>
+ <script defer src="./tick.js"></script>
+</head>
+<body>
+<header>
+ <h1><img src="./pixels/paw.png" alt="" width="29" height="28">战斗服过载夜</h1>
+ <nav aria-label="战斗服">
+  <button id="levels" aria-haspopup="dialog">选关</button>
+  <button id="help" aria-haspopup="dialog">玩法</button>
+  <a id="home" href="./index.html#v-hero">回首页</a>
+ </nav>
+</header>
+<main hidden>
+ <section id="stage" aria-label="城门战况">
+  <canvas id="battle" width="384" height="126" aria-hidden="true"></canvas>
+  <div class="row" id="hud"><h2 id="title"></h2><b id="clock"></b><b id="hp"></b></div>
+ </section>
+ <section id="desk" aria-label="本帧排程">
+  <div class="row" id="budget"><b id="load"></b><div id="meter" aria-hidden="true"></div><span id="carry"></span></div>
+  <div class="row" id="bar"><p id="brief"></p><button id="forecast" aria-haspopup="dialog">看预报</button></div>
+  <div id="jobs" role="group" aria-label="点选要在本帧运行的任务"></div>
+  <div id="advice" class="row">
+   <div role="status"><h2 id="head"></h2><p id="tip"></p></div>
+   <button id="hint" aria-haspopup="dialog">提示</button>
+  </div>
+  <div id="controls">
+   <button id="undo">撤销</button>
+   <button class="gold" id="run">运行本帧</button>
+   <button id="reset">重开</button>
+  </div>
+ </section>
+</main>
+<noscript>请启用 JavaScript 开始安排战斗。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+ <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+ <div id="sheet"></div>
+</dialog>
+</body>
+</html>

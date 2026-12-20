@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验回看 · 阿猫的工作台</title>
+<link rel="icon" href="./pixels/paw.png">
+<link rel="stylesheet" href="./journal.css">
+<script defer src="../src/experiment-journal.js"></script>
+<script defer src="./journal.js"></script>
+</head>
+<body>
+<main>
+<header><a id="back" href="./index.html#v-work">← 回工作台</a><a href="./lab.html">游戏大厅 →</a></header>
+<h1><img src="./pixels/paw.png" width="30" height="28" alt="">实验回看</h1>
+<nav aria-label="选择实验"><a href="#case-01">整理宝箱</a><a href="#case-02">体力同步</a><a href="#case-04">奖励重试</a></nav>
+<section>
+<h2 id="title"></h2>
+<p id="empty">还没有记录，先回工作台试一次吧。</p>
+<div id="detail" hidden>
+  <div class="record">
+    <div class="record-head">
+      <button type="button" aria-label="上一次领取" class="older">◀</button>
+      <h3></h3>
+      <button type="button" aria-label="下一次领取" class="newer">▶</button>
+    </div>
+    <div class="balances">
+      <div>每次请求都发<p><span></span><strong></strong></p></div>
+      <div>同一单只发一次<p><span></span><strong></strong></p></div>
+    </div>
+    <div class="inventory">
+      <p class="decision"><span></span><span></span><b></b></p>
+      <div class="slot-change" aria-hidden="true">
+        <div></div><span>→</span><div></div>
+      </div>
+    </div>
+    <div class="dependency-record">
+      <div class="edits">
+        <div>基类判断职业<strong></strong><span></span></div>
+        <div>职业调用基类<strong></strong><span></span></div>
+      </div>
+      <table class="calls" aria-label="三人的体力同步调用">
+        <thead><tr><th scope="col">职业</th><th scope="col"></th><th scope="col"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="reason"></p>
+  </div>
+
+<button id="action" type="button"></button></div>
+<p role="status" class="status"></p>
+</section>
+<footer>只显示你在当前标签页的游戏操作。重置实验会清空对应记录。</footer>
+</main></body></html>

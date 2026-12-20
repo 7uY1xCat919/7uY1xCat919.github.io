@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 03 · 事件为什么总刷不出来？ · 阿猫 个人站</title>
+<meta name="description" content="地图只剩一个可用位置。用同一批随机点验证，加倍尝试和先筛选位置能各救回多少次刷新。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="案例 03 · 事件为什么总刷不出来？ · 阿猫 个人站">
+<meta property="og:description" content="地图只剩一个可用位置。用同一批随机点验证，加倍尝试和先筛选位置能各救回多少次刷新。">
+<meta property="og:url" content="https://7uy1xcat919.github.io/site/case-03.html">
+<meta property="og:image" content="https://7uy1xcat919.github.io/og.png">
+<meta property="og:image:alt" content="阿猫的个人站 · 游戏后端互动案例">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d2703f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./leaf.css">
+<link rel="stylesheet" href="./experiment.css">
+<link rel="stylesheet" href="./sampling.css">
+<link rel="stylesheet" href="./paper.css">
+<script defer src="./sampling.js"></script>
+<script src="./play.js"></script>
+</head>
+<body>
+
+<main class="wrap case-page">
+
+  <div class="top">
+    <a href="./about.html">← 关于</a>
+    <span class="dim">案例 03</span>
+  </div>
+
+  <h1 class="title--plain">事件为什么总刷不出来？</h1>
+
+  <p class="meta">游戏后端 · 2026 · 我独立提的 <a href="#story" class="skip-experiment">直接读完整案例 ↓</a></p>
+
+  <p class="lede">
+    有些地图事件偶尔刷不出来。我查了选点逻辑，每次先在全图随机选一个点，位置不合适就再试，
+    <b>最多试一百次。</b>如果地图上只有一个位置符合条件，一百次够吗？
+  </p>
+
+  <section class="experiment" id="sampling" aria-labelledby="sampling-title" hidden>
+    <div class="experiment-head">
+      <h2 id="sampling-title">
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M2 1h10v2h2v2h2v14H2zm2 2v14h10V7h-4V3zm2 6h6v2H6zm0 4h5v2H6z"/>
+        </svg>
+        异常反馈 <span>#003</span>
+      </h2>
+      <button type="button" id="sampling-reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 10a8.5 8.5 0 1 1 .5 6M4 4v6h6"/>
+        </svg>重置
+      </button>
+    </div>
+    <p class="issue">地图有空位，随机试了 100 次却没刷出事件。<b>你会怎么改？</b></p>
+    <fieldset class="policies">
+      <legend class="visually-hidden">选择事件的选点方法</legend>
+      <div>
+        <label><input type="radio" name="strategy" value="100" checked><span>原版 100 次</span></label>
+        <label><input type="radio" name="strategy" value="200"><span>加到 200 次</span></label>
+        <label><input type="radio" name="strategy" value="direct"><span>先筛再选</span></label>
+      </div>
+    </fieldset>
+    <p id="comparison" role="status"></p>
+    <div class="map-tools">
+      <span id="positions"></span>
+      <button type="button" id="one-spot">只留 1 个</button>
+      <button type="button" id="empty">清空位置</button>
+    </div>
+    <div class="pair settings">
+      <div>
+        <label for="area">可用占比</label>
+        <span id="area-value"></span>
+        <input id="area" type="range" min="0" max="5" step="0.1" value="1">
+      </div>
+      <div>
+        <label for="limit">左图上限</label>
+        <span id="limit-value"></span>
+        <input id="limit" type="range" min="1" max="200" value="100">
+      </div>
+    </div>
+    <div class="pair results">
+      <div>
+        <h3>全图随机试</h3>
+        <span>漏刷 <strong id="rejected"></strong> 次</span>
+      </div>
+      <div>
+        <h3>先筛再选</h3>
+        <span>漏刷 <strong id="unavailable"></strong> 次</span>
+      </div>
+    </div>
+    <div class="inspect">
+      <div>
+        <b id="event-number" role="status"></b>
+        <button id="next-miss" type="button" aria-controls="replay rejection-grid construction-grid">找下一次漏刷 →</button>
+      </div>
+      <div class="pair" id="replay" role="status"><span id="trial"></span><span id="picked"></span></div>
+    </div>
+    <div class="pair plots">
+      <div>
+        <svg id="rejection-grid" tabindex="0" role="slider" aria-label="全图随机试，选择要复盘的刷新" aria-valuemin="1" aria-valuemax="1000">
+          <path class="hit"/><path class="miss"/><rect class="crosshair" width="20" height="20"/>
+        </svg>
+        <span id="draws"></span>
+      </div>
+      <div>
+        <svg id="construction-grid" tabindex="0" role="slider" aria-label="先筛再选，选择要复盘的刷新" aria-valuemin="1" aria-valuemax="1000">
+          <path class="hit"/><path class="miss"/><rect class="crosshair" width="20" height="20"/>
+        </svg>
+        <span id="direct"></span>
+      </div>
+    </div>
+    <p class="grid-help">点任一格或按方向键，对照同一次刷新。</p>
+    <div class="key">
+      <span id="round"></span><span class="hit">● 选中</span><span class="miss">× 漏刷</span>
+      <button id="rerun" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 10a8.5 8.5 0 1 0-.5 6M20 4v6h-6"/>
+        </svg>再跑一轮
+      </button>
+    </div>
+    <p id="prediction"></p>
+    <details class="reflection">
+      <summary>阿猫最后怎么选？</summary>
+      <p>我先按地图难度和玩法归属筛出可用区域，再从里面随机取点。只要还有一个位置可用，选点就能成功。如果一个都没有，就要回头查地图和规则。</p>
+      <p>可以把可用位置从一个减到零。右图同样会漏刷，但这次连一个点都不用抽。</p>
+    </details>
+    <details>
+      <summary>这组数字怎么算？</summary>
+      <p>用 1,000 个等概率位置模拟地图，把可用位置排在前面。图里每一格是一次刷新。切换策略、调参数或重置都沿用本轮随机数，只有「再跑一轮」会换一批。</p>
+      <p>左图用拒绝采样，每次从全图独立取点。可用占比为 p，最多取 n 次，连续落空的概率为 (1 − p)ⁿ。平均取点次数包括漏刷时的所有尝试。</p>
+      <p>右图用构造采样，把同一次刷新的首个随机数映射到可用位置。图中只统计取点，没有计入筛选和缓存的成本。</p>
+    </details>
+  </section>
+
+  <section id="story">
+    <h2><span class="n">01</span>问题出在「拒绝了再试」</h2>
+    <p>
+      这套流程叫拒绝采样：从全集里随机取，验一遍约束，不过就扔掉重来。
+      约束宽松时它很舒服，写起来只要三行。约束一紧，命中率就掉，
+      而<b>重试次数是有上限的</b>——上限一到，事件就不刷了，表现为「刷不出来」。
+    </p>
+    <p>
+      更麻烦的是它把问题藏住了：日志里只有「重试超限」，看起来像概率问题，
+      实际上是采样方式和约束条件不匹配。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>改成先算出可行域，再在里面撒点</h2>
+    <p>
+      把顺序倒过来：先按约束算出<b>所有满足条件的区域</b>（地图难度符合、玩法归属符合），
+      然后只在这些区域里采样。后续刷新检测里那一项难度判断也就可以去掉——
+      因为撒下去的点天然满足它。
+    </p>
+    <p>
+      这叫构造采样。代价是要先算一遍可行域。只要可行域非空，<b>随机性只影响选哪个点，
+      不再影响选不选得到</b>。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>推进时撞上的三个判断</h2>
+    <ul>
+      <li>两个玩法区域重叠时怎么办——策划没定义。我定的规则是<b>以难度高的为准</b>，然后回去让策划确认，而不是自己默默选一个。</li>
+      <li>多个同难度区域重叠时，这块地是生效一次还是多次——会直接影响选点概率。确认<b>只生效一次</b>。</li>
+      <li>生效区域很大时，实时算还是缓存<b>先做实验拿数据再定</b>，不为想象中的性能问题提前动手。</li>
+    </ul>
+  </section>
+
+  <div class="quote">
+    第二个判断比第一个重要：重叠区域怎么算，会悄悄改变概率分布——而没人会在需求里写这件事。
+  </div>
+
+  <div class="back">
+    <a href="./index.html#case-03">回工作台试玩</a>
+    <a href="./about.html">关于阿猫</a>
+  </div>
+
+</main>
+
+</body>
+</html>

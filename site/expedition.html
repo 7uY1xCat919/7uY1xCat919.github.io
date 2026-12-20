@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#182d38">
+  <title>跨区组队远征 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="带四位队友一起跨区开本。挑机房，等空位，把唯一的中继线路留给最需要的伙伴。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./expedition.css">
+  <script defer src="./expedition-engine.js"></script>
+  <script defer src="./expedition-scene.js"></script>
+  <script defer src="./expedition.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" width="27" height="26" alt="">跨区组队远征</h1>
+  <nav aria-label="远征导航">
+    <button id="levels" aria-haspopup="dialog">选关</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<noscript>请启用 JavaScript 查看远征地图。</noscript>
+<main hidden>
+  <section id="chart" aria-label="远征地图">
+    <div class="bar"><h2 id="chapter"></h2><span id="objective"></span></div>
+    <div id="map" role="group" aria-label="选择机房">
+      <canvas id="terrain" width="432" height="188" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <section id="desk" aria-label="队伍路线">
+    <div class="bar" id="line">
+      <strong id="summary"></strong>
+      <button id="schedule" aria-haspopup="dialog">预报</button>
+    </div>
+    <div id="players" role="group" aria-label="四位队员"></div>
+    <div id="report">
+      <div role="status"><b id="status"></b><p id="reason"></p></div>
+      <button id="hint" aria-controls="tip" aria-expanded="false">提示</button>
+      <p id="tip" role="status"></p>
+    </div>
+    <div id="controls">
+      <button id="undo">回退</button>
+      <button id="reset">重开</button>
+      <button id="wait">等 10 秒</button>
+      <button id="launch" class="gold">全队出发</button>
+    </div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="caption">
+  <div class="bar"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>

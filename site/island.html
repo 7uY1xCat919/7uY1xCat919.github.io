@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>造岛工坊 · 海风邮局</title>
+<meta name="description" content="在阿猫的海图上放岛、连航线，做一关可以离线带走的送信游戏。">
+<meta name="theme-color" content="#78c8f6">
+<link rel="icon" href="./pixels/paw.png">
+<link rel="stylesheet" href="../hero/tokens.css">
+<link rel="stylesheet" href="./post.css">
+<link rel="stylesheet" href="./island.css">
+<script defer src="./post-routes.js"></script>
+<script defer src="./post-sea.js"></script>
+<script defer src="./island-rules.js"></script>
+<script defer src="./post-pack.js"></script>
+<script defer src="./island.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <header>
+    <h1><img src="./pixels/chart.png" alt="" width="56" height="48">造岛工坊</h1>
+    <nav aria-label="工坊导航">
+      <a href="./post.html" id="post">回邮局</a>
+      <button id="templates">样图</button>
+      <button id="export" class="primary" disabled>导出关卡</button>
+    </nav>
+  </header>
+  <div id="desk" hidden>
+    <section id="board" aria-label="海图画布">
+      <div class="settings">
+        <label title="修改关卡名"><input id="chartName" aria-label="关卡名，最多八个字" maxlength="8" value="柠檬湾" autocomplete="off" spellcheck="false"><i aria-hidden="true"></i></label>
+        <button id="sky" aria-label="切换海景"><i aria-hidden="true"></i><span>晴空</span></button>
+      </div>
+      <div id="surface"><div id="grid" role="group" aria-label="十五个位置，方向键选择，回车操作，Esc 取消连线">
+        <canvas id="lanes" aria-hidden="true"></canvas>
+        <div id="plots"></div><div id="markers"></div>
+      </div></div>
+      <p id="instruction" role="status"></p>
+    </section>
+    <section id="tools" aria-label="造岛工具">
+      <div class="commands">
+        <button id="undo" aria-keyshortcuts="Control+z"><i class="undo" aria-hidden="true"></i>撤销</button>
+        <button id="redo" aria-keyshortcuts="Control+Shift+z"><i class="undo" aria-hidden="true"></i>重做</button>
+        <button id="eraser" data-tool="erase"><i class="rubber" aria-hidden="true"></i>擦除</button>
+      </div>
+      <h2>岛屿</h2>
+      <div class="palette pieces" role="group" aria-label="岛屿工具">
+        <button data-tool="pier"><i class="art"></i>码头</button>
+        <button data-tool="house"><i class="art"></i>小屋</button>
+        <button data-tool="palm"><i class="art"></i>椰岛</button>
+        <button data-tool="light"><i class="art"></i>灯塔</button>
+      </div>
+      <h2>航线</h2>
+      <div class="palette paths" role="group" aria-label="航线工具">
+        <button data-tool="both"><i></i>双向</button>
+        <button data-tool="one"><i></i>单向</button>
+        <button data-tool="high"><i></i>涨潮</button>
+        <button data-tool="low"><i></i>退潮</button>
+      </div>
+      <div id="verdict" role="status">
+        <b id="result"></b><span id="detail"></span>
+      </div>
+      <div class="run">
+        <button id="solution" aria-pressed="false">看解法</button>
+        <button id="play" class="primary"><i aria-hidden="true"></i>试玩</button>
+      </div>
+      <small id="save"></small>
+    </section>
+  </div>
+  <p id="fallback">工坊需要启用脚本。你可以用相邻的岛连接码头、小屋和灯塔，再试玩自己设计的邮路。</p>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="paper">
+    <div class="bar"><h2 id="heading">选择起点</h2><button id="close" aria-label="关闭"></button></div>
+    <div id="content"><div class="choices"></div><p>切换样图后，可以用「撤销」找回刚才的海图。</p></div>
+  </div>
+</dialog>
+<iframe hidden title="试玩当前海图" sandbox="allow-scripts" id="player"></iframe>
+<img id="sheet" src="./pixels/sea-post.png" width="256" height="168" hidden alt="">
+</body>
+</html>

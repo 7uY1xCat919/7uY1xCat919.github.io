@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#24192e">
+  <title>赛季结榜夜 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="指挥赛季结算。核对战报、处理同分、冻结榜单，在奖励超时时查清背包里究竟收到了几份。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./season.css">
+  <script defer src="./season-engine.js"></script>
+  <script defer src="./season-scene.js"></script>
+  <script defer src="./season.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="./pixels/paw.png" alt="" width="30" height="28">赛季结榜夜</h1>
+  <nav aria-label="结榜夜导航">
+    <button id="book" aria-haspopup="dialog">赛季</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回首页</a>
+  </nav>
+</header>
+<p id="loading">颁奖台准备中，请启用 JavaScript。</p>
+<main hidden>
+  <section id="screen" aria-label="赛季排名">
+    <div id="marquee">
+      <b id="season"></b>
+      <span id="status"></span>
+      <button id="board" aria-haspopup="dialog">榜单明细</button>
+    </div>
+    <div id="theatre">
+      <canvas id="stage" aria-hidden="true" width="396" height="142"></canvas>
+      <div id="podium0"></div><div id="podium1"></div><div id="podium2"></div>
+    </div>
+    <div id="strip"><span id="fourth"></span><span id="news"></span></div>
+  </section>
+  <section id="desk" aria-label="结算台">
+    <div class="row">
+      <h2 id="heading"></h2>
+      <div class="actions">
+        <button id="records" aria-haspopup="dialog">流水</button>
+        <button id="undo">撤销</button>
+        <button id="restart">重开</button>
+      </div>
+    </div>
+    <div id="ticket" role="status"></div>
+    <div id="choices" role="group" aria-label="选择处理方式"></div>
+    <p id="hint"></p>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="caption">
+  <div class="row"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>
