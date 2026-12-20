@@ -12,8 +12,12 @@
  <script defer src="./replay-engine.js"></script>
  <script defer src="./replay-scene.js"></script>
  <script defer src="./replay.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="修复战报里最早的分歧" data-start="逐个点帧号对照生命和护盾" data-win="重新验算每帧都吻合">
 <header>
  <h1><img src="./pixels/paw.png" width="30" height="28" alt="">战斗回放侦探</h1>
  <div id="modes" role="group" aria-label="侦查模式" hidden>
@@ -46,7 +50,7 @@
     <div id="dial" class="row"><button id="minus" aria-label="减小种子">−</button><b id="seed"></b><button id="plus" aria-label="增大种子">＋</button></div>
    </div>
    <div id="controls">
-    <button id="reset" aria-haspopup="dialog">重来</button>
+    <button id="reset" data-game-again aria-haspopup="dialog">重来</button>
     <button id="hint">提示</button>
     <button id="lock" class="gold">锁定此帧</button>
     <button id="verify" class="gold">重新验算</button>
@@ -78,10 +82,12 @@
   <div id="clientActions">
    <button id="cHint">提示</button>
    <button id="cCheck" class="gold">跨帧率复验</button>
+   <button id="cRetry" data-game-again hidden>重查本案</button>
    <button id="cNext" hidden>下一案</button>
   </div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <dialog id="modal" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
  <div id="sheet"></div>

@@ -12,8 +12,12 @@
   <script defer src="./ferry-engine.js"></script>
   <script defer src="./ferry-scene.js"></script>
   <script defer src="./ferry.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="帮阿橘带齐战利品跨服" data-start="点两张指令卡把停写排在最前" data-win="行李齐全且只有一处可写">
 <header>
   <h1><img src="./pixels/paw.png" alt="" width="31" height="29">跨服迁移大作战</h1>
   <nav aria-label="航行导航">
@@ -59,6 +63,7 @@
     <p id="tip">拖动指令卡，或点两张卡互换顺序。</p>
   </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <dialog id="dialog" aria-labelledby="caption">
   <div class="row"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
   <div id="content"></div>

@@ -60,6 +60,7 @@ function draw(){
  $('next').hidden=!last?.won;
  $('next').textContent=stage===E.stages.length-1?'战绩':'下一关 ▶';
  $('controls').classList.toggle('clear',!!last?.won);
+ $('advice').toggleAttribute('data-game-result',!!last&&selected===null);
  $('hint').hidden=!!last?.won;
  if(selected!==null){
   tell('已选'+E.names[selected]+' · '+E.label(plan[selected]),'点另一格交换掉落，再点原格取消。');
@@ -74,7 +75,7 @@ function draw(){
    '挨了 '+row.counters+' 次反击，每次扣 '+row.damage+' 血。换掉落再试。';
   tell(E.result(last),why,!last.won);
  }else if(!battle){
-  tell(map().task,'点两格交换掉落，打赢才领取。阿猫先攻。');
+  tell(map().task,'点两格交换奖励，再点「出发」。打赢才拿到奖励。');
  }
  paint();
 }
@@ -193,7 +194,7 @@ $('run').onclick=embark;
 $('next').onclick=()=>stage===E.stages.length-1?levels():reset(stage+1);
 $('reset').onclick=()=>reset(stage);
 $('help').onclick=()=>popup('把战利品摆到山路上',
- '从左向右连打五场。点两只怪物或下方两格，交换它们的掉落。战胜后立即领取，生命不会自动补满。',
+ '从左往右连打五场。打赢才领取奖励，生命不会自动补满。点狮王可侦察。',
  '阿猫有 12 血、3 攻，每刀先手。敌人若存活就按攻击力反击一次，任一方血量归零便结束战斗。',
  '累计 4、8 经验时，攻击升到 5、7。第二关的鱼干回复 5 血，最高 12。第三关的双击让下一战首刀伤害翻倍。',
  '数字键 1 至 4 选格，G 出发或跳过演出，R 重置。开启系统减弱动效可直接看结果。数据为本地虚构模拟。');

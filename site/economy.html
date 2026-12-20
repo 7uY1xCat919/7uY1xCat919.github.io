@@ -13,8 +13,12 @@
  <script defer src="./economy-engine.js"></script>
  <script defer src="./economy-scene.js"></script>
  <script defer src="./economy.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="七天内卖出至少41条鱼" data-start="先选发赏金再点开市" data-win="周末最多留144币">
 <header>
  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">猫币经济模拟器</h1>
  <nav aria-label="猫港鱼市">
@@ -43,10 +47,11 @@
    <button id="next" class="gold" hidden></button>
    <button id="ledger" aria-haspopup="dialog">账本</button>
    <button id="compare" aria-haspopup="dialog">对比</button>
-   <button id="reset">重开</button>
+   <button id="reset" data-game-again>重开</button>
   </div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 进入猫港鱼市。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

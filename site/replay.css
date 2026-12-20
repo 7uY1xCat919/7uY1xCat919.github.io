@@ -100,7 +100,7 @@ dialog::backdrop{background:#120d20d6}
  #slots{gap:3px}
 }
 
-@media(max-width:609px) and (max-height:749px){
+@media(max-width:609px) and (max-height:749px), (min-width:610px) and (min-height:481px) and (max-height:560px){
  #arena{padding:43px 0 34px;background:#261d37}
  .view b{font-size:.82rem;background:transparent}
  .view .hp{font-size:.72rem;top:22px;line-height:1.4;left:2%;right:2%}
@@ -134,7 +134,7 @@ dialog::backdrop{background:#120d20d6}
  #patches button{font-size:.8rem;min-height:32px;padding:3px}
 }
 @media(min-width:801px) and (min-height:481px) and (max-height:650px){
- header,main{max-width:770px}
+ header,main{max-width:clamp(595px,calc(330dvh - 1340px),770px)}
  .view,.hp{font-size:.85rem}
 }
 
@@ -177,7 +177,26 @@ dialog::backdrop{background:#120d20d6}
 #fixes,#clientActions{margin-top:9px}
 #fixes{grid-template-columns:repeat(2,minmax(0,1fr))}
 #clientActions{grid-template-columns:1fr 2fr}
-#cNext{grid-column:1/-1}
+#controls:has(#next:not([hidden])){grid-template-columns:1fr 2fr}
+/* 此宽度内画布仍横排双视角，时间轴和修复控件放在画布右侧。 */
+@media(min-width:550px) and (max-width:609px) and (max-height:560px), (min-width:610px) and (min-height:481px) and (max-height:560px){
+ header,main{width:98%}
+ h1{font-size:.91rem}
+ h1 img{display:none}
+ main{display:grid;grid-template-columns:43% 57%;align-items:center}
+ #title,#arena{grid-column:1}
+ #title{grid-row:1}
+ #title h2,#match{font-size:.77rem}
+ #arena{grid-row:2}
+ .view .hp span{font-size:.69rem}
+ .view p{font-size:.72rem}
+ #lab,#frameLab{grid-column:2;grid-row:1/3;min-width:0}
+ #frameLab #trace{margin:4px 0}
+ #slots button{min-height:33px;padding:3px 1px;font-size:.78rem}
+ #frameLab #diagnosis{font-size:.82rem;padding:4px 7px}
+ #reason{font-size:.78rem;line-height:1.33}
+ #frameLab :is(#strikes,#fixes,#clientActions){margin-top:4px}
+}
 @media(max-width:800px),(max-height:720px){
  #modes button{font-size:.84rem;padding-inline:5px}
  #frameLab{padding:6px 8px 10px}
@@ -205,6 +224,18 @@ dialog::backdrop{background:#120d20d6}
  #reason{font-size:.78rem;line-height:1.35}
  #diagnosis{font-size:.82rem;padding:4px 6px}
  #strikes,#fixes,#clientActions{margin-top:4px}
+}
+@media(min-width:550px) and (max-width:649px) and (max-height:560px){
+ header{flex-wrap:nowrap;padding-block:2px}
+ header #modes{order:initial;width:auto}
+ header #modes button{flex:auto;padding-inline:5px;font-size:.79rem}
+ #frameLab{padding:4px}
+ #frameLab #strikes button{font-size:.72rem;padding:3px 1px;min-height:32px}
+ #frameLab button{padding:3px 2px;min-height:32px}
+ #frameLab #trace{gap:4px;padding-block:3px}
+ #frameLab #ruler{height:8px}
+ #lab{padding:3px 5px}
+ #lab #seek,#lab #play{min-height:32px;height:32px;padding-block:3px}
 }
 @media(max-width:610px) and (min-height:750px){
  main:has(#frameLab:not([hidden])) #arena{width:min(100%,max(264px,calc(85vh - 401px)))}

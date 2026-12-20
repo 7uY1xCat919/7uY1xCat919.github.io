@@ -412,10 +412,17 @@ a[href="#snow"] img{object-position:50% 68%}
 <body>
 <main id="shelf">
 <header>
-  <h1><img src="./pixels/paw.png" alt="">阿猫的游戏大厅</h1>
-  <input id="gameSearch" type="search" aria-label="搜索游戏" placeholder="搜游戏或玩法" autocomplete="off">
+  <h1><img src="./pixels/developer.png" alt="">阿猫的游戏大厅</h1>
+  <label class="find-game">
+    <input id="gameSearch" type="search" aria-label="搜索游戏或玩法" placeholder="搜游戏或玩法" autocomplete="off">
+    <kbd aria-hidden="true">Ctrl K</kbd>
+  </label>
   <a class="back-home" href="./index.html#v-hero">◀ 回首页</a><div id="groups" role="group" aria-label="游戏分组"></div>
 </header>
+<div class="selection">
+  <h2 id="collectionTitle">初玩精选</h2>
+  <a id="resume" hidden></a>
+</div>
 <p id="matchStatus" role="status" hidden></p>
 <div id="activities" hidden>
 <a id="lanternDoor" hidden>
@@ -441,6 +448,15 @@ a[href="#snow"] img{object-position:50% 68%}
     <path fill="#fff" d="M4 2h14v1H4zM1 4h3v1H1zM3 14h2v3H3z"/>
   </svg>
   <b>故障来电</b><span id="callLabel">接听 ▶</span>
+</a>
+<h2 id="casualTitle">休闲玩法</h2>
+<a id="postDoor" href="./post.html">
+  <img src="./pixels/postbox.png" alt="">
+  <span><b>海风邮局</b><small>开船送信，找出最短邮路。</small></span>
+</a>
+<a id="islandDoor" href="./island.html">
+  <span class="island-art" aria-hidden="true"></span>
+  <span><b>造岛工坊</b><small>设计海岛，画一条自己的邮路。</small></span>
 </a>
 </div>
 <noscript>请启用 JavaScript 后选关。</noscript>
@@ -889,6 +905,8 @@ $('leave').onclick=()=>{location.hash=location.hash.startsWith('#calls/')?'calls
 window.addEventListener('hashchange',openGame);
 select(group);openGame();
 </script>
+<script src="./saves.js"></script>
 <script src="./hall.js"></script>
+<script src="./return-path.js"></script>
 </body>
 </html>

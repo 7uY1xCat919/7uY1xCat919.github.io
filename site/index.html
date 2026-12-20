@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>阿猫的个人站</title>
-<meta name="description" content="在草地上逗逗阿猫，去小镇办一场灯会，或在游戏大厅体验游戏开发。">
+<meta name="description" content="阿猫的游戏工坊里，游戏开发也能玩。给百只小猫开服，查一次火球判定，或帮冒险者安排升级奖励。">
 <meta name="theme-color" content="#78c8f6">
 <link rel="canonical" href="https://7uy1xcat919.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="阿猫 个人站">
 <meta property="og:title" content="阿猫的个人站">
-<meta property="og:description" content="在草地上逗逗阿猫，去小镇办一场灯会，或在游戏大厅体验游戏开发。">
+<meta property="og:description" content="阿猫的游戏工坊里，游戏开发也能玩。给百只小猫开服，查一次火球判定，或帮冒险者安排升级奖励。">
 <meta property="og:url" content="https://7uy1xcat919.github.io/">
 <meta property="og:image" content="https://7uy1xcat919.github.io/og.png">
 <meta property="og:image:alt" content="阿猫坐在像素草地上，邀请你试玩游戏后端实验">
@@ -18,54 +18,88 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="阿猫的个人站">
-<meta name="twitter:description" content="在草地上逗逗阿猫，去小镇办一场灯会，或在游戏大厅体验游戏开发。">
+<meta name="twitter:description" content="阿猫的游戏工坊里，游戏开发也能玩。给百只小猫开服，查一次火球判定，或帮冒险者安排升级奖励。">
 <meta name="twitter:image" content="https://7uy1xcat919.github.io/og.png">
 <link rel="icon" href="./pixels/paw.png">
+<link rel="preload" as="image" href="./pixels/valley.png" media="(aspect-ratio > 3/2)">
+<link rel="preload" as="image" href="./pixels/hills.png" media="(4/5 < aspect-ratio <= 3/2)">
+<link rel="preload" as="image" href="./pixels/meadow.png" media="(aspect-ratio <= 4/5)">
+<link rel="preload" as="image" href="./pixels/sit.png">
 <link rel="stylesheet" href="../hero/tokens.css">
 <link rel="stylesheet" href="./style.css?v=402">
-<link rel="stylesheet" href="./meadow.css?v=402">
-<link rel="stylesheet" href="./picks.css">
+<link rel="stylesheet" href="./meadow.css?v=41">
+<link rel="stylesheet" href="./picks.css?v=41">
 </head>
-<body>
+<body class="home">
 <header class="site-head on-grass">
   <a class="site-head__brand" href="#v-hero"><img src="./pixels/paw.png" alt="">阿猫<span>的个人站</span></a>
   <nav class="site-nav" aria-label="站内导航">
-    <a href="./lab.html">游戏大厅</a>
-    <a href="./town.html">冒险小镇</a>
-    <a href="./about.html">关于阿猫</a>
+    <a href="./lab.html">
+      <svg aria-hidden="true" viewBox="0 0 16 16">
+        <path fill="#382937" d="M3 3h4v1h2V3h4v1h1v2h1v3h1v4h-1v1h-3v-1h-1v-1H5v1H4v1H1v-1H0V9h1V6h1V4h1z"/>
+        <path fill="#fff8d9" d="M3 4h3v1h4V4h3v2h1v3h1v4h-3v-1h-1v-1H5v1H4v1H1V9h1V6h1z"/>
+        <path fill="#b99db3" d="M1 11h3v-1h8v1h3v2h-3v-1h-1v-1H5v1H4v1H1z"/>
+        <path fill="#382937" d="M4 6h1v1h1v1H5v1H4V8H3V7h1z"/>
+        <path fill="#db4934" d="M11 6h2v2h-2z"/><path fill="#4a83b3" d="M9 8h2v2H9z"/>
+      </svg>游戏大厅
+    </a>
+    <a href="./town.html">
+      <svg aria-hidden="true" viewBox="0 0 16 16">
+        <path fill="#382937" d="M7 1h2v1h1v1h1V2h3v5h1v1h1v2h-2v5H2v-5H0V8h1V7h1V6h1V5h1V4h1V3h1V2h1z"/>
+        <path fill="#f36a3e" d="M7 2h2v1h1v1h1v1h1V3h1v4h1v1h1v1h-2V8h-1V7h-1V6h-1V5H9V4H7v1H6v1H5v1H4v1H3v1H1V8h1V7h1V6h1V5h1V4h1V3h1z"/>
+        <path fill="#ffdf95" d="M7 5h2v1h1v1h1v1h1v1h1v5H3V9h1V8h1V7h1V6h1z"/>
+        <path fill="#8f453d" d="M6 10h4v4H6zM7 7h2v2H7z"/>
+      </svg>冒险小镇
+    </a>
+    <a href="./about.html">
+      <svg aria-hidden="true" viewBox="0 0 16 16">
+        <path fill="#382937" d="M1 2h3v1h1v1h6V3h1V2h3v5h1v5h-1v1h-2v1H3v-1H1v-1H0V7h1z"/>
+        <path fill="#ffa045" d="M2 3h2v1h1v1h6V4h1V3h2v4h1v5h-2v1H3v-1H1V7h1z"/>
+        <path fill="#fff7d9" d="M2 8h2V7h2v1h4V7h2v1h2v2h1v2h-2v1H3v-1H1v-2h1z"/>
+        <path fill="#382937" d="M4 8h2v2H4zM10 8h2v2h-2zM7 10h2v1H7z"/>
+        <path fill="#f4806c" d="M2 10h2v1H2zM12 10h2v1h-2z"/>
+      </svg>关于阿猫
+    </a>
   </nav>
 </header>
 <main>
 <section class="view view--hero" id="v-hero" aria-label="阿猫的草地">
   <div class="resting" role="img" aria-label="坐在草地上的阿猫"></div>
   <canvas hidden tabindex="0" role="button" aria-label="逗逗阿猫。把鱼移近，等她抬爪再躲开。也可以按空格放鱼，抬爪时再按一次躲开。"></canvas>
-  <h1 class="hello">嗨，我是阿猫！</h1>
+  <h1 class="workshop-name">阿猫<small>的</small><em>游戏</em>工坊</h1>
+  <p class="hello">嗨，我是阿猫！</p>
   <div class="invite"><a href="#games">挑个游戏<i aria-hidden="true"></i></a></div>
   <a href="./market.html" class="landmark stall" aria-label="去双人交易所抢购霜月剑"><img src="./pixels/stall.png" width="48" height="48" alt=""><span>双人交易所 →</span></a>
   <a href="./post.html" class="landmark postbox" aria-label="去海风邮局送信"><img src="./pixels/postbox.png" width="36" height="44" alt=""><span>海风邮局 →</span></a>
 </section>
 <section class="picks" id="games" aria-labelledby="pick-title" tabindex="-1">
   <div class="pick-inner">
-    <h2 id="pick-title">今天玩什么？<i class="keepsake" aria-hidden="true"></i></h2>
+    <h2 id="pick-title">当一回游戏开发者<i class="keepsake" aria-hidden="true"></i></h2>
     <nav class="posters" aria-label="阿猫推荐">
       <a href="./gate.html" class="pick">
         <img loading="lazy" src="./pixels/pick-gate.png" alt="">
-        <span><b>百人开服夜</b><small>让一百只小猫顺利进城。</small></span>
+        <span><b>百人开服夜</b><small>给百只小猫调好服务器。</small></span>
       </a>
       <a href="./arena.html" class="pick">
         <img loading="lazy" src="./pixels/pick-arena.png" alt="">
-        <span><b>延迟竞技场</b><small>躲开了，为什么还掉血？</small></span>
+        <span><b>延迟竞技场</b><small>躲开火球，为何还掉血？</small></span>
       </a>
       <a href="./growth.html" class="pick">
         <img loading="lazy" src="./pixels/pick-growth.png" alt="">
-        <span><b>冒险者成长之路</b><small>分配奖励，让勇者升级。</small></span>
+        <span><b>冒险者成长之路</b><small>排好升级奖励再战狮王。</small></span>
       </a>
+    </nav>
+    <nav class="recent-games" aria-label="最近玩过" hidden>
+      <span>接着玩</span>
+      <div></div>
     </nav>
     <a class="all-games" href="./lab.html#all">查看全部 31 款游戏 <i aria-hidden="true"></i></a>
   </div>
 </section>
 </main>
 <script src="./kitten.js"></script>
-<script src="./boot.js?v=402"></script>
+<script src="./saves.js"></script>
+<script src="./boot.js?v=41"></script>
+<script src="./return-path.js"></script>
 </body>
 </html>

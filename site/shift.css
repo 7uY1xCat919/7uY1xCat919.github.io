@@ -167,3 +167,35 @@ dialog::backdrop{background:#181226bf}
 @media(max-width:860px) and (min-width:540px){
  canvas{height:min(57vw,358px)}
 }
+
+@media (max-width:480px) and (max-height:680px), (min-width:560px) and (max-height:500px){
+ [data-phase=intro] article{padding:12px}
+ [data-phase=intro] h2{font-size:1.31rem;margin:6px 0}
+ .eyebrow{font-size:.8rem;padding-bottom:3px}
+ .letter{padding:6px;gap:5px;font-size:.86rem}
+ .letter p,.objective strong{font-size:.89rem;line-height:1.4}
+ .objective{margin:9px 0}
+ .objective .sprite,.letter .sprite{width:35px}
+ .fine{margin-top:10px;font-size:.75rem}
+ #start{min-height:44px;font-size:1rem}
+}
+@media (max-width:480px) and (max-height:680px){
+ canvas{height:clamp(148px,29svh,181px)}
+}
+@media (min-width:560px) and (max-width:860px) and (max-height:500px){
+ header{padding-block:3px}
+ [data-phase=intro] main{display:grid;grid-template-columns:42% 1fr;align-items:stretch}
+ [data-phase=intro] canvas{height:clamp(235px,100svh - 48px,410px);align-self:start}
+ [data-phase=intro] .desk{width:auto;margin:12px}
+ [data-phase=intro] article:before,[data-phase=intro] article:after{display:none}
+ .pins button{min-height:40px}
+}
+
+@media (min-width:560px) and (max-width:860px) and (max-height:350px){
+ [data-phase=intro] article{padding:6px 9px}
+ [data-phase=intro] h2{font-size:1.12rem;margin:4px 0}
+ .objective{margin:6px 0}
+ .letter p{font-size:.81rem;margin-top:2px}
+ .objective strong{font-size:.81rem}
+ .fine{font-size:.7rem;margin-top:6px}
+}

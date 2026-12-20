@@ -3,66 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>没有这一页 · 阿猫 个人站</title>
+<title>404 · 找不到这一页 · 阿猫的个人站</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070c0f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070c0f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d2703f'/%3E%3C/svg%3E">
-<style>:root{--ink:#171d36;--bone:#fff6df;--copper:#ffcc5c;--font-sans:system-ui,sans-serif}</style>
+<meta name="theme-color" content="#171d36">
+<base href="/">
+<script>
+  if (location.protocol === 'file:') document.querySelector('base').href = new URL('.', location.href);
+</script>
+<link rel="icon" href="./site/pixels/paw.png">
 <style>
-  html,body{height:100%}
-  body{
-    margin:0;display:grid;place-items:center;
-    background:var(--ink);color:var(--bone);
-    font-family:var(--font-sans);
-    -webkit-font-smoothing:antialiased;
+  * {box-sizing:border-box}
+  body {
+    --night:#171d36;
+    --cream:#fff6df;
+    --gold:#ffd071;
+    --mint:#85ead7;
+    margin:0;
+    min-height:100vh;
+    min-height:100svh;
+    display:grid;
+    grid-template-rows:1fr auto;
+    color:var(--cream);
+    text-align:center;
+    font:1rem/1.7 "Segoe UI Variable Display","Segoe UI",system-ui,"Microsoft YaHei","PingFang SC",sans-serif;
+    background:linear-gradient(var(--night) 34%,#30385d 70%,#6d6291);
   }
-  /* 和站里同一套方格纸，只是没有动效 —— 404 页不该再花电 */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;
+  body::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    mask-image:linear-gradient(to right,#000,transparent 38% 62%,#000);
     background:
-      linear-gradient(to right, rgb(239 231 218 / .045) 1px, transparent 1px) 0 0/64px 64px,
-      linear-gradient(to bottom, rgb(239 231 218 / .045) 1px, transparent 1px) 0 0/64px 64px;
-    -webkit-mask-image:radial-gradient(120% 90% at 50% 40%, #000 35%, transparent 78%);
-            mask-image:radial-gradient(120% 90% at 50% 40%, #000 35%, transparent 78%);
+      radial-gradient(1.5px at 16% 28%,#ffe9ae 99%,transparent) 0 0 / 283px 213px,
+      radial-gradient(1px at 81% 70%,#acadcf 99%,transparent) 0 0 / 153px 120px;
   }
-  main{position:relative;max-width:38rem;padding:clamp(1.5rem,5vw,3rem);text-align:center}
-  .kicker{
-    margin:0 0 1.1rem;display:inline-flex;align-items:center;gap:.7rem;
-    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);
+  main {align-self:center;padding:clamp(2rem,7vh,5rem) 1rem 1.25rem}
+  svg {display:block;width:clamp(160px,22vw,240px);margin:0 auto;filter:drop-shadow(0 5px #9d4b4b)}
+  h1 {font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.35;margin:1.75rem 0 .65rem}
+  p {color:#d1d6ed;font-size:.97rem;margin:0;text-wrap:balance}
+  nav {display:grid;grid-template-columns:repeat(2,minmax(0,8.5rem));justify-content:center;gap:.6rem 1rem;margin-top:1.75rem}
+  a {
+    min-height:46px;
+    display:grid;
+    place-items:center;
+    font-size:.96rem;
+    color:var(--cream);
+    text-decoration:none;
+    font-weight:700;
   }
-  .kicker::after{content:"";width:3.4rem;height:1px;background:currentColor;opacity:.5}
-  h1{
-    margin:0;font-size:clamp(2rem,7vw,3.4rem);line-height:1.08;
-    letter-spacing:-.02em;font-weight:700;
-    background:linear-gradient(96deg,var(--bone) 12%,#d9a07f 112%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+  a:nth-child(-n+2) {background:var(--night);border:2px solid var(--mint);color:var(--mint);box-shadow:0 4px #10152c}
+  a:first-child {color:#432939;background:var(--gold);border-color:var(--gold);box-shadow:inset 0 -3px #df964f,0 4px #10152c}
+  a:hover {text-decoration:underline;text-underline-offset:4px}
+  a:focus-visible {outline:3px solid var(--gold);outline-offset:4px}
+  .scene {
+    --landscape:clamp(720px,100vw,1560px);
+    --cat:clamp(168px,21vw,280px);
+    height:calc(var(--landscape) * 112 / 480);
+    background:
+      url('./site/pixels/lookout.png') center bottom 1rem / var(--cat) auto no-repeat,
+      url('./site/pixels/night-valley.png') center bottom / var(--landscape) auto repeat-x;
+    image-rendering:pixelated;
   }
-  p{margin:1.1rem 0 0;color:rgb(239 231 218 / .62);font-size:.95rem;line-height:1.8}
-  nav{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center}
-  a{
-    color:rgb(239 231 218 / .78);text-decoration:none;font-size:.88rem;
-    padding-bottom:.18rem;border-bottom:1px solid rgb(239 231 218 / .18);
-    transition:color .25s,border-color .25s;
+  @media (max-height:680px) {
+    main {padding-top:1.5rem;padding-bottom:.75rem}
+    svg {width:144px}
+    nav {margin-top:1.25rem}
+    .scene {--cat:168px;--landscape:640px}
   }
-  a:hover,a:focus-visible{color:var(--copper);border-color:var(--copper);outline:none}
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">404</p>
-  <h1>这一页不存在</h1>
-  <p>地址可能打错了，或者那条链接指向的页早就搬走了。<br>回到草地找阿猫，或者直接去工作台。</p>
-  <nav>
-    <a href="/site/index.html">回到草地</a>
-    <a href="/site/workshop.html">工作台</a>
+  <svg viewBox="0 0 24 9" role="img" aria-label="404" fill="#ffd071" shape-rendering="crispEdges">
+    <path fill-rule="evenodd" d="M4 0h2v5h1v2H6v2H4V7H0V4h1V3h1V2h1V1h1zM4 3H3v1H2v1h2z"/>
+    <path fill-rule="evenodd" d="M10 0h4v1h1v7h-1v1h-4V8H9V1h1zM11 2v5h2V2z"/>
+    <path transform="translate(17)" fill-rule="evenodd" d="M4 0h2v5h1v2H6v2H4V7H0V4h1V3h1V2h1V1h1zM4 3H3v1H2v1h2z"/>
+  </svg>
+  <h1>找不到这一页</h1>
+  <p>地址可能有误，或者页面已经搬走了。</p>
+  <nav aria-label="站内导航">
+    <a href="/site/index.html">返回首页</a>
     <a href="/site/lab.html">游戏大厅</a>
+    <a href="/site/town.html">冒险小镇</a>
     <a href="/site/about.html">关于阿猫</a>
   </nav>
-  <script>
-    if (location.protocol === 'file:') {
-      for (const a of document.querySelectorAll('nav a')) a.href = '.' + a.getAttribute('href');
-    }
-  </script>
 </main>
+<div class="scene" role="img" aria-label="阿猫点着灯，望向山谷里的小镇"></div>
+<script>
+  if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('nav a')) link.href = '.' + link.getAttribute('href');
+  }
+</script>
 </body>
 </html>

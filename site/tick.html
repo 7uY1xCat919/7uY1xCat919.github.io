@@ -12,8 +12,12 @@
  <script defer src="./tick-engine.js"></script>
  <script defer src="./tick-scene.js"></script>
  <script defer src="./tick.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="每帧只用十毫秒守住城门" data-start="点亮伤害再选本帧到期项" data-win="最后一帧清空全部积压">
 <header>
  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">战斗服过载夜</h1>
  <nav aria-label="战斗服">
@@ -42,6 +46,7 @@
   </div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 开始安排战斗。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

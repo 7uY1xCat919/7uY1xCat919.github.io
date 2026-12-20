@@ -40,7 +40,8 @@ input[type=range]{display:block;width:100%;height:28px}
 .predict{justify-content:center;gap:8px;cursor:pointer;min-height:42px}
 #predict{width:21px;height:21px}
 .foot{text-align:center;color:var(--dim);font-size:.94rem;font-weight:500;margin:13px 0 24px}
-#review{margin:12px 0 20px}
+#review{margin:12px 0}
+body[data-phase=review] .experiment{margin-bottom:16px}
 #review p{margin:10px 0 2px;font-weight:500}
 .seek{margin-top:10px}
 .seek input{flex:1;min-width:0}
@@ -53,6 +54,9 @@ input[type=range]{display:block;width:100%;height:28px}
 dialog{width:min(480px,92vw);padding:22px;background:var(--panel);color:inherit;border:3px solid var(--gold);line-height:1.6;font-weight:500}
 dialog h2{font-size:1.2rem;margin:0;color:var(--gold)}
 dialog button{width:100%;font-weight:750}
+#rules summary{padding:8px 0;cursor:pointer;color:var(--mint);font-weight:700}
+#rules details{border-top:1px solid var(--line)}
+#rules form{margin-top:10px}
 dialog::backdrop{background:#100f1fbe}
 @media(max-width:900px){
   fieldset,.experiment{gap:14px}

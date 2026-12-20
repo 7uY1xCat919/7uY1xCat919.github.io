@@ -13,8 +13,12 @@
   <script defer src="./arena-scene.js"></script>
   <script defer src="./arena.js"></script>
   <script defer src="./town-return.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="躲开六波从天而降的火球" data-start="开始挑战后左右移出红格" data-win="服务器判定六次闪避">
 <header>
   <h1><img width="34" height="32" src="./pixels/paw.png" alt="">延迟竞技场</h1>
   <nav aria-label="竞技场导航">
@@ -79,6 +83,16 @@
     <button id="slow" hidden>¼× 慢放</button>
     <button id="right" aria-keyshortcuts="ArrowRight D"><kbd>D</kbd> 右移 ▶</button>
   </div>
+  <section id="review" data-game-result aria-label="判定回放" hidden>
+    <div class="compare"><strong id="summary"></strong><button id="own" hidden>本局练纠正</button><button id="restore">恢复原配置</button></div>
+    <div id="picks" role="group" aria-label="跳到落地瞬间"></div>
+    <div class="seek">
+      <button id="replay">看回放</button>
+      <input id="scrub" type="range" min="0" step="1" aria-label="回放时间，毫秒">
+      <span id="stamp"></span>
+    </div>
+    <p id="reason"></p>
+  </section>
   <div class="experiment">
     <fieldset id="settings">
       <legend class="sr">模拟网络</legend>
@@ -92,28 +106,26 @@
     </fieldset>
     <button id="demo">▶ 误判演示</button>
   </div>
-  <section id="review" aria-label="判定回放" hidden>
-    <div class="compare"><strong id="summary"></strong><button id="own" hidden>本局练纠正</button><button id="restore">恢复原配置</button></div>
-    <div id="picks" role="group" aria-label="跳到落地瞬间"></div>
-    <div class="seek">
-      <button id="replay">看回放</button>
-      <input id="scrub" type="range" min="0" step="1" aria-label="回放时间，毫秒">
-      <span id="stamp"></span>
-    </div>
-    <p id="reason"></p>
-  </section>
   <p class="foot" id="foot">每按一次移动一格 · 支持方向键或 A / D · 本机模拟，以服务器判定为准</p>
   <div role="status" id="announce" class="sr"></div>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <dialog id="rules" aria-labelledby="title">
   <h2 id="title">火球落地时，你在哪一格？</h2>
-  <p>每次按 ← / →、A / D 或点左右移动一格。每波有 1.35 秒逃出红格，六波共 12 秒。按 Esc 暂停。</p>
+  <p>按 ← / →、A / D 或点左右按钮，每次移动一格。</p>
+  <p>每波有 1.35 秒逃出红格，六波共 12 秒。按 Esc 暂停。</p>
+  <details><summary>移动和网络延迟</summary>
   <p>跨一格要 120 毫秒，走到一半就算进入新格，每 150 毫秒能走一步。两边同时落火球，只有服务器的结果计分。</p>
   <p>移动指令走一个单程才到服务器。关闭预测时，本地等回程才动。开启预测会先走，丢掉的指令在一个往返后撤销。这里用固定的丢包序列模拟网络，每局实际丢包比例可能不同。</p>
+  </details>
+  <details><summary>慢放与回看判定</summary>
   <p>点「误判演示」看一次压线闪避。「¼× 慢放」会重放落地前的 600 毫秒，自动停在判定时刻。回放里调低延迟或关掉预测，操作不变，两边会重新判定。</p>
+  </details>
+  <details><summary>纠正挑战与本局练习</summary>
   <p>「纠正挑战」只丢第一步。立即拉回会跳到确认位置，平滑追赶用一段时间滑向它，两者都等后面的回执。回滚重演会从确认位置重新执行还没收到回执的输入。换方式不改变服务器判定。</p>
   <p>本地画面的残影标出纠正前的位置。蓝绿虚线显示纠正后的位置变化。拖动时间条或点「纠正点」查看。</p>
   <p>六波结束后选「本局练纠正」，沿用你的输入，改用单程 180 ms 的练习网络。第一次纠正晚于最后一波时，请开新局早点移动。</p>
+  </details>
   <form method="dialog"><button class="primary">知道了</button></form>
 </dialog>
 </body>

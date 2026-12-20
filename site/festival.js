@@ -29,6 +29,7 @@ function board(){
 function show(title,note){
  const running=phase==='running',won=phase==='won',done=won||phase==='lost';
  const night=route.days[day];
+ $('advice').toggleAttribute('data-game-result',done&&!title);
  text('title','0'+(level+1)+' · '+rule.name);text('goal',rule.goal);
  text('budget','余 '+(rule.budget-route.cost)+'/'+rule.budget+' 券');
  nights.forEach((name,d)=>{
@@ -60,7 +61,7 @@ function show(title,note){
   note=E.explain(route);
  }else if(!title){
   title='点格子开摊或撤摊 · '+nights[day]+'预演';
-  note=rule.brief;
+  note=level?rule.brief:'先点 ✓ 撤摊，再点末夜的 ＋ 开摊。排好后点「开办灯会」。';
  }
  text('head',title);text('tip',note);
  text('run',running?'跳到结果':won?(level===2?'查看战绩':'下一关 ▶'):done?'调整排期':'开办灯会 ▶');
@@ -68,8 +69,14 @@ function show(title,note){
  draw(level,day,night,running,won,reduce.matches);
 }
 function stop(){clearTimeout(timeout);paused=false}
+const firstBrief={...document.body.dataset};
 function load(i){
  stop();level=i;rule=E.levels[i];route=original=E.simulate(i,rule.plan);
+ Object.assign(document.body.dataset,[
+  firstBrief,
+  {goal:'给蓝队留足休息时间',start:'先点次夜看蓝队的体力',win:'每队玩过两种摊位'},
+  {goal:'三种摊位都要接到客人',start:'点次夜查看哪队不在场',win:'三夜至少来20人次'}
+ ][level]);
  phase='plan';day=0;last=prior=null;show();
 }
 function issuesFor(night){
@@ -134,7 +141,6 @@ function help(){
   el('p','同一队一起行动，每夜只逛一个摊。先试最爱，再试次选，没开或体力不足就跳过。每只猫每玩一次计 1 人次。'),
   ...E.groups.map(g=>el('p',g.name+' ×'+g.size+'　首选'+E.stalls[g.likes[0]].name+'，再选'+E.stalls[g.likes[1]].name)),
   el('p','每只猫初始 2 力，每过一夜回 1 力，上限 3 力。摊位标的券是每晚固定开支，力是每只猫玩的消耗。'),
-  el('p',rule.name+' · '+rule.goal+'。'+rule.brief,'clue'),
   el('p','按 1 / 2 / 3 切夜，Q / W / E 改捞鱼、击鼓、放灯。R 操作中间按钮，Esc 返回。所有数据均为本地虚构模拟。'));
 }
 function hint(){

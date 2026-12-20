@@ -12,8 +12,12 @@
  <script defer src="./combo-engine.js"></script>
  <script defer src="./combo-scene.js"></script>
  <script defer src="./combo.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="打出连续两次轻击" data-start="点轻击等指针进绿区再点" data-win="两次轻击都命中木桩">
 <header>
  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">连招训练场</h1>
  <nav aria-label="道场">
@@ -47,12 +51,13 @@
     <button id="slow" aria-pressed="false">半速练习</button>
   </div>
   <div id="actions">
-   <button id="reset" aria-keyshortcuts="R">重练</button>
+   <button id="reset" data-game-again aria-keyshortcuts="R">重练</button>
    <button id="replay" aria-haspopup="dialog" disabled>实录对照</button>
    <button id="next" hidden>下一关 ▶</button>
   </div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 开始训练。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

@@ -21,6 +21,7 @@ function controls(){
  text('kills','击退 '+s.defeated+'/'+E.total);
  text('life','城门 '+s.life+'/3');
  const won=phase==='won',ended=!!s.result;
+ by('message').toggleAttribute('data-game-result',ended);
  if(ended){
   text('head',won?'守住霞光桥！':'城门失守');
   text('note',won?'施法 '+s.shots+' 次。点同场对照，看渲染开关能省下多少工作。':'别等冲到金线才施法。试试慢速，优先打亮起红边的路。');
@@ -28,7 +29,7 @@ function controls(){
  }else if(phase==='paused'){
   text('head','已暂停');text('note','点继续，或选一路出招。');text('run','继续 ▶');
  }else if(phase==='ready'){
-  text('head','点上、中、下路，挥杖守门');text('note',name.note);text('run','开始守城 ▶');
+  text('head','点上、中、下路，挥杖守门');text('note',s.level?name.note:'轮流点三路。怪潮结束时城门还有耐久就赢。');text('run','开始守城 ▶');
  }else{
   text('head',E.nearest(s)<0?'等待援军入场':'雷击穿过最前面四排');text('note',s.level?name.note:'轮流点击三路。蓄力时可以预选下一击。');text('run','暂停');
  }
@@ -61,7 +62,11 @@ function stop(){
  cancelAnimationFrame(frame);frame=0;
  if(phase==='active')phase='paused';
 }
-function load(i){stop();phase='ready';s=E.start(i);fx.reset();buffer=0;draw()}
+function load(i){
+ stop();phase='ready';s=E.start(i);fx.reset();buffer=0;
+ document.body.dataset.start=['先点上路再轮流点三路','先点中路再给银盔补一击','先打亮红旗的那一路'][i];
+ draw();
+}
 function loop(now){
  if(phase!=='active')return;
  buffer+=Math.max(0,Math.min(100,now-prev))*(slow?.5:1);
@@ -99,7 +104,7 @@ function run(){
 }
 function help(){
  popup('霞光桥 · 守住三路',
-  tag('p','点桥面或下方的三路按钮攻击。键盘用 1、2、3，按 P 暂停或继续。每波 132 只小怪，屏外也有援军。','clue'),
+  tag('p','点桥面或三路按钮直接开战。按 1、2、3 选路，P 暂停或继续。每波 132 只小怪。','clue'),
   tag('p','一次雷击能打到同一路最前面的四排。银盔挡一次。绿条充满就能再打，提前点会记住最后一次选择。'),
   tag('p','每有一排越过金线，城门耐久减一。红边是危险信号。清掉屏内怪物后，要等后方的怪物入场。'),
   tag('p','对象池会复用消失的粒子。特效分级减少远处火花和尘土。屏外裁剪跳过完全离开画面的怪物和粒子。'),

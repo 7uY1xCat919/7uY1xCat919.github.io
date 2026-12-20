@@ -26,11 +26,17 @@ window.mountKitten = function (host) {
     delete host.dataset.result;
   }
 
+  let drawnWidth, drawnHeight;
   function size() {
-    const unit = Math.min(host.clientHeight / 194, host.clientWidth / 107);
-    if (!unit) return;
-    field.width = Math.round(host.clientWidth / unit);
-    field.height = Math.round(host.clientHeight / unit);
+    const width = host.clientWidth, height = host.clientHeight;
+    // 图片和首次尺寸通知可能先后到达。重复绘制会清掉刚收到的指针位置。
+    if (!sprite.naturalWidth || !width || !height ||
+        (width === drawnWidth && height === drawnHeight)) return;
+    drawnWidth = width;
+    drawnHeight = height;
+    const unit = Math.min(height / 194, width / 107);
+    field.width = Math.round(width / unit);
+    field.height = Math.round(height / unit);
     ctx.imageSmoothingEnabled = false;
     cx = Math.round(field.width / 2);
     cy = Math.round(field.height * .64) - 59;

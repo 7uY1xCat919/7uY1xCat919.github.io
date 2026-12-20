@@ -12,8 +12,12 @@
   <script defer src="./snow-engine.js"></script>
   <script defer src="./snow-scene.js"></script>
   <script defer src="./snow.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="同步黄圈里每个伙伴的位置" data-start="点扩一圈再检查多发的格子" data-win="不漏发不多发不留残影">
 <header>
   <h1><img src="./pixels/paw.png" alt="" width="30" height="28">雪原观测站</h1>
   <nav aria-label="观测导航">
@@ -40,7 +44,7 @@
       <button id="leave">通知离开</button>
       <button id="send" class="gold">发送本帧</button>
     </div>
-    <div id="result" hidden><button id="again">重走本线</button><button id="next" class="gold"></button></div>
+    <div data-game-result id="result" hidden><button data-game-again id="again">重走本线</button><button id="next" class="gold"></button></div>
     <div id="links">
       <button id="hint">提示</button>
       <button id="undo">撤销</button>
@@ -49,6 +53,7 @@
     </div>
   </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <dialog id="modal" aria-labelledby="heading">
   <div class="row"><h2 id="heading"></h2><form method="dialog"><button id="close">返回</button></form></div>
   <div id="sheet"></div>

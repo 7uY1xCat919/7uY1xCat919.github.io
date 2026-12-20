@@ -13,8 +13,12 @@
   <script defer src="./shift-room.js"></script>
   <script defer src="./shift.js"></script>
   <script defer src="./town-return.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body data-phase="intro">
+<body data-phase="intro" data-goal="查明失物去向并帮玩家找回" data-start="接手调查后点记录标记线索" data-win="重试后物品仍只有一份">
   <header>
     <h1><img src="./pixels/paw.png" width="34" height="32" alt="">阿猫值班室</h1>
     <nav aria-label="值班导航">
@@ -32,6 +36,7 @@
       </article>
     </div>
   </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
   <dialog id="list" aria-labelledby="list-title">
     <div class="line"><h2 id="list-title">夜班值班簿</h2><button id="back">返回</button></div>
     <p id="summary"></p>

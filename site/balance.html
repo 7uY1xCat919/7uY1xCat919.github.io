@@ -13,8 +13,12 @@
  <script defer src="./balance-engine.js"></script>
  <script defer src="./balance-scene.js"></script>
  <script defer src="./balance.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="调低刀客对铁卫的胜率" data-start="点刀客一行换第二招再试打" data-win="刀客胜率45%至55%">
 <header>
  <h1><img src="./pixels/paw.png" alt="" width="28" height="27">职业平衡实验室</h1>
  <nav aria-label="擂台"><button id="levels" aria-haspopup="dialog">选关</button><button id="help" aria-haspopup="dialog">玩法</button><a id="home" href="./index.html#v-hero">回首页</a></nav>
@@ -38,7 +42,7 @@
   <div id="pairs" role="group" aria-label="选择观战双方，左方胜率从原版到改版"></div>
  </section>
  <section id="bench" aria-label="技能排期">
-  <div id="guide" class="row"><span>点 1 或 2 定首招，点 3–7 定第二招</span><span>冷却</span></div>
+  <div id="guide" class="row"><span>第 1–2 格定首招，3–7 格定第二招</span><span>冷却</span></div>
   <div id="board"></div>
  </section>
  <section id="task" aria-label="试打结果">
@@ -47,13 +51,14 @@
    <button id="hint" aria-haspopup="dialog">提示</button>
   </div>
   <div id="controls">
-   <button id="reset">还原</button>
+   <button id="reset" data-game-again>还原</button>
    <button id="run" class="gold"></button>
    <button id="next" class="gold" hidden></button>
    <button id="review" aria-haspopup="dialog">复盘</button>
   </div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 后开始排招。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

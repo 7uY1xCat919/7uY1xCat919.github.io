@@ -13,8 +13,12 @@
   <script defer src="./tavern-scene.js"></script>
   <script defer src="./tavern.js"></script>
   <script defer src="./town-return.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="给每桌排出两支三人队" data-start="点客人让他们加入亮框队伍" data-win="每桌都满足当晚要求">
 <header>
   <h1><img width="32" height="30" src="./pixels/paw.png" alt="">匹配酒馆</h1>
   <nav aria-label="酒馆导航">
@@ -57,10 +61,11 @@
   </div>
   <p class="note" id="note"></p>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <dialog id="rules" aria-labelledby="rulesTitle">
   <h2 id="rulesTitle">今晚你来安排对手</h2>
-  <p>卡片数字是战力。点一位客人加入亮框队伍，满三人后自动换队。也可以先选队伍再点客人，或把卡片拖到桌边。再点一次已入座的客人就能撤下。</p>
-  <p>每桌两队各三人，战力差要符合本夜的要求。带相同「双排」标记的伙伴必须同队。若本夜需要治疗，两队都要有治疗。</p>
+  <p>点一位客人加入亮框队伍。卡片数字是战力，满三人自动换队。两边坐满后点「确认对局」，排完当晚所有桌就过关。</p>
+  <p>点桌子换队，也可把卡片拖到桌边。再点已入座的客人就能撤下。两队战力差要符合本夜的要求。带相同「双排」标记的伙伴必须同队。若本夜需要治疗，两队都要有治疗。</p>
   <p>每桌结束后，留下的人排到队首。标「末轮」的客人再坐冷板凳就会离开。没有真实倒计时，你可以慢慢想。</p>
   <p>打开「来客簿」预览后续预约。选齐本桌的客人后，还能预估下一桌的战力差。「策略对比」可以试用两种自动匹配。「提示」每次帮你调整一组座位。「上一桌」可撤回刚刚确认的对局。</p>
   <p>按数字 1 到 8 选客人，按 A 或 D 换队，按 Z 撤销。四夜独立，切换会重新开局。所有数据都来自这间虚构酒馆。</p>
@@ -85,14 +90,14 @@
   <p id="space"></p>
   <form method="dialog"><button>回酒馆</button></form>
 </dialog>
-<dialog id="receipt" aria-labelledby="resultTitle">
+<dialog data-game-result id="receipt" aria-labelledby="resultTitle">
   <h2 id="resultTitle"></h2>
   <p id="tally"></p>
   <div id="matches"></div>
   <p id="lesson"></p>
   <div class="options">
     <button id="return">看这一桌</button>
-    <button id="restart">重开本夜</button>
+    <button data-game-again id="restart">重开本夜</button>
     <button class="primary" id="next">下一桌</button>
   </div>
 </dialog>

@@ -12,8 +12,12 @@
   <script defer src="./expedition-engine.js"></script>
   <script defer src="./expedition-scene.js"></script>
   <script defer src="./expedition.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="让四位队员一起进同一座城" data-start="点城堡看最慢队员的延迟" data-win="限时内全员达标并出发">
 <header>
   <h1><img src="./pixels/paw.png" width="27" height="26" alt="">跨区组队远征</h1>
   <nav aria-label="远征导航">
@@ -49,6 +53,7 @@
     </div>
   </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <dialog id="modal" aria-labelledby="caption">
   <div class="bar"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
   <div id="detail"></div>

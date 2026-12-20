@@ -22,9 +22,16 @@ function levels(){
  popup('猫港手册 · '+won.filter(Boolean).length+' / 3',...E.weeks.map((w,i)=>button('level'+i,
   (won[i]?'✓ ':'')+'0'+(i+1)+' · '+w.name,()=>{dialog.close();start(i)})));
 }
+const firstBrief={...document.body.dataset};
 function start(i){
  if(s?.book.length===7)archive[s.level]=s;
- s=E.start(i);pick=1;render();
+ s=E.start(i);pick=1;
+ Object.assign(document.body.dataset,[
+  firstBrief,
+  {goal:'七天内卖出至少39条鱼',start:'先看红包再选行动开市',win:'每晚20币能买至少4条'},
+  {goal:'卖满45条且每晚鱼价不超5币',start:'看哪天缺鱼再决定何时派船',win:'周末保留96至144币'}
+ ][i]);
+ render();
 }
 function choose(i){
  if(!E.available(s,i))return;
@@ -61,7 +68,7 @@ function preview(prior){
  $('cash').textContent=(pick===1?'流通 ':'预计流通 ')+r.cash+' 币';
  $('price').textContent='鱼价 '+r.price+' 币';
  $('power').textContent='20 币买 '+Math.floor(20/r.price)+' 条';
- const news=last?day(last.day)+'卖了 '+last.sold+' 条。':'选一项，再开市。';
+ const news=last?day(last.day)+'卖了 '+last.sold+' 条。':(s.level||pick!==1?'点「开市」确认。':'试试发赏金再开市。');
  const cause=r.close>r.price?'抢购涨至':r.close<r.price?'积压降至':'夜价维持';
  advice('预计卖 '+r.sold+' 条 · '+cause+' '+r.close+' 币',
   news+'到货 '+r.supply+'，想买 '+r.demand+'。'+(alert?'今晚 20 币只够 '+r.power+' 条！':'今晚 20 币能买 '+r.power+' 条。'),alert);
@@ -85,6 +92,7 @@ function render(prior){
   if(s.level)b.append(node('small',old?E.orders[old.order].short:w.events[j]?signed(w.events[j]):'‒'));
   return b;
  }));
+ $('advice').toggleAttribute('data-game-result',end);
  $('trade').hidden=end;$('next').hidden=!end;
  if(!end){
   $('orders').replaceChildren(...E.orders.slice(0,w.boats?4:3).map((a,k)=>{
@@ -168,8 +176,8 @@ function hint(){
  popup('港长提示',h.clue,one,detail,all,answer);
 }
 $('help').onclick=()=>popup('经营七天鱼市',
- '每天选一项行动，再点「开市」。目标写在码头下方。每天的鱼必须当天卖完才不会浪费。点日期查看到货、活动或明细。',
- '流通币的四分之一是全港买鱼预算。按早市鱼价算出能买的整鱼数，实际成交取需求和到货中较小的数。居民交易只转手猫币。',
+ '点行动先看预计销量，点「开市」才算过完一天。剩鱼不留到明天。点周一到周日查明细。',
+ '全港拿流通币的四分之一买鱼，按早市价买整条。成交量不超过到货量，买鱼的钱仍在港内流通。',
  '想买的比到货多，晚上就涨 1 币。剩下至少 2 条就跌 1 币。其余不变。鱼价在 2 到 9 币之间，今晚的价格沿用到明早。',
  '日历里的正数是红包，负数是修港费。都在行动前结算，修港费最多收走现有猫币。第三关可调两次冷藏船，每次当天补 3 条鱼。',
  '按 1 至 4 选行动，再按空格开市。Z 撤销一天。本作使用虚构数据，全部在本地模拟。');

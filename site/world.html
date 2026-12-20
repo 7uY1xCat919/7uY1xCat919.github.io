@@ -12,8 +12,12 @@
 <script defer src="./world-engine.js"></script>
 <script defer src="./world-scene.js"></script>
 <script defer src="./world.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="带阿猫点亮雪湾灯塔" data-start="点右边土路过桥去风车" data-win="依次走到三站的金星">
 <header>
  <h1><img width="26" height="25" src="./pixels/paw.png" alt="">无缝大世界</h1>
  <nav aria-label="探索工具">
@@ -39,7 +43,7 @@
   <div id="actions">
    <button id="preload" aria-pressed="true">预取 开</button>
    <button id="grid" aria-pressed="false">分块线</button>
-   <button id="reset">重走</button>
+   <button id="reset" data-game-again>重走</button>
    <button id="guide" class="gold">跟随向导</button>
   </div>
   <div id="pad" role="group" aria-label="按住方向移动">
@@ -48,6 +52,7 @@
   </div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 后开始旅途。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

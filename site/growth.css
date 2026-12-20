@@ -85,7 +85,10 @@ dialog::backdrop{background:#091328d9}
  .grid{gap:4px}
  .cell{padding:4px}
 }
-@media(max-height:525px) and (min-width:560px){
+@media(min-height:526px) and (max-height:650px) and (min-width:560px){
+ body{max-width:clamp(470px,calc(270dvh - 970px),805px)}
+}
+@media(max-height:525px) and (min-width:550px){
  body{font-size:13px;--g:5px;padding-inline:6px}
  header{padding:3px 0}
  button,a{min-height:36px;padding:4px 6px}

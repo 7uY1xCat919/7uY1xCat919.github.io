@@ -15,8 +15,12 @@
   <script defer src="./campaign-engine.js"></script>
   <script defer src="./campaign-scene.js"></script>
   <script defer src="./campaign.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="击败岩羽王后把奖章寄对人" data-start="先给东港的阿橘选新门牌" data-win="尾刀得主只收一枚奖章">
 <header>
   <h1><img src="./pixels/paw.png" alt="" width="28" height="27">合服首战</h1>
   <nav aria-label="首战导航">
@@ -39,6 +43,7 @@
   <div id="report" class="row"><p id="note" role="status" aria-atomic="true"></p><button id="hint" aria-haspopup="dialog">提示</button></div>
   <footer><button id="undo">撤销</button><button id="reset">重开</button><button id="run" hidden>运行本帧</button></footer>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 开始首战。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
   <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

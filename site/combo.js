@@ -25,10 +25,17 @@ function settings(){
   switchView(id,rules[id]);$(id).disabled=!!events.length&&!finished;
  }
 }
+const firstBrief={...document.body.dataset};
 function init(i=level){
  level=i;events=[];finished=null;began=0;tapeRules=null;
  $('title').textContent='0'+(level+1)+' · '+lesson().name;
  $('goal').textContent=lesson().goal;
+ $('feedback').removeAttribute('data-game-result');
+ Object.assign(document.body.dataset,level?{
+  goal:['','连出轻击轻击重击','连出重击轻击重击','按出五连击'][level],
+  start:['','轻击后在黄区再按轻击','重击后在青区接轻击','先轻击再在青区接重击'][level],
+  win:lesson().goal
+ }:firstBrief);
  $('sequence').replaceChildren(...[...lesson().keys].map(k=>node('span',D.moves[k].name)));
  $('next').hidden=true;$('replay').disabled=true;
  $('light').disabled=false;$('heavy').disabled=false;
@@ -36,6 +43,7 @@ function init(i=level){
 }
 function end(r,t){
  finished={r,t};
+ $('feedback').setAttribute('data-game-result','');
  if(r.status==='win'){
   medals[level]=true;
   try{sessionStorage.setItem(storage,JSON.stringify(medals))}catch{}
@@ -64,7 +72,7 @@ function describe(r,t){
  if(!events.length){
   const goal=lesson(),instruction=goal.buffer&&!rules.buffer?'本关需要提前按，先打开输入缓冲。':
     goal.cancel&&!rules.cancel?'本关需要截断收招，先打开动作取消。':
-    level===0?'第一下就起跑，指针进入色块时再按轻击。':
+    level===0?'指针进绿区再轻击。可先开半速。':
     level===1?'第二下轻击在黄区按，等阿猫自动出手，再接重击。':
     level===2?'重击命中后，在青区按轻击，提前结束收招。':'先在青区换招。连续两次轻击时，第二次在黄区按。';
   advice('先按'+D.moves[goal.keys[0]].name+' '+goal.keys[0],instruction);return;
@@ -188,10 +196,10 @@ for(const [id,k] of [['light','J'],['heavy','K']]){
 for(const id of ['slow','buffer','cancel'])$(id).onclick=()=>{rules[id]=!rules[id];settings();update(performance.now(),true)};
 $('levels').onclick=levels;$('hint').onclick=hint;
 $('help').onclick=()=>popup('跟着指针接招',
- '从左到右照着顺序打，点击轻击或按 J，点击重击或按 K。第一招会启动节奏条。失误后按 R 重练。',
- '灰色还不能按。黄区能提前存一次按键，最多提前 200 毫秒。青区允许轻重互换，直接截断收招。绿区可以正常衔接。关掉对应开关，那个色块就会消失。',
+ '按顺序点轻击和重击，或按 J 和 K。第一招启动指针，失误后按 R 重练。',
+ '灰区先等，绿区正常接招。黄区可提前最多 200 毫秒存一次按键。青区可切换轻重击，打断收招。',
  '在起手前开启半速练习，所有按键间隔都可延长一倍。提示里的节奏按正常速度标注。',
- '结束后点「实录对照」。两个道场按同一组时间出招。切换对照组开关就能重播。实录时间按游戏内速度计算，重放不计成绩。');
+ '结束后点「实录对照」，用同一段按键比较两套规则。实录按游戏内速度计时，重放不计成绩。');
 $('reset').onclick=()=>{init();resume()};
 $('next').onclick=()=>{if(level===D.stages.length-1)levels();else{init(level+1);resume()}};
 $('replay').onclick=replay;$('again').onclick=()=>rerun();

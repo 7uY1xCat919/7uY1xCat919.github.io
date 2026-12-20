@@ -82,7 +82,7 @@ td[aria-current=true]{color:var(--mint);background:#15293e;font-weight:750}
  header,nav,h1,.bar,#controls{gap:5px}
  h1{font-size:.98rem;letter-spacing:0}
  header img{width:21px;height:20px}
- header a,header button,#hint,#schedule{font-size:.78rem;min-height:35px;padding:4px 6px 6px}
+ header a,header button,#hint,#schedule{font-size:.78rem;min-height:36px;padding:4px 6px 6px}
  header a{padding:8px 0 4px}
  main{border-width:3px}
  #chart .bar{padding:6px}
@@ -113,13 +113,13 @@ td[aria-current=true]{color:var(--mint);background:#15293e;font-weight:750}
  h1{font-size:.87rem}
  header button,header a,#objective,h2,#summary{font-size:.68rem}
 }
-@media(max-height:500px) and (orientation:landscape) and (min-width:620px){
+@media(max-height:500px) and (orientation:landscape) and (min-width:560px){
  main{display:grid;grid-template-columns:48% 52%;align-items:center}
  #desk{border-left:2px solid var(--deep)}
  header{padding-block:4px 6px}
  #report{padding:4px;margin:6px 0}
  #line{padding:3px 0 5px}
- #controls button{min-height:35px}
+ #controls button{min-height:36px}
  #objective,h2,#summary{font-size:.72rem}
 }
 @media(prefers-reduced-motion:reduce){button:active:not(:disabled){translate:none}}

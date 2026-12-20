@@ -4,78 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于阿猫 · 游戏后端工程师</title>
-<meta name="description" content="我是阿猫，主要用 Python 做游戏后端。来试试宝箱整理、体力同步、事件刷新和奖励重试。">
-<meta name="theme-color" content="#fff5d8">
+<meta name="description" content="我是阿猫，主要用 Python 做游戏后端。试试宝箱整理、体力同步、事件刷新和奖励重试，也可以读一读背后的工程思路。">
+<meta name="theme-color" content="#171d36">
 <link rel="icon" href="./pixels/paw.png">
 <link rel="stylesheet" href="../hero/tokens.css">
-<link rel="stylesheet" href="./about.css?v=402">
+<link rel="stylesheet" href="./about.css?v=41">
 </head>
 <body>
 <header>
-  <a class="brand" href="./index.html#v-hero"><img src="./pixels/paw.png" width="34" height="32" alt="">阿猫<span>的个人站</span></a>
-  <nav aria-label="站内导航">
-    <a href="./lab.html">游戏大厅</a>
-    <a href="./town.html">冒险小镇</a>
-    <a href="./about.html" aria-current="page">关于阿猫</a>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="./index.html#v-hero" aria-label="阿猫的个人站 · 返回首页"><img src="./pixels/paw.png" width="34" height="32" alt="">阿猫<span>的个人站</span></a>
+    <nav aria-label="站内导航">
+      <a href="./lab.html">游戏大厅</a>
+      <a href="./town.html">冒险小镇</a>
+      <a href="./about.html" aria-current="page">关于阿猫</a>
+    </nav>
+  </div>
 </header>
 <main>
-  <section class="intro">
-    <img src="./pixels/developer.png" width="112" height="88" alt="阿猫坐在贴着爪印的电脑前">
-    <div>
-      <h1>嗨，我是阿猫！</h1>
-      <p>我做<b>游戏后端</b>，主要用 Python。</p>
-      <p>宝箱报错那次，我先问了策划一句「玩家能整理地图上的公共宝箱吗？」弄清这个问题，才知道该改按钮还是改规则。</p>
-      <a class="github" href="https://github.com/7uY1xCat919" target="_blank" rel="noopener noreferrer">GitHub · 7uY1xCat919 ↗</a>
+  <section class="intro" aria-labelledby="name">
+    <div class="wrap">
+      <div class="profile">
+        <h1 id="name">嗨，我是<em>阿猫</em><img src="./pixels/heart.png" width="24" height="22" alt=""></h1>
+        <p class="role">游戏后端工程师 · Python</p>
+        <p class="story">宝箱报错时，我先问策划<span>「公共宝箱能整理吗？」</span><span>有了答案，才知道该改按钮还是改规则。</span></p>
+        <a class="github" href="https://github.com/7uY1xCat919" target="_blank" rel="noopener noreferrer">GitHub · 7uY1xCat919 <span aria-hidden="true">↗</span></a>
+      </div>
+      <img class="portrait" src="./pixels/developer.png" width="112" height="88" alt="阿猫戴着眼镜，坐在贴着爪印的电脑前">
     </div>
   </section>
-  <section aria-labelledby="cases">
-    <h2 id="cases">游戏后端工作台</h2>
-    <p>前三个案例来自工作中遇到的问题，场景和数值都做了简化。第四个是虚构的发奖实验。</p>
+  <section class="wrap bench" aria-labelledby="cases">
+    <h2 id="cases" tabindex="-1">游戏后端工作台</h2>
+    <p>前三个案例来自实际工作，场景和数值都做了简化。第四个是虚构的发奖实验。</p>
     <ol>
       <li>
-        <a class="play" href="./workshop.html#case-01">
-          <strong>宝箱为什么不能整理？</strong>
-          <span>换成个人背包，对照客户端发出的请求和服务端的判断。</span>
-        </a>
+        <div>
+          <h3>宝箱为什么不能整理？</h3>
+          <p>换成个人背包，对照客户端请求和服务端的权限判断。</p>
+        </div>
+        <a class="play" href="./workshop.html#case-01" aria-label="试玩宝箱整理">试玩</a>
         <a class="read" href="./case-01.html#story" aria-label="读原文 · 宝箱整理案例">读原文</a>
       </li>
       <li>
-        <a class="play" href="./workshop.html#case-02">
-          <strong>弓手的体力同步该写在哪？</strong>
-          <span>给弓手加上体力同步，看看法师会不会也要走一遍判断。</span>
-        </a>
+        <div>
+          <h3>弓手的体力同步该写在哪？</h3>
+          <p>给弓手加上体力同步，看看法师会不会也走一遍判断。</p>
+        </div>
+        <a class="play" href="./workshop.html#case-02" aria-label="试玩体力同步">试玩</a>
         <a class="read" href="./case-02.html#story" aria-label="读原文 · 体力同步案例">读原文</a>
       </li>
       <li>
-        <a class="play" href="./workshop.html#case-03">
-          <strong>事件为什么总刷不出来？</strong>
-          <span>地图只留一个可用位置，再试 100 次，能多刷出多少事件？</span>
-        </a>
+        <div>
+          <h3>事件为什么总刷不出来？</h3>
+          <p>地图只留一个可用位置，再随机试 100 次，结果会怎样？</p>
+        </div>
+        <a class="play" href="./workshop.html#case-03" aria-label="试玩事件刷新">试玩</a>
         <a class="read" href="./case-03.html#story" aria-label="读原文 · 事件刷新案例">读原文</a>
       </li>
       <li>
-        <a class="play" href="./workshop.html#case-04">
-          <strong>领取超时了，再点一次呢？</strong>
-          <span>模拟实验 · 请求或回执丢了。再领一次，哪只背包会多出金币？</span>
-        </a>
+        <div>
+          <h3>领取超时了，再点一次呢？</h3>
+          <p><strong>模拟实验</strong> · 丢掉一次回执，看看哪个背包会多出金币。</p>
+        </div>
+        <a class="play" href="./workshop.html#case-04" aria-label="试玩奖励重试模拟实验">试玩</a>
         <a class="read" href="./case-04.html#story" aria-label="读原理 · 奖励重试模拟实验">读原理</a>
       </li>
     </ol>
   </section>
-  <section id="experiments">
-    <h2>一起去冒险</h2>
-    <p>想试试做游戏？先去小镇办场灯会。从第一张摊位表，到最后一束烟花，每一步都由你来决定。</p>
-    <nav aria-label="游戏入口">
-      <a href="./town.html#lantern">灯会开幕</a>
-      <a href="./town.html">冒险小镇</a>
-      <a href="./lab.html">游戏大厅</a>
-    </nav>
-  </section>
 </main>
-<footer>
-  <a href="./workshop.html">← 去工作台</a>
-  <a href="./lab.html">去游戏大厅 →</a>
+<footer class="wrap" id="experiments">
+  <a href="./town.html#lantern">去小镇办灯会</a>
+  <a id="footer-hall" href="./lab.html">去游戏大厅 →</a>
 </footer>
+<script defer src="./return-path.js"></script>
 </body>
 </html>

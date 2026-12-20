@@ -56,12 +56,13 @@ function goal(){
  const [lo,hi]=E.zone(level,step),l=E.levels[level];
  $('title').textContent='0'+(level+1)+' · '+l.name;
  $('goal').textContent='靶区 '+lo+'–'+hi;
+ document.body.dataset.start=level?'按住挥锤到金色区间松手':'轻点挥锤试试第一靶';
  $('score').textContent='第 '+(step+1)+'/'+l.zones.length+' 靶';
 }
 function aimTip(){
  const band=targetBand();
  if(!band)return '点下方「击退」切到 125%，让小锤打得更远。';
- return level===0?'把果冻打到金靶。也能拖动力度条，再轻点挥锤。':
+ return level===0?'不用蓄力。果冻中心落进金靶就过关。':
   '按住挥锤，指针到金区时松手。也能拖动力度条再轻点。';
 }
 function ready(){
@@ -71,6 +72,8 @@ function ready(){
 function finish(){
  if(!shot||ended)return;
  ended=true;latest=shot;
+ $('hit').setAttribute('data-game-again','');
+ document.querySelector('.advice').setAttribute('data-game-result','');
  const {miss,d,p}=shot,won=!miss;
  $('hit').disabled=false;$('next').hidden=!won;
  if(won){
@@ -113,6 +116,8 @@ function refresh(){
 }
 function clearShot(){
  holding=null;shot=null;ended=false;
+ $('hit').removeAttribute('data-game-again');
+ document.querySelector('.advice').removeAttribute('data-game-result');
  $('hit').classList.remove('held');$('hit').disabled=false;$('next').hidden=true;
  setPower(manual);settings();buttonText();
 }
@@ -213,7 +218,7 @@ $('next').onclick=()=>{
  else menu();
 };
 $('help').onclick=()=>open('把果冻打进金靶',
- node('p','按住挥锤积攒力度，走到金色区间再松开。也可拖动力度条，轻点挥锤。靶区数字是果冻中心要飞出的距离。'),
+ node('p','按住蓄力，指针到金区松手。也可以拖动力度条再轻点挥锤。靶区数字是果冻中心的飞行距离。'),
  node('p','点 A 或 B 切换手感，再点下方数值调整。顿帧让命中姿势停住，震动与火花只影响画面，击退能改变距离。'),
  node('p','打完一锤就能对比回放。用上一次的力度，换上现在的 A、B 两套参数。回放不会计入成绩。'),
  node('p','键盘按住 J 蓄力。也可用方向键调力度，切到挥锤后按回车出招。切换到其他关卡将清除本关回放。'+(reduce.matches?'已随系统关闭震动和火花。':'')));

@@ -37,12 +37,27 @@
 .on-grass .site-nav {color:var(--line)}
 .on-grass .site-nav a:hover {color:#8f3826}
 .on-grass a {text-shadow:0 2px #ffffff69}
+.home .site-head__brand{min-height:44px}
+.home .site-nav{gap:clamp(18px,3vw,48px)}
+.home .site-nav a{gap:.5em;font-size:clamp(1rem,1.2vw,1.15rem)}
+.home .site-nav svg{width:1.6em;height:1.6em;shape-rendering:crispEdges}
+.home .site-nav a:is(:hover,:focus-visible) svg{transform:translateY(-3px)}
+.home .site-nav a:active svg{transform:translateY(1px)}
+@media(max-width:700px) {
+  .home .site-head{padding-inline:3vw}
+  .home .site-nav{gap:3.4vw}
+  .home .site-nav a{font-size:.9rem}
+}
+@media(max-width:520px){
+  .home .site-nav a{flex-direction:column;justify-content:center;gap:3px;font-size:clamp(.8rem,3.5vw,.91rem)}
+  .home .site-nav svg{width:22px;height:22px}
+}
 .view--hero {
   min-height:480px;
   color:var(--line);
   background:#90d8f9 url('./pixels/valley.png') no-repeat center center / 100% 100%;
   image-rendering:pixelated;
-  overflow:hidden;
+  overflow:clip;
   isolation:isolate;
   text-align:center;
   user-select:none;
@@ -81,7 +96,7 @@
 }
 .view--hero:has(.bait:not([hidden])) canvas {cursor:none}
 .view--hero canvas:focus-visible {outline:3px dashed var(--line);outline-offset:-7px}
-.hello,.invite {
+.workshop-name,.hello,.invite {
   position:absolute;
   left:50%;
   transform:translateX(-50%);
@@ -89,13 +104,27 @@
   pointer-events:none;
   margin:0;
 }
+.workshop-name {
+  top:17%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(29px,min(7.5svh,10vw),88px);
+  font-weight:900;
+  line-height:1.2;
+  letter-spacing:.055em;
+  color:var(--paper);
+  text-shadow:0 .085em #b76c45,0 .15em var(--line);
+  -webkit-text-stroke:.105em var(--line);
+  paint-order:stroke fill;
+}
+.workshop-name em{font-style:normal;color:#ffcd55}
+.workshop-name small{font-size:.74em;margin-inline:.04em}
 .hello {
-  top:24%;
+  top:28%;
   opacity:0;
   animation:leave-greeting 320ms ease-out 3s backwards;
   transform:translate(-50%,-50%);
   background:var(--paper);
-  font-size:clamp(18px,min(3.1vh,5vw),32px);
+  font-size:clamp(16px,min(2.5svh,5vw),28px);
   font-weight:800;
   line-height:1.4;
   letter-spacing:.06em;
@@ -119,12 +148,13 @@
    0 calc(3 * var(--step)) var(--line);
 }
 .invite {top:71%}
+.invite,.landmark,.bait{z-index:1}
 .invite a {
   display:inline-flex;
   align-items:center;
   pointer-events:auto;
-  font-size:clamp(16px,2.2vh,22px);
-  padding:.72em 1.25em .82em;
+  font-size:clamp(17px,2.6svh,27px);
+  padding:.72em 1.45em .82em;
   font-weight:800;
   letter-spacing:.08em;
   background:#ffcc5c;
@@ -136,13 +166,14 @@
 .invite i {width:4px;height:4px;background:currentColor;margin:5px 4px 0 1em;box-shadow:-4px -4px,4px -4px,-8px -8px,8px -8px}
 @media(max-width:600px){
   .site-head__brand span {display:none}
-  .hello {top:27%}
+  .workshop-name{top:19%}
+  .hello {top:29%}
   .site-nav a {font-size:.85rem}
   .site-head__brand img {width:25.5px;height:24px}
 }
 @media(prefers-reduced-motion:reduce) {
   .hello {animation-duration:0s}
-  .invite a:hover {transform:none}
+  .invite a:hover,.home .site-nav a:is(:hover,:focus-visible) svg {transform:none}
 }
 
 @media (scripting:none) {.site-head.on-grass {background:#96dafa}}
@@ -192,5 +223,36 @@
   .site-head.on-grass{padding-block:4px}
   .view--hero{min-height:340px}
   .invite{top:73%}
-  .invite a{font-size:15px;padding:.58em 1em}
+  .invite a{font-size:15px;padding:.58em 1em;min-height:44px}
+}
+@media(max-height:660px){
+  .hello{--step:3px;top:28%;padding:.4em .8em .5em}
+  .workshop-name{font-size:min(6svh,9.5vw)}
+}
+@media(max-height:550px){
+  .workshop-name,.hello{top:24%}
+  .workshop-name{font-size:min(8svh,10vw);animation:after-greeting 0s 3.32s backwards}
+}
+@keyframes after-greeting{from{opacity:0}}
+
+/* 离开草地时，草木从下往上入夜。日落只跟随滚动，不拦截触控。 */
+.view--hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(transparent 95%,#181b3b 100%);
+}
+@media(prefers-reduced-motion:no-preference){
+  html:has(body.home){scroll-behavior:smooth}
+  @supports (animation-timeline:view()) {
+    .view--hero::after{
+      background:linear-gradient(transparent 62%,#39686840 78%,#21375fbb 92%,#181b3b 100%);
+      opacity:0;
+      animation:sunset linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 29%;
+    }
+    @keyframes sunset{to{opacity:1}}
+  }
 }

@@ -80,6 +80,7 @@ function render(){
    patches.forEach((b,i)=>b.setAttribute('aria-pressed',String(patch===ed.values[i])));
    $('sequence').textContent=B.describe(patch);$('seed').textContent='随机种子 '+patch[2];
  }
+ $('message').toggleAttribute('data-game-result',g.won);
  $('hint').hidden=g.won;$('lock').hidden=!!ed||g.won;
  $('verify').hidden=!ed;$('verify').disabled=!patch||!!checking;
  $('next').hidden=!g.won;$('next').textContent=g.level===3?'查看成绩':'下一案';
@@ -191,19 +192,19 @@ $('help').onclick=()=>{
  if(clientMode){
   popup('客户端侦查手册');
   for(const text of [
-   '赤枫出刀三次，每刀单独从满血演示。点击次看白雪的冰盾，按「慢放」重看这一刀。左侧或上方是 60 帧基准，另一幅是你选的模拟帧率。',
+   '每刀都从满血开始。点「第 1 击」等按钮对比两边的冰盾。左侧或上方是 60 帧基准，另一边是本机。',
    '黄条是按住的时间，白线是画面刷新时刻。只在刷新时看按键，可能漏掉短按。松手那一刻已不算按住。',
    '冰盾动画从按下开始。第 4 格起盾，第 10 格消失。按 60 帧设计的动画若每次刷新只走一格，就会随帧率忽快忽慢。猫头顶的绿区是能挡刀的时间。',
-   '选出当前帧率下第一次漏挡的攻击，选择一项修复，再按「跨帧率复验」。三种帧率下都接住三刀才算结案。连点两次提示可以看具体步骤。'
+   '选中第一刀漏挡，点一项修复，再点「跨帧率复验」。连点两次提示可看步骤。'
   ])node('p',sheet,text);
   return;
  }
  popup('侦探手册');
  for(const text of [
-  '原战报来自模拟服务器。复算画面根据保存的指令重放。用帧号、拖动或时间轴上的方向键对比两边。',
+  '原战报来自模拟服务器。复算按已存的指令重放。点帧号，或在时间轴上拖动、按方向键。',
   '每只猫有 64 点生命。挥刀造成 10 点伤害，举盾增加 8 点护盾，吃鱼恢复 6 点生命。指令从左到右依次执行。',
   '星斩造成 8 点伤害，暴击时翻倍。第一次星斩设置种子，后续每次星斩都会推进同一条随机序列。',
-  '锁定生命或护盾首次不符的帧。修复后要重新验算全部帧。可连续点两次提示，先看线索，再看具体操作。'
+  '锁定首个不同的帧，修复后点「重新验算」。连点两次提示可看步骤。'
  ])node('p',sheet,text);
 };
 // Client cases keep a separate record. Switching modes preserves a pending
@@ -227,9 +228,15 @@ function restoreClient(){
   tape=v.tape;hit=v.hit;rate=v.rate;flags=v.flags;
  }catch{}
 }
+const reportBrief={...document.body.dataset};
 function mode(client){
  if(checking)return;
  stop();slow=false;clientMode=client;
+ Object.assign(document.body.dataset,client?{
+  goal:'修好白雪漏挡的冰盾',
+  start:'点三次攻击找首次漏挡',
+  win:'三种帧率共挡住九刀'
+ }:reportBrief);
  $('lab').hidden=client;$('frameLab').hidden=!client;
  $('clientMode').setAttribute('aria-pressed',String(client));
  $('serverMode').setAttribute('aria-pressed',String(!client));
@@ -302,7 +309,8 @@ function renderClient(){
  showTick(C.impact);showRuler(pose);
  const [head,note]=clientText(issue,pose);
  $('finding').textContent=head;$('reason').textContent=note;
- $('fixes').hidden=$('cHint').hidden=$('cCheck').hidden=!issue;$('cNext').hidden=!!issue;
+ $('fixes').hidden=$('cHint').hidden=$('cCheck').hidden=!issue;$('cRetry').hidden=$('cNext').hidden=!!issue;
+ $('diagnosis').toggleAttribute('data-game-result',!issue);
  $('cNext').textContent=tape===2?'查看案件':'下一案 ▶';
  $('inputFix').setAttribute('aria-pressed',String(fix==='queue'));
  $('clockFix').setAttribute('aria-pressed',String(fix==='clock'));
@@ -345,6 +353,7 @@ $('cCheck').onclick=()=>{
  }
  renderClient();saveClient();if($('cCheck').hidden)$('cNext').focus({preventScroll:true});
 };
+$('cRetry').onclick=()=>openTape(tape);
 $('cNext').onclick=()=>tape===2?choose():openTape(tape+1);
 document.addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer&&!checking){stop();render()}});

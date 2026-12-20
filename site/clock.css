@@ -132,7 +132,7 @@ dialog::backdrop{background:#051b23c9}
 }
 @media(max-width:374px) and (max-height:629px){
   header{padding-block:2px}
-  nav button,nav a,#book{min-height:33px;padding-block:3px}
+  nav button,nav a,#book{min-height:36px;padding-block:3px}
   #desk{gap:4px;padding:4px}
   #events{gap:4px}
   #village{height:77px;object-fit:cover;object-position:center 33%}
@@ -148,3 +148,15 @@ dialog::backdrop{background:#051b23c9}
   .ticket{line-height:1.3}
 }
 
+
+@media (min-width:560px) and (max-height:350px){
+  #status{gap:4px}
+  #title{font-size:.9em}
+  #book{font-size:.9em;padding-inline:3px}
+  #rope{flex-wrap:nowrap}
+  #rule{font-size:11px;width:61px}
+  #order{flex-basis:auto}
+  #order li{width:35px}
+  .ticket{line-height:1.21}
+  #events,#rope,#actions{margin:1px 3px}
+ }

@@ -13,8 +13,12 @@
   <script defer src="./gate-scene.js"></script>
   <script defer src="./gate.js"></script>
   <script defer src="./town-return.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="十六秒内让一百人进服" data-start="把每秒放行调到当前容量" data-win="全员进服就得一星">
   <header>
     <h1><img width="34" height="32" src="./pixels/paw.png" alt="">百人开服夜</h1>
     <button hidden id="choose" aria-haspopup="dialog">第一夜 · 百人齐到</button>
@@ -85,6 +89,7 @@
       </div>
     </section>
   </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
   <dialog id="levels" aria-labelledby="levels-title">
     <div class="heading"><h2 id="levels-title">选择开服夜</h2><button class="close">返回</button></div>
     <p>切换场次会重开本轮。已结算的战报保留在当前页面中。</p>
@@ -93,6 +98,7 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="heading"><h2 id="guide-title">城门值守手册</h2><button class="close">返回</button></div>
     <p id="task"></p>
+    <p>先调「每秒放行」，让它不超过下一秒的处理人数。勾选「排队候场」，点「走 1 秒」看看还有多少人在等。</p>
     <h3>每秒会发生什么</h3>
     <p>城门先放行排队的人，再接待新来和重试的玩家。进到服务器的人数超过当秒容量时，争抢资源会让处理能力降到一半，向下取整。剩下的人回去重试。</p>
     <p><b>排队候场</b>　没放行的玩家可以在门外排队，队满才重试。关闭排队后，已排队的人保留位置。</p>
@@ -102,7 +108,7 @@
     <p>随时暂停调节，下一秒生效。「走 1 秒」可逐步操作。「直接结算」会按当前配置跑完余下的时间。点选战报柱形图后，进入「现场回放」可在同一秒切换两轮。</p>
     <p class="fine">本地模拟使用固定玩家顺序与简化的过载规则。平均用时从首次抵达算到成功进服，包含处理的那一秒，只统计已进服的人。</p>
   </dialog>
-  <dialog id="report" aria-labelledby="report-title">
+  <dialog data-game-result id="report" aria-labelledby="report-title">
     <div class="heading"><h2 id="report-title">开服战报</h2><button class="close">看城门</button></div>
     <div class="award"><span id="grade"></span><b id="outcome"></b></div>
     <p id="diagnosis"></p>
@@ -113,7 +119,7 @@
     <div class="heading replay-heading"><h3>每秒进服人数 <small>红色为过载</small></h3><button id="watch">现场回放</button></div>
     <div id="bars" role="group" aria-label="点选秒数查看当时的配置"></div>
     <p id="detail" role="status"></p>
-    <div class="end-actions"><button id="repeat" class="primary">再试一次</button><button id="nextNight">下一夜</button></div>
+    <div class="end-actions"><button data-game-again id="repeat" class="primary">再试一次</button><button id="nextNight">下一夜</button></div>
   </dialog>
 </body>
 </html>

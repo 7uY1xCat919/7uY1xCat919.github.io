@@ -21,9 +21,18 @@ function change(){
   if(phase==='review')compare();
   paint();
 }
+const challengeBrief={...document.body.dataset};
 function mode(next){
   phase=next;document.body.dataset.phase=phase;
   const review=phase==='review',locked=!review&&phase!=='ready';
+  $('start').toggleAttribute('data-game-again',review);
+  if(phase==='review'){
+    Object.assign(document.body.dataset,run.shots.length===1?
+      {goal:'看清这次压线闪避',start:'调低单程延迟再看判定',win:'两边都判定为闪避'}:
+      {goal:'比较两边的落地判定',start:'点波次查看受击或闪避原因',win:'服务器判定六次闪避'});
+  }else if(phase==='demo'){
+    Object.assign(document.body.dataset,{goal:'观察压线闪避',start:'看最后一刻的右移',win:'找出判定不同的原因'});
+  }else Object.assign(document.body.dataset,challengeBrief);
   $('review').hidden=!review;$('foot').hidden=review;
   $('settings').disabled=locked;$('demo').disabled=locked;
   $('lab').disabled=phase==='play'||phase==='demo';
@@ -50,7 +59,7 @@ function paint(){
   lane('localLane',s.local,s.shot.seen,landed,s.shot.client);
   lane('serverLane',s.authority,s.shot.hit,landed,s.shot.server);
   let hint;
-  if(phase==='ready')hint='左右移出红格，躲过六波火球';
+  if(phase==='ready')hint='左右移出红格，按服务器判定计分';
   else if(phase==='paused')hint='挑战已暂停';
   else if(landed){
     hint=s.shot.mismatch?(s.shot.hit?'本地躲开了，服务器判定受击':'本地看似受击，服务器判定躲开'):s.shot.hit?'受击！落地时还在红格':'躲开了！';
@@ -275,6 +284,11 @@ function preset(index){
   record=A.recording(index,inputs);
   $('lesson').value=String(index);
   const own=index===3;
+  Object.assign(document.body.dataset,{
+    goal:'比较三种位置纠正方式',
+    start:'切换纠正方式再点验算',
+    win:own?'对照三种落地误差':'满足本题的纠正要求'
+  });
   put('objective',own?'你的操作 · 单程 180 ms，第一步丢失。比较落地误差。':A.drills[index].goal);
   const after=record.pending.map(e=>e.dir===1?'→':'←').join(' ');
   const arrow=record.events[0].dir===1?'右':'左';

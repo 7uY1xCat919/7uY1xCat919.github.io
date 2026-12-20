@@ -71,7 +71,7 @@ dialog .entry[aria-current=true]{border-color:var(--mint)}
   header{padding:7px 0 10px}h1 img{width:20px;height:auto}
   button,a{padding:5px 8px 7px;font-size:.88rem}
   .shift{padding:0 8px;min-height:39px}
-  #wave,#total,#log{font-size:.83rem}#log{margin-left:2px}
+  #wave,#total,#log{font-size:.83rem}#log{margin-left:2px;min-width:36px}
   .ticket{padding:8px 3px 10px}.stall b{font-size:.98rem}.stall em,.stall small{font-size:.81rem}
   .act{margin-top:6px}#board{padding:0 8px 10px}
   #pots{gap:5px}#pots i{width:14px;height:9px}#pots i:after{left:5px;width:4px}#pots i:before{width:18px}

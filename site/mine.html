@@ -12,8 +12,12 @@
   <script defer src="./mine-engine.js"></script>
   <script defer src="./mine-scene.js"></script>
   <script defer src="./mine.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="调度矿车把矿石送回灯塔" data-start="点开放矿轨下的队伍派车" data-win="各收一车并核完回执">
 <header>
   <h1><img src="./pixels/paw.png" alt="" width="29" height="28">迷雾矿洞</h1>
   <nav aria-label="矿井入口">
@@ -46,6 +50,7 @@
     </div>
   </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 调度矿车。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
   <div class="heading"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>

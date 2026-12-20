@@ -12,8 +12,12 @@
  <script defer src="./crowd-engine.js"></script>
  <script defer src="./crowd-scene.js"></script>
  <script defer src="./crowd.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="守住霞光桥的三条路" data-start="先点上路再轮流点三路" data-win="怪潮结束时城门还在">
 <header>
  <h1><img src="./pixels/paw.png" width="28" height="27" alt="">百怪同屏</h1>
  <nav aria-label="守城"><button id="levels" aria-haspopup="dialog">选关</button><button id="help" aria-haspopup="dialog">玩法</button><a id="home" href="./index.html#v-hero">回首页</a></nav>
@@ -25,11 +29,11 @@
  </section>
  <section id="defense" aria-label="城门防守">
   <div id="lanes" role="group" aria-label="选择一路放出雷击">
-   <button id="lane0">上路 <kbd>1</kbd></button><button id="lane1">中路 <kbd>2</kbd></button><button id="lane2">下路 <kbd>3</kbd></button>
+   <button id="lane0" aria-keyshortcuts="1">上路 <kbd>1</kbd></button><button id="lane1" aria-keyshortcuts="2">中路 <kbd>2</kbd></button><button id="lane2" aria-keyshortcuts="3">下路 <kbd>3</kbd></button>
   </div>
   <div id="bar" aria-hidden="true"><div id="charge"></div></div>
   <div id="message" class="row"><div role="status"><h2 id="head"></h2><p id="note"></p></div><button id="hint" aria-haspopup="dialog">提示</button></div>
-  <div id="actions"><button id="slow" aria-pressed="false">慢速</button><button id="run"></button><button id="reset">重开</button></div>
+  <div id="actions"><button id="slow" aria-pressed="false">慢速</button><button id="run"></button><button id="reset" data-game-again>重开</button></div>
  </section>
  <section id="tuning" aria-labelledby="renderTitle">
   <div class="row"><h2 id="renderTitle">渲染开关</h2><button id="compare" aria-haspopup="dialog">同场对照 ▶</button></div>
@@ -37,6 +41,7 @@
   <div class="row" id="numbers"><span id="alloc"></span><span id="reuse"></span><span id="draws"></span></div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 守住霞光桥。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

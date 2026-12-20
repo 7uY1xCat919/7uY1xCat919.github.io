@@ -12,8 +12,12 @@
   <script defer src="./clock-engine.js"></script>
   <script defer src="./clock-scene.js"></script>
   <script defer src="./clock.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="补办停机期间错过的活动" data-start="按到期先后点选有效场次" data-win="每场按时补办一次">
 <header>
   <h1><img src="./pixels/paw.png" alt="" width="29" height="28">公会钟楼</h1>
   <nav aria-label="守钟人">
@@ -47,6 +51,7 @@
     </div>
   </div>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请打开 JavaScript 才能敲钟。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
   <div class="heading"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>

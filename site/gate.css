@@ -159,7 +159,7 @@ h3 small{margin-left:8px}
 @media(max-width:480px){
  header{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:0 var(--gap)}
  h1{font-size:1rem;letter-spacing:.02em}
- #choose{grid-row:2;grid-column:1/-1;justify-self:center;min-height:33px;margin-top:-4px}
+ #choose{grid-row:2;grid-column:1/-1;justify-self:center;min-height:36px}
  nav{grid-row:1;grid-column:2}
  #controls{gap:10px 4vw;margin-top:10px}
  #state{font-size:.89rem}
@@ -231,3 +231,32 @@ h3 small{margin-left:8px}
 }
 
 body>noscript{display:block;max-width:34rem;margin:10vh auto;padding:5vw;line-height:1.9}
+
+@media (max-width:699px){
+ #sound{width:36px}
+}
+@media (min-width:560px) and (max-height:500px){
+ :root{--gap:6px}
+ header{padding-block:2px;gap:8px}
+ main{display:grid;grid-template-columns:46% 54%}
+ #field{height:auto;min-height:260px}
+ .hud{width:calc(50% - 9px);top:6px;font-size:.78rem;padding:6px;border-width:2px}
+ .stats,.stats b,.readout span{font-size:.69rem}
+ .readout{gap:3px}
+ .readout strong{font-size:1.1rem}
+ .bar{margin:4px 0;height:7px}
+ #deck{border:0;border-left:3px solid var(--edge);min-height:0;padding:8px}
+ .news{min-height:46px;padding-bottom:4px;gap:6px}
+ #news,#state,.news button{font-size:.8rem}
+ #controls{grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+ #controls label,.gauge b,#actions button:not(.primary){font-size:.79rem}
+ .gauge:first-child{padding-right:4px}
+ .gauge label{gap:2px}
+ #controls small{font-size:.71rem}
+ #switches label{gap:4px}
+ #actions{gap:5px}
+ #actions .primary{min-height:44px;font-size:.93rem}
+ input[type=range]{margin:0;height:35px}
+ #switches input{width:20px;height:20px}
+ #replay .heading{flex-wrap:wrap;gap:6px}
+}

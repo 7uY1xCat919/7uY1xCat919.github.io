@@ -1,73 +1,166 @@
-// 网页版的检索与分类共用游戏大厅的清单，独立版和远征夜班保留各自的选关流程。
+// Site only. The standalone player still owns its groups, iframe and progress.
 (() => {
-  const input=$('gameSearch'), tabs=$('groups'), games=$('games'), extras=$('activities');
-  const status=$('matchStatus');
-  const allTab=document.createElement('button'), routes=document.createElement('button');
-  allTab.textContent='全部'; routes.textContent='特别玩法';
-  const regular=[...tabs.children];
-  tabs.prepend(allTab);
-  tabs.append(routes);
-  const special=[...extras.querySelectorAll('a')];
-  const entries=shelves.flatMap(([name,items],i)=>items.map(item=>({
-    item,tags:[name,...item.slice(0,3),i===0||i>2?'服务端 后端':''].join(' ').toLowerCase()
-  })));
-  const key='amao:hall:category';
-  function render(active,query=''){
-    const searching=!!query;
-    const extra=active===routes && !searching;
-    const hits=entries.filter(({tags})=>tags.includes(query));
-    const shown=special.filter(a=>{
-      a.hidden=searching && (a.id==='premiere' || !a.textContent.toLowerCase().includes(query));
-      return !a.hidden;
-    });
-    extras.hidden=!(extra || (searching && shown.length));
-    games.hidden=extra;
-    if(extra||active===allTab||searching){
-      journal.display('');
-      $('shelf').classList.toggle('wide',!extra && hits.length>4);
-      games.replaceChildren(...(extra ? [] : hits.map(({item})=>gameCard(item))));
-    } else select(regular.indexOf(active));
-    [...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(!searching && b===active)));
-    const count=hits.length+shown.length;
-    status.hidden=!searching;
-    status.textContent=searching ? (count?'找到 '+count+' 个结果':'没找到，试试「开服」或「延迟」。') : '';
+  const input=$('gameSearch'), groups=$('groups'), games=$('games'), activities=$('activities');
+  const status=$('matchStatus'), resume=$('resume'), shelf=window.AmaoShelf;
+  const labels={
+    recommended:'推荐', server:'服务端', client:'客户端', design:'策划',
+    special:'特别玩法', all:'全部', recent:'最近', favorites:'收藏'
+  };
+  const titles={recommended:'初玩精选',special:'联动挑战',recent:'最近玩过',favorites:'我的收藏'};
+  const picks=['gate','combo','economy','arena','growth','shift'];
+  const entries=new Map();
+  for(const [group,items] of shelves){
+    const tab=group==='策划工坊'?'design':group==='客户端'?'client':group==='合服首战'?'special':'server';
+    const genre={server:'服务端 后端',client:'客户端',design:'策划 策划手册',special:'特别玩法 联动挑战'}[tab];
+    for(const item of items){
+      entries.set(item[0],{item,tab,tags:[genre,group,...item.slice(0,3)].join(' ').toLowerCase()});
+    }
   }
-  let currentTab=allTab;
-  try{currentTab=tabs.children[Number(sessionStorage.getItem(key))]||allTab}catch{}
-  if(location.hash==='#all'||location.hash==='#search')currentTab=allTab;
-  if(location.hash==='#journal')currentTab=regular[0];
-  if(location.hash==='#calls')currentTab=routes;
-  [...tabs.children].forEach((tab,i)=>{
-    tab.onclick=()=>{
-      input.value='';
-      currentTab=tab;
-      render(tab);
-      if(['#all','#search','#journal'].includes(location.hash))history.replaceState(null,'',location.href.split('#')[0]);
-      try{sessionStorage.setItem(key,String(i))}catch{}
-    };
+  const extras=[...activities.querySelectorAll('a')].map(link=>{
+    const casual=['postDoor','islandDoor'].includes(link.id);
+    const kind=casual?'休闲玩法':'联动挑战';
+    return {link,casual,tags:'特别玩法 '+kind+' '+link.textContent.trim().toLowerCase()};
   });
-  function search(){render(currentTab,input.value.trim().toLowerCase())}
-  input.addEventListener('input',search);
+  let tab='recommended';
+  const create=(tag,text,cls)=>{
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(cls)node.className=cls;
+    return node;
+  };
+  const storageHint=create('p','','storage-hint');
+  status.after(storageHint);
+  groups.replaceChildren(...Object.entries(labels).map(([key,name])=>{
+    const button=create('button',name);
+    button.dataset.tab=key;
+    if(key==='all')button.append(create('span',entries.size));
+    button.addEventListener('click',()=>{
+      history.replaceState(history.state,'','#'+key);
+      restore({tab:key,query:''});
+    });
+    return button;
+  }));
+
+  function card(entry){
+    const [id,title]=entry.item;
+    const node=create('div','','cartridge');
+    const link=gameCard(entry.item);
+    link.dataset.game=id;
+    link.querySelector('em')?.remove();
+    node.append(link);
+    const info=shelf?.info(id);
+    if(info){
+      const meta=create('span',info.difficulty,'game-meta');
+      meta.append(create('span','约 '+info.minutes+' 分钟'));
+      link.querySelector('.strip>span').append(meta);
+      const favorite=create('button','','favorite');
+      favorite.dataset.id=id;
+      favorite.setAttribute('aria-label','收藏《'+title+'》');
+      favorite.addEventListener('click',()=>shelf.toggle(id));
+      node.append(favorite);
+    }
+    return node;
+  }
+  function updateFavorite(button){
+    const saved=shelf.isFavorite(button.dataset.id);
+    button.setAttribute('aria-pressed',String(saved));
+    button.textContent=saved?'已收藏':'收藏';
+    button.title=saved?'取消收藏':'加入收藏';
+  }
+  function render(){
+    const query=input.value.trim().toLowerCase(), searching=!!query;
+    const recent=shelf?.recent()||[], first=recent[0];
+    const inSpecial=!searching&&tab==='special';
+    let list;
+    if(searching)list=[...entries.values()].filter(e=>e.tags.includes(query));
+    else if(tab==='favorites'||tab==='recent'||tab==='recommended'){
+      const ids=tab==='recent'?recent:tab==='recommended'?picks:shelf?.favorites()||[];
+      list=ids.map(id=>entries.get(id)).filter(Boolean);
+    } else list=inSpecial?[]:[...entries.values()].filter(e=>tab==='all'||e.tab===tab);
+
+    for(const button of groups.children){
+      button.setAttribute('aria-pressed',String(!searching&&button.dataset.tab===tab));
+    }
+    const shown=extras.filter(({link,tags})=>{
+      // Campaign is already included as a regular, collectible game in search.
+      link.hidden=!(inSpecial||searching&&link.id!=='premiere'&&tags.includes(query));
+      return !link.hidden;
+    });
+    activities.hidden=!shown.length;
+    $('casualTitle').hidden=!inSpecial;
+    const showJournal=searching?'策划手册'.includes(query):tab==='design';
+    journal.display(showJournal?'策划工坊':'');
+    $('collectionTitle').textContent=searching?'搜索结果':titles[tab]||labels[tab]+' · '+list.length+' 款';
+    resume.hidden=!(first&&!searching&&(tab==='recommended'||tab==='recent'));
+    if(!resume.hidden){
+      resume.href=shelf.resume(first);
+      const progress=shelf.progress?.(first);
+      resume.textContent=(progress?'继续上次':'再玩一次')+' · '+shelf.info(first).title;
+      resume.title=progress?'回到'+progress:'重新打开游戏';
+    }
+    const total=list.length+shown.length;
+    status.hidden=!!total&&!searching;
+    status.textContent=searching ? (total?'找到 '+total+' 个结果':'没找到，试试「开服」或「延迟」。')
+      :total?'':tab==='favorites'?'还没收藏游戏。点游戏旁的星星，就能收在这里。':'玩过的游戏会出现在这里。';
+    const temporary=shelf?.persistent?.()===false;
+    storageHint.hidden=!temporary&&(searching||!['recent','favorites'].includes(tab));
+    storageHint.textContent=temporary?'浏览器存储不可用，记录只在本页有效。':'收藏与最近游玩只保存在这个浏览器中。';
+    games.hidden=!list.length;
+    // Keep the exact link and favorite nodes on pageshow and when a save changes.
+    const cards=list.map(entry=>{
+      const node=entry.card??=card(entry);
+      const [id]=entry.item;
+      const link=node.querySelector('.game');
+      const progress=tab==='recent'&&!searching?shelf.progress?.(id):'';
+      link.href=progress?shelf.resume(id):shelf?.info(id)?.href||link.getAttribute('href');
+      link.querySelector('small').textContent=progress?'继续上次 · '+progress:entry.item[2];
+      return node;
+    });
+    const focused=document.activeElement;
+    const index=focused.matches('.favorite')?[...games.children].indexOf(focused.parentElement):-1;
+    if(cards.length!==games.children.length||cards.some((node,i)=>node!==games.children[i])){
+      games.replaceChildren(...cards);
+      if(index>=0){
+        const target=focused.isConnected?focused:cards[Math.min(index,cards.length-1)]?.querySelector('.favorite');
+        (target||groups.querySelector('[aria-pressed="true"]')||input).focus({preventScroll:true});
+      }
+    }
+    games.querySelectorAll('.favorite').forEach(updateFavorite);
+  }
+  function restore(state){
+    tab=Object.hasOwn(labels,state?.tab)?state.tab:'recommended';
+    input.value=typeof state?.query==='string'?state.query:'';
+    render();
+    if(location.hash==='#journal'&&tab==='design')$('journal').open=true;
+  }
+  window.AmaoHall={snapshot:()=>({tab,query:input.value}),restore};
+  function route(){
+    const hash=location.hash.slice(1);
+    // The shared phone desk hides the shelf, then returns to the same dispatch link.
+    if(hash==='menu'||hash==='calls'){
+      if(activities.hidden||$('dispatch').hidden)restore({tab:'special'});
+      return;
+    }
+    restore({tab:hash==='journal'?'design':hash==='search'?'all':hash});
+    if(hash==='search')input.focus();
+  }
+  input.addEventListener('input',render);
   input.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){input.value='';search()}
+    if(e.isComposing)return;
+    if(e.key==='Escape'){input.value='';render()}
     if(e.key==='Enter'){
       const links=[...$('shelf').querySelectorAll('#games a, #activities a')].filter(a=>a.offsetWidth);
-      if(links.length===1)links[0].click();else links[0]?.focus();
+      if(links.length===1)links[0].click();
+      else links[0]?.focus();
     }
   });
   document.addEventListener('keydown',e=>{
-    if(!$('shelf').hidden && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){
+    if(!$('shelf').hidden&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
       e.preventDefault();input.focus();input.select();
     }
   });
-  function route(){
-    if(location.hash==='#search')input.focus();
-    if(location.hash==='#all'){input.value='';currentTab=allTab;render(currentTab)}
-    if(location.hash==='#journal'){
-      input.value='';currentTab=regular[0];render(currentTab);$('journal').open=true;
-    }
-  }
   window.addEventListener('hashchange',route);
-  window.addEventListener('pageshow',search);
-  search();route();
+  window.addEventListener('pageshow',render);
+  window.addEventListener('amao:shelf-change',render);
+  route();
 })();

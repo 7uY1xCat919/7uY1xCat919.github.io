@@ -118,6 +118,9 @@ h1 img{width:1.58em;height:auto;image-rendering:pixelated}
   #save{display:none}
   #save.issue{display:block;grid-column:1/-1;margin-top:.26em}
 }
+@media(max-width:390px){
+  header:has(#home) h1 img{display:none}
+}
 @media(max-width:365px){
   main{--pad:10px}header{margin-top:12px}
   h1{font-size:16px}

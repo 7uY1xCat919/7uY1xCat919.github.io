@@ -115,7 +115,7 @@ tr[aria-current=true]{background:#183047;color:var(--foam);font-weight:760}
  #arrival b,#count,h2,#status{font-size:.8rem}
  .pier small,#queue span,#arrival small{font-size:.7rem}
 }
-@media(max-height:500px) and (orientation:landscape) and (min-width:620px){
+@media(max-height:500px) and (orientation:landscape) and (min-width:560px){
  main{display:grid;grid-template-columns:43% 57%;align-items:center}
  #desk{border-left:2px solid var(--edge)}
  #forecast{padding:3px 0 6px}

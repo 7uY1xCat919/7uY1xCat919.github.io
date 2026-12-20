@@ -17,10 +17,47 @@
   const grass=document.getElementById('v-hero');
   const head=document.querySelector('.site-head');
   const hero=window.mountKitten?.(grass);
+  const recent=document.querySelector('.recent-games');
+  const list=recent.querySelector('div');
+
+  // 使用大厅的目录和续玩链接。恢复页面时保留仍在列表里的键盘焦点。
+  function updateRecent() {
+    const shelf=window.AmaoShelf;
+    if (!shelf) return;
+    const links=[];
+    for (const id of shelf.recent()) {
+      const game=shelf.info(id);
+      if (!game) continue;
+      const href=shelf.resume(id);
+      if (!href) continue;
+      const a=document.createElement('a');
+      a.href=href;
+      a.textContent=game.title;
+      a.dataset.game=id;
+      const progress=shelf.progress?.(id);
+      const action=progress ? '回到'+progress : '重新进入';
+      a.title=action;
+      a.setAttribute('aria-label',game.title+'，'+action);
+      links.push(a);
+      if (links.length===3) break;
+    }
+    if (links.length===list.children.length &&
+        links.every((a,i)=>a.isEqualNode(list.children[i]))) return;
+    const focused=list.contains(document.activeElement) && document.activeElement.dataset.game;
+    list.replaceChildren(...links);
+    recent.hidden=!links.length;
+    if (focused) {
+      const target=links.find(a=>a.dataset.game===focused) || links[0] || document.querySelector('.all-games');
+      target.focus({preventScroll:true});
+    }
+  }
+  window.addEventListener('amao:shelf-change',updateRecent);
+  window.addEventListener('pageshow',updateRecent);
+  updateRecent();
   function update() {
-    const bottom=grass.getBoundingClientRect().bottom;
-    head.classList.toggle('on-grass',bottom>64);
-    head.classList.toggle('past-sky',scrollY>grass.offsetHeight*.09);
+    const {bottom,height}=grass.getBoundingClientRect();
+    head.classList.toggle('on-grass',bottom>height*.48);
+    head.classList.toggle('past-sky',scrollY>height*.025);
     const play=!document.hidden && bottom>0;
     if (hero && play!==hero.running) play ? hero.resume() : hero.pause();
   }

@@ -74,6 +74,7 @@ function focusSample(k){
  load();
 }
 function scores(){
+ $('advice').toggleAttribute('data-game-result',!!after);
  s.pairs.forEach((_,k)=>{
   const el=$('pair'+k),a=before.stats[k],b=after?.stats[k];
   el.setAttribute('aria-pressed',String(k===pair));
@@ -110,9 +111,15 @@ function place(i,r){
  const [first,cd]=plan[i];
  say(hero(i)+' · '+roles[i].move+'每 '+cd+' 回合一次','第 '+first+'、'+(first+cd)+'、'+(first+2*cd)+' 回合出招。试打后看左方胜率。');
 }
+const firstBrief={...document.body.dataset};
 function start(n){
  level=n;s=stages[n];plan=s.base.map(p=>p.slice());
  before=E.test(level,s.base);after=null;original=true;
+ Object.assign(document.body.dataset,[
+  firstBrief,
+  {goal:'让铁卫对两名对手都势均力敌',start:'点铁卫一行调举盾时机再试打',win:'两组胜率均为45%至55%'},
+  {goal:'让三个职业互相克制',start:'调三行的出招时间再试打',win:'各组左方胜率55%至70%'}
+ ][level]);
  txt('title','0'+(level+1)+' · '+s.name);txt('target','左方胜率 '+s.range.join('–')+'%');
  txt('run','试打 '+s.pairs.length*100+' 局');
  txt('next',level===stages.length-1?'查看战绩':'下一关 ▶');
@@ -131,7 +138,7 @@ function start(n){
   const cd=document.createElement('output');cd.id='cd'+i;row.append(cd);$('board').append(row);
  }
  board();focusSample(level===1?1:0);scores();
- say(['先改刀客的第二招','找准铁卫举盾的时机','排出三组克制'][level],s.brief);
+ say(['先改刀客的第二招','找准铁卫举盾的时机','排出三组克制'][level],level?s.brief:'把第二次连斩往后挪，再点「试打 100 局」看胜率。');
 }
 function run(){
  after=E.test(level,plan);original=false;
@@ -165,9 +172,10 @@ function levels(){
 btn('levels',levels);
 btn('next',()=>{if(level===stages.length-1)levels();else{start(level+1);$('board').querySelector('button:enabled').focus({preventScroll:true})}});
 btn('help',()=>dialog('排招上擂台',
- '<p>每行选两格。<b>点 1 或 2</b> 移动首招，后续一起平移。<b>点 3 至 7</b> 决定第二招，间隔 2 至 5 拍。每拍一回合，下划线表示之后的自动出招。灰色格不可选。</p>'+
+ '<p>每行选两格。<b>1 或 2</b> 移动首招，后续一起移动。<b>3 至 7</b> 调第二招，间隔 2 至 5 回合。下划线表示自动出招，灰格不可选。</p>'+
+ '<details><summary>伤害和样本怎么算</summary>'+
  '<p class="report">每回合普攻 8–15 点。刀客连斩加 13，遇到星火再压低它 6 点。铁卫盾击加 4，同时格挡 12 点，遇到星火只能挡 4 点。星巫星火加 13。伤害最低 1 点。</p>'+
- '<p>双方先亮招，护盾与压制即刻生效。先手随机，先手击倒对方就能免掉反击。每组固定 50 对样本，各打两局并交换血量、伤害掷点和先手。血量为 82–118 点。数据均为本地虚构模拟。</p>'+
+ '<p>双方先亮招，护盾与压制即刻生效。先手随机，先手击倒对方就能免掉反击。每组固定 50 对样本，各打两局并交换血量、伤害掷点和先手。血量为 82–118 点。数据均为本地虚构模拟。</p></details>'+
  '<p>点对阵切换擂台，点局号选样本。「原版 ⇄ 改版」可对照相同回合。「复盘」查看翻盘数和当前局。Tab 选按钮，回车或空格确认，Esc 关窗口。</p>'));
 btn('hint',()=>{
  function reveal(i){

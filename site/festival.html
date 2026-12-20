@@ -13,8 +13,12 @@
  <script defer src="./festival-engine.js"></script>
  <script defer src="./festival-scene.js"></script>
  <script defer src="./festival.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
 </head>
-<body>
+<body data-goal="给九只猫排三夜灯会" data-start="先点首夜带勾的格子撤摊" data-win="三夜至少来19人次">
 <header>
  <h1><img src="./pixels/paw.png" alt="" width="26" height="25">节日活动策划室</h1>
  <nav aria-label="灯会"><button id="levels" aria-haspopup="dialog">选关</button><button id="help" aria-haspopup="dialog">玩法</button><a id="home" href="./index.html#v-hero">回首页</a></nav>
@@ -28,9 +32,10 @@
  <section id="desk" aria-label="三夜排期">
   <div id="grid" role="group" aria-label="点格子开摊或撤摊，点夜次查看客群"></div>
   <div id="advice" class="row"><div role="status" aria-atomic="true"><h2 id="head"></h2><p id="tip"></p></div><button id="hint" aria-haspopup="dialog">提示</button></div>
-  <div id="controls"><button id="reset">重排</button><button id="run"></button><button id="compare" aria-haspopup="dialog">对照</button></div>
+  <div id="controls"><button id="reset" data-game-again>重排</button><button id="run"></button><button id="compare" aria-haspopup="dialog">对照</button></div>
  </section>
 </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
 <noscript>请启用 JavaScript 为猫咪安排灯会。</noscript>
 <dialog id="dialog" aria-labelledby="caption">
  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>

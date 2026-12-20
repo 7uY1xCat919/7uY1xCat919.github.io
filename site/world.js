@@ -31,9 +31,11 @@ function paint(){
  refresh();
 }
 function reset(){
+ $('quest').removeAttribute('data-game-result');
+ document.body.dataset.start='点右边土路过桥去风车';
  stage=0;face='s';p=E.start;step=null;held='';tap='';route=[];follow=false;task=null;track=[p];
  stream=E.stream(p,pre,S.prepare);
- explain('点地面或按方向键，沿土路过桥，找到门前的星星。');
+ explain('点右边土路过桥，找到风车门前的金星。也可按方向键。');
  paint();
 }
 function halt(){
@@ -64,6 +66,8 @@ function compare(finish=false){
 }
 function arrive(){
  halt();face='s';stage++;paint();
+ document.body.dataset.start=['','点东边土路再向北过桥','沿土路向东再向南过桥','点查看旅程对比预取效果'][stage];
+ $('quest').toggleAttribute('data-game-result',!goal());
  const past=E.stops[stage-1];
  explain(goal()?goal().clue:'灯塔亮起！可以继续逛逛，或查看旅途对比。');
  if(!goal()){compare(true);return}
@@ -157,7 +161,7 @@ $('grid').onclick=()=>{
  paint();
 };
 $('help').onclick=()=>popup('带阿猫去点灯',
- el('p','点地面自动寻路，按住方向键或 WASD 自由走。走到门前的金星即可抵达。'),
+ el('p','点地面自动寻路，或按住方向键、WASD 走。每站都要走到门前的金星。'),
  el('p','金箭头指向目标。水面只可走木桥。想看看路线，点「提示」或「跟随向导」。'),
  el('p','预取会在四周多备一圈地图，关闭后要等到视野需要下一批再生成。开分块线看地图边界，点「对比」重算同一路线。'),
  el('small','等图是模拟等待，不访问网络。重走保留当前预取和分块设置，刷新页面重新出发。'));
