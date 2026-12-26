@@ -71,6 +71,9 @@
     ,['budgetaudit', '长期运营预算审计台', '进阶', 5]
     ,['rollbackrehearsal', '回滚重演诊断台', '挑战', 5]
     ,['releasefreeze', '发布冻结演练台', '挑战', 6]
+    ,['capacityforecast', '容量规划台', '进阶', 5]
+    ,['frameobserver', '帧观测器', '进阶', 4]
+    ,['maintenancewindow', '维护窗口演练台', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
