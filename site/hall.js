@@ -14,6 +14,22 @@
     '策划工坊':'design','客户端':'client','跨服与数据':'data','运维调度':'ops',
     '组队对战':'party','资产存档':'archive','合服首战':'special'
   };
+  const playVerbs={design:'▶ 开始演练',client:'▶ 立即试玩',data:'▶ 处理一条事件',ops:'▶ 值一班',party:'▶ 组一队',archive:'▶ 修一份存档',special:'▶ 开一场合服',server:'▶ 观察一轮'};
+  const posterFor=(entry)=>{
+    const id=entry.item[0];
+    const release=['release','releasequality','releasebrief','nextrelease'];
+    const releaseDeck=['releasematrix','releasecockpit','releasewarroom'];
+    const fieldPlay=['changecommand','releasedecisiontree','demoacceptance','growth','festival'];
+    const routePlay=['quest','pacing'];
+    if(release.includes(id))return './pixels/poster-release.png';
+    if(releaseDeck.includes(id))return './pixels/poster-operations.png';
+    if(fieldPlay.includes(id))return './pixels/poster-data.png';
+    if(routePlay.includes(id))return './pixels/poster-operations.png';
+    if(entry.family==='design')return './pixels/poster-planning.png';
+    if(entry.family==='data')return './pixels/poster-data.png';
+    if(entry.family==='ops')return './pixels/poster-operations.png';
+    return '';
+  };
   const titles={recommended:'初玩精选',special:'联动挑战',recent:'最近玩过',favorites:'我的收藏'};
   const picks=['gate','combo','economy','arena','growth','shift'];
   const entries=new Map();
@@ -59,6 +75,10 @@
     const link=gameCard(entry.item);
     link.dataset.game=id;
     link.querySelector('em')?.remove();
+    const poster=posterFor(entry),image=link.querySelector('img');
+    if(poster&&image){image.src=poster;image.alt=entry.familyLabel+'场景封面'}
+    const detail=link.querySelector('.strip small');
+    if(detail){const verb=create('span',playVerbs[entry.family]||playVerbs.server,'play-verb');detail.before(verb)}
     node.append(link);
     const info=shelf?.info(id);
     if(info){

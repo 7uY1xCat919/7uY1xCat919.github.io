@@ -6,10 +6,10 @@
   // 与 tools/build-lab.mjs 同序。难度和分钟数是首次体验的估计值。
   const catalog = new Map([
     ['campaign', '合服首战', '挑战', 8],
-    ['balance', '职业平衡实验室', '进阶', 5],
-    ['economy', '猫币经济模拟器', '入门', 3],
-    ['growth', '冒险者成长之路', '入门', 3],
-    ['festival', '节日活动策划室', '进阶', 5],
+    ['balance', '职业擂台', '进阶', 5],
+    ['economy', '猫币小镇', '入门', 3],
+    ['growth', '冒险升级路', '入门', 3],
+    ['festival', '节日游园会', '进阶', 5],
     ['combo', '连招训练场', '入门', 2],
     ['impact', '打击感实验室', '入门', 2],
     ['arena', '延迟竞技场', '进阶', 3],
@@ -40,11 +40,11 @@
     ['queue', '消息队列守夜', '进阶', 4],
     ['predict', '输入预测沙盘', '进阶', 4],
     ['stream', '场景流式加载站', '进阶', 4],
-    ['quest', '任务链编排局', '进阶', 5],
-    ['pacing', '节奏预算工坊', '进阶', 4],
+    ['quest', '任务接力局', '进阶', 5],
+    ['pacing', '节奏调音室', '进阶', 4],
     ['bus', '跨系统事件总线', '挑战', 5],
     ['bridge', '同步回放桥', '进阶', 4],
-    ['release', '跨系统发布编排', '挑战', 6],
+    ['release', '发布接力赛', '挑战', 6],
     ['dispatch', '小镇调度图', '进阶', 5],
     ['handoff', '跨服交接簿', '挑战', 6],
     ['snapshot', '状态快照实验室', '进阶', 5],
@@ -52,7 +52,7 @@
     ['checkpoint', '轮次检查点', '挑战', 5],
     ['incident', '事故回放本', '挑战', 5],
     ['interpolation', '延迟画面观测', '进阶', 4],
-    ['metrics', '成果仪表', '进阶', 4],
+    ['metrics', '成果放映室', '进阶', 4],
     ['statebridge', '状态桥接', '挑战', 5],
     ['contract', '事件契约清单', '进阶', 4],
     ['longmetrics', '六夜航海日志', '进阶', 5],
@@ -68,39 +68,39 @@
     ,['versionedreplay', '旧帧兼容试验', '进阶', 5]
     ,['faultarchive', '多轮故障卷宗', '挑战', 6]
     ,['compatmatrix', '事件流兼容性矩阵', '挑战', 5]
-    ,['budgetaudit', '运营预算体检', '进阶', 5]
+    ,['budgetaudit', '预算体检室', '进阶', 5]
     ,['rollbackrehearsal', '回滚排练', '挑战', 5]
     ,['releasefreeze', '冻结窗口排演', '挑战', 6]
-    ,['capacityforecast', '容量压力图', '进阶', 5]
+    ,['capacityforecast', '容量登山图', '进阶', 5]
     ,['frameobserver', '帧观测器', '进阶', 4]
     ,['maintenancewindow', '维护窗口换班', '挑战', 6]
-    ,['releasequality', '发布验收门', '进阶', 5]
+    ,['releasequality', '验收闸门', '进阶', 5]
     ,['replayconsole', '回放放映室', '进阶', 5]
     ,['statecontract', '状态契约清单', '挑战', 6]
-    ,['releasebrief', '版本路线图', '进阶', 5]
+    ,['releasebrief', '版本地图', '进阶', 5]
     ,['authoritycompare', '权威双屏', '进阶', 5]
     ,['sessionlink', '四桌联动会', '挑战', 6]
     ,['sessionrecovery', '公开会话救援', '挑战', 5]
     ,['dualtrackreplay', '三轨回放', '挑战', 6]
-    ,['demoacceptance', '试玩验收门', '进阶', 5]
+    ,['demoacceptance', '试玩闯关', '进阶', 5]
     ,['eventreconcile', '事件仲裁桌', '挑战', 6]
     ,['inputtimeline', '输入四轨时间轴', '挑战', 6]
-    ,['nextrelease', '下一版放行闸', '进阶', 5]
+    ,['nextrelease', '下一班列车', '进阶', 5]
     ,['migrationdrill', '跨服迁移救援', '挑战', 6]
     ,['predictionlab', '预测回滚沙盘', '挑战', 6]
-    ,['releasematrix', '多版本交叉盘', '进阶', 6]
-    ,['releasecockpit', '发布驾驶舱', '挑战', 6]
+    ,['releasematrix', '版本十字路', '进阶', 6]
+    ,['releasecockpit', '放行船长室', '挑战', 6]
     ,['renderaudit', '画面一致性检视', '挑战', 6]
     ,['checkpointlineage', '检查点家谱', '挑战', 6]
     ,['incidentchain', '事故因果链', '挑战', 6]
     ,['framebudget', '帧预算体检', '挑战', 6]
-    ,['releasewarroom', '发布战情室', '挑战', 6]
+    ,['releasewarroom', '发布战场', '挑战', 6]
     ,['recoverywindow', '恢复窗口压测', '挑战', 6]
     ,['inputheat', '输入热力图', '挑战', 6]
-    ,['changecommand', '变更决策室', '进阶', 5]
+    ,['changecommand', '变更棋局', '进阶', 5]
     ,['faultinjection', '故障注入排演', '挑战', 6]
     ,['gesturereplay', '触控寻迹', '进阶', 5]
-    ,['releasedecisiontree', '发布决策树', '挑战', 6]
+    ,['releasedecisiontree', '放行迷宫', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

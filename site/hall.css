@@ -229,3 +229,18 @@
   #shelf #games .cartridge[data-family]::before {top:7px;left:7px;font-size:.64rem;padding:3px 5px}
   #shelf #games .cartridge[data-family] .game {border-left-width:4px}
 }
+
+#shelf #games .play-verb {
+  display:block;
+  color:#9c4e35;
+  font-size:.72rem;
+  line-height:1.2;
+  letter-spacing:.04em;
+  margin:1px 0 2px;
+}
+#shelf #games .cartridge[data-family="client"] .play-verb {color:#087c87}
+#shelf #games .cartridge[data-family="data"] .play-verb {color:#7a4eaa}
+#shelf #games .cartridge[data-family="ops"] .play-verb {color:#287c62}
+#shelf #games .cartridge[data-family="party"] .play-verb {color:#b34c72}
+#shelf #games .cartridge[data-family="archive"] .play-verb {color:#5d62a2}
+#shelf #games .cartridge[data-family="special"] .play-verb {color:#9b6a18}
