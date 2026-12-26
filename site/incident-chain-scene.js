@@ -41,6 +41,26 @@
     px(x - 23, y - 7, 31, 4, '#625582'); px(x - 23, y + 2, 38, 4, '#625582'); px(x - 23, y + 11, 25, 4, '#625582');
     px(x + 18, y - 7, 5, 5, color); px(x + 18, y + 2, 5, 5, color); px(x + 18, y + 11, 5, 5, color);
   };
+  const drawCat = (x, floor, walking, alert) => {
+    const bob = walking ? Math.round(Math.sin(performance.now() / 130) * 2) : 0;
+    const y = floor + bob;
+    const fur = '#ffad5d', shade = '#e9693e', white = '#fff1d0';
+    px(x + 8, y - 35, 10, 10, ink); px(x + 33, y - 35, 10, 10, ink);
+    px(x + 10, y - 33, 7, 8, fur); px(x + 34, y - 33, 7, 8, fur);
+    px(x + 12, y - 31, 4, 4, '#f18b8e'); px(x + 35, y - 31, 4, 4, '#f18b8e');
+    px(x + 8, y - 28, 36, 25, ink); px(x + 12, y - 26, 28, 20, fur); px(x + 15, y - 25, 22, 15, fur);
+    px(x + 15, y - 10, 23, 7, white); px(x + 23, y - 18, 5, 5, ink); px(x + 31, y - 18, 5, 5, ink);
+    px(x + 24, y - 17, 2, 2, white); px(x + 32, y - 17, 2, 2, white); px(x + 26, y - 11, 5, 3, '#853448');
+    px(x + 15, y - 8, 5, 2, '#fa8584'); px(x + 36, y - 8, 5, 2, '#fa8584');
+    px(x + 13, y - 4, 27, 24, ink); px(x + 16, y - 2, 21, 18, shade); px(x + 19, y + 1, 15, 14, white);
+    px(x + 15, y + 3, 4, 5, '#ffca57'); px(x + 34, y + 3, 4, 5, '#ffca57');
+    const leg = walking ? Math.round(Math.sin(performance.now() / 110) * 3) : 0;
+    px(x + 18, y + 14, 7, 8 + leg, ink); px(x + 31, y + 14, 7, 8 - leg, ink);
+    px(x + 19, y + 15, 4, 5 + leg, white); px(x + 32, y + 15, 4, 5 - leg, white);
+    px(x + 37, y + 1, 18, 5, ink); px(x + 48, y - 7, 8, 12, ink); px(x + 50, y - 7, 5, 8, fur);
+    px(x + 51, y - 7, 3, 4, white);
+    if (alert) { px(x + 4, y - 45, 52, 3, gold); px(x + 7, y - 54, 4, 8, gold); px(x + 48, y - 54, 4, 8, gold); px(x + 9, y - 58, 42, 3, gold); }
+  };
   const drawEdge = (from, to, color, active, offset) => {
     const sx = from.x + from.w, sy = from.y + from.h / 2, tx = to.x, ty = to.y + to.h / 2, mid = sx + Math.max(22, (tx - sx) / 2);
     ctx.strokeStyle = color; ctx.lineWidth = active ? 4 : 2; ctx.setLineDash(active ? [] : [5, 5]); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(mid, sy); ctx.lineTo(mid, ty); ctx.lineTo(tx, ty); ctx.stroke(); ctx.setLineDash([]);
@@ -64,12 +84,19 @@
     if (board.width !== width || board.height !== height) { board.width = width; board.height = height; }
     const { scale, ox, oy } = fit(); ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * ox, dpr * oy); drawBackground();
     const { state, sample, positions } = scene;
-    text('INCIDENT CHAIN // LIVE REPLAY', 24, 28, 12, mint); text(state.resolved ? 'RECOVERY CONFIRMED' : state.phase.toUpperCase(), 24, 50, 18, state.resolved ? mint : gold, '800 18px "Microsoft YaHei", sans-serif');
+    text('阿猫的事故追踪 // LIVE REPLAY', 24, 28, 12, mint); text(state.resolved ? 'RECOVERY CONFIRMED' : state.phase.toUpperCase(), 24, 50, 18, state.resolved ? mint : gold, '800 18px "Microsoft YaHei", sans-serif');
     text(`${sample.label} · ${state.step}/3`, 740, 28, 11, cream, '700 11px "Microsoft YaHei", sans-serif'); text(state.secondary ? 'SECONDARY INCIDENT ACTIVE' : 'PRIMARY INCIDENT STREAM', 650, 50, 10, state.secondary ? red : '#b9aecf', '700 10px ui-monospace, monospace');
     drawServer(73, 153, state.secondary ? red : violet); drawServer(840, 153, state.resolved ? mint : gold);
     sample.nodes.forEach((node, index) => { const parent = node.parent ? sample.nodes.find(n => n.id === node.parent) : null; if (parent) drawEdge(positions.get(parent.id), positions.get(node.id), nodeColor(node, state), state.step >= Math.min(3, index + 1), index); });
     if (state.secondary) { const p = positions.get(sample.nodes[0].id), b = { x: 455, y: 30, w: 186, h: 54 }; drawEdge(p, b, red, true, 3); px(b.x, b.y, b.w, b.h, ink); px(b.x + 4, b.y + 4, b.w - 8, b.h - 8, '#472943'); px(b.x + 4, b.y + 4, b.w - 8, 4, red); text('SECONDARY', b.x + 12, b.y + 24, 10, red); text('二次事故分支', b.x + 12, b.y + 43, 14, cream, '800 14px "Microsoft YaHei", sans-serif'); }
     sample.nodes.forEach(node => drawNode(node, positions.get(node.id), state));
+    const root = sample.nodes.find(n => n.kind === 'root') || sample.nodes[0];
+    const route = [root, ...sample.nodes.filter(n => n.id !== root.id)];
+    const actorNode = route[Math.min(state.step, route.length - 1)] || root;
+    const actorRect = positions.get(actorNode.id) || positions.get(root.id);
+    const actorX = Math.max(24, Math.min(W - 72, actorRect.x + 8));
+    drawCat(actorX, 253, !state.resolved && state.step > 0, state.secondary && !state.rootCause);
+    text('阿猫', actorX + 17, 268, 10, cream, '800 10px "Microsoft YaHei", sans-serif');
     px(24, 281, 12, 12, state.secondary ? red : mint); text(state.secondary ? '二次事故已进入链路' : '点击节点或使用下方操作推进事故链', 42, 291, 11, cream, '700 11px "Microsoft YaHei", sans-serif');
     if (state.rootCause) { px(665, 281, 12, 12, gold); text('根因已锁定', 683, 291, 11, gold, '700 11px "Microsoft YaHei", sans-serif'); }
     if (state.resolved) { px(770, 281, 12, 12, mint); text('恢复完成', 788, 291, 11, mint, '700 11px "Microsoft YaHei", sans-serif'); }
