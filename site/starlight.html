@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101938">
+<title>星灯夜航 · 阿猫冒险小镇</title><meta name="description" content="连续完成潮汐船闸、追光渡口和星愿灯市，把三段夜航结果带回阿猫小镇。">
+<link rel="stylesheet" href="../hero/tokens.css"><link rel="stylesheet" href="./starlight.css">
+<script defer src="./nightfleet.js"></script><script defer src="./nightglide.js"></script><script defer src="./nightfair.js"></script><script defer src="./starlight.js"></script>
+</head>
+<body>
+<div class="night-shell"><header class="night-header"><div class="night-brand"><span class="night-mark" aria-hidden="true">✦</span><div><p>阿猫冒险小镇 / 夜航篇</p><h1>星灯夜航</h1></div></div><a id="home" class="night-home" href="./town.html#lantern">回小镇</a></header>
+<main id="night-app" hidden><section class="night-intro"><div><p class="night-kicker">THREE-STAGE NIGHT ROUTE</p><h2>让一盏灯，穿过整座夜色小镇</h2><p>每一关的星级都会改变下一关的起点。先稳住船闸，再追上光，最后把猫居民的心愿排进灯市。</p></div><div class="night-progress" aria-label="夜航进度"><strong id="night-progress-label">第 1 / 3 关</strong><span id="night-progress-copy">潮汐船闸 · 正在等你放行</span></div></section>
+<nav class="night-stages" aria-label="夜航关卡"><button type="button" data-stage="0" class="active"><span>01</span><b>潮汐船闸</b><small>服务端放行</small></button><button type="button" data-stage="1" disabled><span>02</span><b>追光渡口</b><small>客户端追光</small></button><button type="button" data-stage="2" disabled><span>03</span><b>星愿灯市</b><small>策划排期</small></button></nav>
+<section class="night-scoreboard" aria-live="polite"><div><span>本关星级</span><strong id="night-current-stars">未结算</strong></div><div><span>累计分数</span><strong id="night-total-score">0</strong></div><div><span>可用资源</span><strong id="night-resource">等待首航</strong></div><p id="night-status">选择玩法开始夜航。</p></section>
+<section id="night-module" class="night-module" aria-live="polite"></section><section class="night-finish" hidden id="night-finish"><div><p class="night-kicker">NIGHT ROUTE COMPLETE</p><h2>三段灯火都回到了小镇</h2><p id="night-finish-copy">你把服务端、客户端和策划的结果连成了一条可复盘的夜航路线。</p></div><a class="night-return" href="./town.html#lantern">带着灯火回小镇</a></section></main><p id="night-loading" class="night-loading">正在点亮夜航码头…</p></div>
+<script src="./saves.js"></script><script src="./return-path.js"></script>
+</body></html>
