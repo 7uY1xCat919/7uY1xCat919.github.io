@@ -3,22 +3,20 @@
   const input=$('gameSearch'), groups=$('groups'), games=$('games'), activities=$('activities');
   const status=$('matchStatus'), resume=$('resume'), shelf=window.AmaoShelf;
   const labels={
-    recommended:'推荐', server:'服务端', client:'客户端', design:'策划',
+    recommended:'推荐', server:'服务端', client:'客户端',
     special:'特别玩法', all:'全部', recent:'最近', favorites:'收藏'
   };
   const familyLabels={
-    design:'策划现场', client:'客户端手感', data:'跨服数据', ops:'运维调度',
+    client:'客户端手感', data:'跨服数据', ops:'运维调度',
     party:'组队对战', archive:'资产存档', special:'合服首战', server:'服务端现场'
   };
   const familyMap={
-    '策划工坊':'design','客户端':'client','跨服与数据':'data','运维调度':'ops',
+    '客户端':'client','跨服与数据':'data','运维调度':'ops',
     '组队对战':'party','资产存档':'archive','合服首战':'special'
   };
-  const playVerbs={design:'▶ 开始演练',client:'▶ 立即试玩',data:'▶ 处理一条事件',ops:'▶ 值一班',party:'▶ 组一队',archive:'▶ 修一份存档',special:'▶ 开一场合服',server:'▶ 观察一轮'};
-  const uniquePosters=new Set('balance economy growth festival quest pacing'.split(' '));
+  const playVerbs={client:'▶ 立即试玩',data:'▶ 处理一条事件',ops:'▶ 值一班',party:'▶ 组一队',archive:'▶ 修一份存档',special:'▶ 开一场合服',server:'▶ 观察一轮'};
   const posterFor=(entry)=>{
     const id=entry.item[0];
-    if(uniquePosters.has(id))return './pixels/poster-'+id+'.png';
     const release=['release','releasequality','releasebrief','nextrelease'];
     const releaseDeck=['releasematrix','releasecockpit','releasewarroom'];
     const fieldPlay=['changecommand','releasedecisiontree','demoacceptance','growth','festival'];
@@ -27,7 +25,6 @@
     if(releaseDeck.includes(id))return './pixels/poster-operations.png';
     if(fieldPlay.includes(id))return './pixels/poster-data.png';
     if(routePlay.includes(id))return './pixels/poster-operations.png';
-    if(entry.family==='design')return './pixels/poster-planning.png';
     if(entry.family==='data')return './pixels/poster-data.png';
     if(entry.family==='ops')return './pixels/poster-operations.png';
     return '';
@@ -123,7 +120,7 @@
     activities.hidden=!shown.length;
     $('casualTitle').hidden=!inSpecial;
     const showJournal=searching?'策划手册'.includes(query):tab==='design';
-    journal.display(showJournal?'策划工坊':'');
+    journal?.display(showJournal?'策划工坊':'');
     $('collectionTitle').textContent=searching?'搜索结果':titles[tab]||labels[tab]+' · '+list.length+' 款';
     resume.hidden=!(first&&!searching&&(tab==='recommended'||tab==='recent'));
     if(!resume.hidden){

@@ -6,10 +6,6 @@
   // 与 tools/build-lab.mjs 同序。难度和分钟数是首次体验的估计值。
   const catalog = new Map([
     ['campaign', '合服首战', '挑战', 8],
-    ['balance', '职业擂台', '进阶', 5],
-    ['economy', '猫币小镇', '入门', 3],
-    ['growth', '冒险升级路', '入门', 3],
-    ['festival', '节日游园会', '进阶', 5],
     ['combo', '连招训练场', '入门', 2],
     ['impact', '打击感实验室', '入门', 2],
     ['arena', '延迟竞技场', '进阶', 3],
@@ -40,8 +36,6 @@
     ['queue', '消息队列守夜', '进阶', 4],
     ['predict', '输入预测沙盘', '进阶', 4],
     ['stream', '场景流式加载站', '进阶', 4],
-    ['quest', '任务接力局', '进阶', 5],
-    ['pacing', '节奏调音室', '进阶', 4],
     ['bus', '跨系统事件总线', '挑战', 5],
     ['bridge', '同步回放桥', '进阶', 4],
     ['dispatch', '小镇调度图', '进阶', 5],
@@ -100,7 +94,7 @@
     return { count, unit, watch, opener, choices };
   }
   const routes = new Map([
-    ...['balance', 'economy', 'growth', 'festival', 'crowd'].map(id => [id, menu(3)]),
+    ...['crowd'].map(id => [id, menu(3)]),
     ...['combo', 'impact', 'merge', 'tick', 'rescue', 'auction'].map(id => [id, menu(4)]),
     ['mine', menu(4, '班', 'title', 'levels', '#content > button')],
     ['radio', menu(4, '场', 'title', 'shows', '#content > button')],
