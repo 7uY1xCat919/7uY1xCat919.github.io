@@ -17,17 +17,18 @@
   const playVerbs={client:'▶ 立即试玩',data:'▶ 处理一条事件',ops:'▶ 值一班',party:'▶ 组一队',archive:'▶ 修一份存档',special:'▶ 开一场合服',server:'▶ 观察一轮'};
   const posterFor=(entry)=>{
     const id=entry.item[0];
-    const release=['release','releasequality','releasebrief','nextrelease'];
-    const releaseDeck=['releasematrix','releasecockpit','releasewarroom'];
-    const fieldPlay=['changecommand','releasedecisiontree','demoacceptance','growth','festival'];
-    const routePlay=['quest','pacing'];
-    if(release.includes(id))return './pixels/poster-release.png';
-    if(releaseDeck.includes(id))return './pixels/poster-operations.png';
-    if(fieldPlay.includes(id))return './pixels/poster-data.png';
-    if(routePlay.includes(id))return './pixels/poster-operations.png';
-    if(entry.family==='data')return './pixels/poster-data.png';
-    if(entry.family==='ops')return './pixels/poster-operations.png';
-    return '';
+    // Client experiments get a scene that belongs to the mechanic.
+    // Keep this map explicit so a new card cannot silently inherit a
+    // category-wide screenshot and become visually interchangeable.
+    const unique={
+      snapshot:'./pixels/cover-snapshot.png',
+      interpolation:'./pixels/cover-interpolation.png',
+      devicereplay:'./pixels/cover-devicereplay.png',
+      inputdiagnostics:'./pixels/cover-inputdiagnostics.png',
+      versionedreplay:'./pixels/cover-versionedreplay.png',
+      rollbackrehearsal:'./pixels/cover-rollbackrehearsal.png'
+    };
+    return unique[id]||'';
   };
   const titles={recommended:'初玩精选',special:'联动挑战',recent:'最近玩过',favorites:'我的收藏'};
   const picks=['gate','combo','economy','arena','growth','shift'];
