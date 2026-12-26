@@ -98,6 +98,9 @@
     ,['recoverywindow', '恢复窗口压测台', '挑战', 6]
     ,['inputheat', '输入热力回放台', '挑战', 6]
     ,['changecommand', '变更指挥台', '进阶', 5]
+    ,['faultinjection', '故障注入演练台', '挑战', 6]
+    ,['gesturereplay', '触控手势回放台', '进阶', 5]
+    ,['releasedecisiontree', '发布决策树', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
