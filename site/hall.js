@@ -15,7 +15,7 @@
     '组队对战':'party','资产存档':'archive','合服首战':'special'
   };
   const playVerbs={design:'▶ 开始演练',client:'▶ 立即试玩',data:'▶ 处理一条事件',ops:'▶ 值一班',party:'▶ 组一队',archive:'▶ 修一份存档',special:'▶ 开一场合服',server:'▶ 观察一轮'};
-  const uniquePosters=new Set('balance economy growth festival quest pacing release ruleset metrics longmetrics opsplanner planreview budgetaudit capacityforecast releasequality releasebrief demoacceptance nextrelease releasematrix releasecockpit releasewarroom changecommand releasedecisiontree'.split(' '));
+  const uniquePosters=new Set('balance economy growth festival quest pacing'.split(' '));
   const posterFor=(entry)=>{
     const id=entry.item[0];
     if(uniquePosters.has(id))return './pixels/poster-'+id+'.png';
