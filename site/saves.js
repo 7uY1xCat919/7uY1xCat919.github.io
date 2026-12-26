@@ -92,6 +92,9 @@
     ,['releasecockpit', '发布驾驶舱', '挑战', 6]
     ,['renderaudit', '渲染一致性审计台', '挑战', 6]
     ,['checkpointlineage', '检查点谱系追踪台', '挑战', 6]
+    ,['incidentchain', '事故链复盘台', '挑战', 6]
+    ,['framebudget', '帧预算诊断台', '挑战', 6]
+    ,['releasewarroom', '发布战情室', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
