@@ -64,6 +64,10 @@
     ['eventmigration', '跨版本事件迁移台', '挑战', 5],
     ['servertimeline', '跨关事件时间轴', '挑战', 6],
     ['nightfinale', '夜航终局结算', '挑战', 6]
+    ,['planreview', '夜航方案评审台', '进阶', 5]
+    ,['versionedreplay', '跨版本输入回放台', '进阶', 5]
+    ,['faultarchive', '多轮故障归档台', '挑战', 6]
+    ,['compatmatrix', '事件流兼容性矩阵', '挑战', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>事件流兼容性矩阵 · 阿猫的工程实验</title>
+  <meta name="description" content="比较多个消费者版本对事件契约字段、序号、幂等键、拒绝原因和回滚路径的支持。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./compat-matrix.css">
+  <script defer src="./compat-matrix-engine.js"></script>
+  <script defer src="./compat-matrix.js"></script>
+</head>
+<body>
+  <header class="matrix-header">
+    <div class="matrix-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <p class="eyebrow">AMAO / COMPATIBILITY LAB</p>
+      <h1>事件流兼容性矩阵</h1>
+      <p class="lede">把同一条事件流放进不同消费者的能力边界，先看谁能接收，再看哪里需要修复或回滚。</p>
+    </div>
+    <div class="header-badge"><strong>离线演示 · 矩阵评估</strong><small>V0.47 / V0.48 / V0.49 · 不连接远端</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
+  </header>
+
+  <main id="app" class="matrix-main" hidden>
+    <section class="panel hero-panel" aria-labelledby="hero-title">
+      <div class="panel-head"><div><p class="kicker">COMPAT / MATRIX</p><h2 id="hero-title">先看边界，再决定迁移</h2></div><p class="panel-hint">矩阵只依据声明的能力与当前事件流计算。</p></div>
+      <p class="hero-copy"><strong>兼容不是一个绿色图标。</strong> 版本、字段形状、序号连续性和幂等语义都要同时成立，拒绝时还要有可执行的回滚路径。</p>
+      <div class="metrics" aria-label="兼容性摘要">
+        <div class="metric"><b id="metric-scenario">序号缺口</b><span>当前事件流</span></div>
+        <div class="metric"><b id="metric-compatible">0/3</b><span>可直接接收</span></div>
+        <div class="metric"><b id="metric-risk">0</b><span>需要处理</span></div>
+        <div class="metric"><b id="metric-schema">/2</b><span>事件契约</span></div>
+      </div>
+    </section>
+
+    <section class="panel scenario-panel" aria-labelledby="scenario-title">
+      <div class="panel-head"><div><p class="kicker">01 · STREAM</p><h2 id="scenario-title">选择事件流样本</h2></div><p class="panel-hint">同一矩阵会随样本变化，修复只作用于当前内存。</p></div>
+      <div id="scenario-list" class="scenario-list" role="list"></div>
+    </section>
+
+    <section class="panel matrix-panel" aria-labelledby="matrix-title">
+      <div class="panel-head"><div><p class="kicker">02 · CONSUMERS</p><h2 id="matrix-title">消费者能力矩阵</h2></div><p class="panel-hint">点击一行，查看拒绝原因与回滚方案。</p></div>
+      <div class="matrix-head" aria-hidden="true"><span>消费者</span><span>接受版本</span><span>字段形状</span><span>序号 / 幂等</span><span>结果</span></div>
+      <div id="matrix-list" class="matrix-list" role="list"></div>
+    </section>
+
+    <section class="detail-layout" aria-label="字段差异和选中消费者详情">
+      <section class="panel diff-panel" aria-labelledby="diff-title">
+        <div class="panel-head"><div><p class="kicker">03 · FIELDS</p><h2 id="diff-title">字段差异</h2></div><p class="panel-hint">硬差异必须由协商或适配器处理。</p></div>
+        <div id="diff-list" class="diff-list" role="list"></div>
+      </section>
+      <aside class="panel inspector-panel" aria-labelledby="inspector-title">
+        <div class="panel-head"><div><p class="kicker">04 · INSPECT</p><h2 id="inspector-title">消费者详情</h2></div></div>
+        <div id="inspector" class="inspector" aria-live="polite"></div>
+        <div class="event-json"><span class="mono-label">SELECTED EVENT</span><pre id="event-json">{}</pre></div>
+      </aside>
+    </section>
+
+    <section class="panel actions-panel" aria-labelledby="actions-title">
+      <div class="panel-head"><div><p class="kicker">05 · DECIDE</p><h2 id="actions-title">修复、拒绝和回滚</h2></div><button id="validate" class="quiet-button" type="button">重新评估矩阵</button></div>
+      <div class="actions-layout">
+        <div id="risk-list" class="risk-list" aria-live="polite"></div>
+        <div class="actions" aria-label="兼容性动作">
+          <button id="repair-sequence" class="primary" type="button">补齐序号缺口</button>
+          <button id="repair-idempotency" type="button">隔离幂等冲突</button>
+          <button id="reject" type="button">拒绝选中消费者</button>
+          <button id="rollback" type="button">回滚当前修复</button>
+          <button id="reset" class="reset-button" type="button">重置矩阵</button>
+          <small>动作只更新本页内存状态，不写入存档，也不发送网络请求。</small>
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="matrix-footer"><span>事件流兼容性矩阵 · 本地原型</span><span>capability / diff / risk / rollback</span></footer>
+  <p id="loading" class="no-script">正在加载兼容性矩阵……</p>
+  <noscript><p class="no-script">需要启用 JavaScript 才能查看兼容性矩阵。页面不连接远端服务。</p></noscript>
+<script defer src="./saves.js"></script><script defer src="./return-path.js"></script></body>
+</html>
