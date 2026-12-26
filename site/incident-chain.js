@@ -13,7 +13,9 @@
     $('audit').innerHTML=state.result?state.result.publicAudit.map(([k,v])=>`<li><span>${esc(k)}</span><b class="${k==='privateNote'?'hidden':''}">${esc(v)}</b></li>`).join(''):'<li class="empty">执行复盘后显示公开字段审计。</li>';
     $('proof').innerHTML=state.result?state.result.proof.map(x=>`<li><span>${esc(x)}</span><b>通过</b></li>`).join(''):'<li><span>事故节点</span><b>等待</b></li><li><span>恢复证明</span><b>等待</b></li><li><span>公开边界</span><b>等待</b></li>';
     $('log').replaceChildren(...(state.log.length?state.log.slice().reverse().map(([time,text])=>{const li=document.createElement('li');li.innerHTML=`<b>${esc(time)}</b><span>${esc(text)}</span>`;return li}):[Object.assign(document.createElement('li'),{className:'empty',textContent:'暂无事故链日志'})]));
+    window.incidentChainScene?.(state, sample);
   }
+  window.addEventListener('incident-node-select', ev=>{if(ev.detail){state=e.selectNode(state,ev.detail);render()}});
   document.addEventListener('click',ev=>{const s=ev.target.closest('[data-sample]');if(s){state=e.selectSample(state,s.dataset.sample);render();return}const n=ev.target.closest('[data-node]');if(n){state=e.selectNode(state,n.dataset.node);render();return}const st=ev.target.closest('[data-strategy]');if(st){state=e.chooseStrategy(state,st.dataset.strategy);render();return}if(ev.target.closest('#inject'))state=e.injectSecondary(state);else if(ev.target.closest('#root'))state=e.markRoot(state);else if(ev.target.closest('#step'))state=e.advance(state);else if(ev.target.closest('#run'))state=e.resolve(state);else if(ev.target.closest('#reset'))state=e.reset(state);else return;render()});
   try{e.validate();$('loading').hidden=true;$('app').hidden=false;render()}catch(err){$('loading').textContent='事故链复盘台暂时离线：'+err.message}
 })();
