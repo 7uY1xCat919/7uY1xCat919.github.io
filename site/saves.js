@@ -54,7 +54,11 @@
     ['interpolation', '插值观测台', '进阶', 4],
     ['metrics', '实验指标台', '进阶', 4],
     ['statebridge', '状态桥接台', '挑战', 5],
-    ['contract', '事件契约台', '进阶', 4]
+    ['contract', '事件契约台', '进阶', 4],
+    ['longmetrics', '长期指标台', '进阶', 5],
+    ['devicereplay', '跨设备回放台', '进阶', 4],
+    ['crossincident', '跨关事故复盘台', '挑战', 6],
+    ['migration', '进度迁移台', '挑战', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#182b47">
+  <title>夜航日志亭 · 阿猫冒险小镇</title>
+  <meta name="description" content="查看合成的夜航路线记录、三关星级、恢复点、失败原因和下一站建议。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./night-log.css">
+  <script defer src="./night-log-engine.js"></script>
+  <script defer src="./night-log.js"></script>
+</head>
+<body>
+  <header class="log-head">
+    <a class="back" href="./town.html">← 回小镇</a>
+    <div class="head-title"><p class="eyebrow">AMAO TOWN · NIGHT ROUTE</p><h1>夜航日志亭</h1></div>
+    <div class="head-state"><span class="moon-dot" aria-hidden="true"></span><b id="head-state">航行记录</b><small id="head-revision">local record</small></div>
+  </header>
+
+  <main id="log" hidden>
+    <section class="intro panel" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="kicker">月光号 · 三关航线</p>
+        <h2 id="intro-title">沿着失败留下的灯，找到下一站</h2>
+        <p>这里记录的是当前浏览器里的合成航线。星级代表这一关的完成质量，恢复点代表出问题时可以回到哪里。打开任意一关，查看失败原因和下一步建议。</p>
+      </div>
+      <div class="route-badge"><span>ROUTE</span><b id="route-id">NIGHT-03</b><small id="route-summary">3 关 · 6 颗星</small></div>
+    </section>
+
+    <section class="summary" aria-label="夜航摘要">
+      <article><span>已完成关卡</span><strong id="sum-cleared">3 / 3</strong><small>合成记录</small></article>
+      <article><span>总星级</span><strong id="sum-stars">6 / 9</strong><small>路线质量</small></article>
+      <article><span>最近恢复点</span><strong id="sum-checkpoint">#238</strong><small id="sum-checkpoint-note">月影塔入口</small></article>
+      <article class="alert"><span>下一站</span><strong id="sum-next">—</strong><small id="sum-next-note">选择一关查看</small></article>
+    </section>
+
+    <section class="route-grid">
+      <section class="route panel" aria-labelledby="route-title">
+        <div class="panel-head"><div><p class="kicker">01 · 路线记录</p><h2 id="route-title">三关夜航日志</h2></div><span class="local-mark">仅当前浏览器</span></div>
+        <div id="route-list" class="route-list" role="list" aria-label="夜航关卡列表"></div>
+        <div class="route-actions"><button id="reset-progress" class="button button-alert" type="button">重置当前浏览器进度</button><span id="reset-note">不会影响其他作品存档</span></div>
+      </section>
+
+      <aside class="detail panel" aria-labelledby="detail-title">
+        <div class="panel-head compact"><div><p class="kicker">02 · 复盘卡</p><h2 id="detail-title">选择一关</h2></div><span id="detail-stars" class="stars">☆☆☆</span></div>
+        <div id="detail-empty" class="detail-empty">点左侧的一关，查看路线记录。</div>
+        <div id="detail-content" hidden>
+          <div class="detail-meta"><span id="detail-gate">—</span><span id="detail-status">—</span></div>
+          <h3 id="detail-name">—</h3>
+          <p id="detail-summary">—</p>
+          <dl class="facts"><div><dt>恢复点</dt><dd id="detail-checkpoint">—</dd></div><div><dt>耗时</dt><dd id="detail-duration">—</dd></div><div><dt>最后动作</dt><dd id="detail-action">—</dd></div></dl>
+          <div class="failure"><span class="failure-mark">!</span><div><strong>失败原因</strong><p id="detail-failure">—</p></div></div>
+          <div class="next-stop"><span class="next-mark">→</span><div><strong>下一站建议</strong><p id="detail-next">—</p></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="legend panel" aria-labelledby="legend-title">
+      <div class="panel-head compact"><div><p class="kicker">03 · 阅读方式</p><h2 id="legend-title">日志里的三个信号</h2></div></div>
+      <div class="legend-grid"><article><b class="legend-star">★</b><div><strong>星级</strong><p>完成质量和恢复次数的合成结果。</p></div></article><article><b class="legend-check">↺</b><div><strong>恢复点</strong><p>从这里继续，不重复发放已经确认的奖励。</p></div></article><article><b class="legend-next">→</b><div><strong>下一站</strong><p>根据失败原因给出的下一步调查方向。</p></div></article></div>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite">日志亭已打开，选择一关开始复盘。</p>
+  </main>
+  <div id="loading" class="loading" role="status">正在翻开夜航日志…</div>
+  <noscript><p class="noscript">请启用 JavaScript 查看夜航日志。</p></noscript>
+</body>
+</html>

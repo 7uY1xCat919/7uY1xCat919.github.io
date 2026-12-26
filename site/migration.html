@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e17">
+  <title>进度迁移台 · 星灯夜航</title>
+  <meta name="description" content="演示星灯夜航结果从 V0.46 到 V0.47 的版本迁移、字段补全、旧检查点拒绝和回滚。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./progress-migration.css">
+  <script defer src="./progress-migration-engine.js"></script>
+  <script defer src="./progress-migration.js"></script>
+</head>
+<body>
+  <header class="migration-header">
+    <div class="migration-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <p class="eyebrow">STARLIGHT / MIGRATION LAB</p>
+      <h1>进度迁移台</h1>
+      <p class="lede">把一趟星灯夜航的旧结果安全带到 V0.47。先留回滚快照，再补字段，最后隔离旧检查点。</p>
+    </div>
+    <div class="header-badge"><strong>离线演示 · 内存状态</strong><small>V0.46 → V0.47 · 不读写存档</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
+  </header>
+
+  <main id="app" class="migration-main" hidden>
+    <section class="panel hero-panel" aria-labelledby="hero-title">
+      <div class="panel-head">
+        <div><p class="kicker">MIGRATION / CHECKPOINT</p><h2 id="hero-title">让旧结果先可回退，再可交付</h2></div>
+        <p class="panel-hint">每一步都只改变页面内存中的演练状态。</p>
+      </div>
+      <p class="hero-copy"><strong>旧结果会原样保留。</strong> 目标记录的缺失字段来自可解释的派生值，旧检查点永远不会冒充 V0.47 检查点。</p>
+      <div class="metrics" aria-label="迁移摘要">
+        <div class="metric"><b id="metric-phase">V0.46</b><span>当前阶段</span></div>
+        <div class="metric"><b id="metric-missing">—</b><span>缺失字段</span></div>
+        <div class="metric"><b id="metric-passed">0/5</b><span>通过检查</span></div>
+        <div class="metric"><b id="metric-checkpoint">旧</b><span>检查点状态</span></div>
+      </div>
+    </section>
+
+    <section class="timeline-panel panel" aria-labelledby="timeline-title">
+      <div class="panel-head"><div><p class="kicker">01 · PLAN</p><h2 id="timeline-title">迁移路径</h2></div><p class="panel-hint">点击动作，观察每个安全闸门如何改变状态。</p></div>
+      <div id="timeline" class="timeline" role="list"></div>
+    </section>
+
+    <section class="compare-layout" aria-label="版本记录对照">
+      <section class="panel record-panel" aria-labelledby="record-title">
+        <div class="panel-head"><div><p class="kicker">02 · DIFF</p><h2 id="record-title">字段迁移对照</h2></div><p class="panel-hint">缺失项以暖色标出，点击行查看补全依据。</p></div>
+        <div class="record-head" aria-hidden="true"><span>字段</span><span>V0.46 原始</span><span>V0.47 目标</span><span>状态</span></div>
+        <div id="field-list" class="field-list" role="list"></div>
+      </section>
+      <aside class="panel inspector-panel" aria-labelledby="inspector-title">
+        <div class="panel-head"><div><p class="kicker">03 · INSPECT</p><h2 id="inspector-title">迁移依据</h2></div></div>
+        <div id="field-detail" class="field-detail" aria-live="polite"></div>
+        <div class="json-cards">
+          <div><span class="mono-label">SOURCE SNAPSHOT</span><pre id="source-json">{}</pre></div>
+          <div><span class="mono-label">TARGET RECORD</span><pre id="target-json">等待迁移</pre></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel validation-panel" aria-labelledby="validation-title">
+      <div class="panel-head"><div><p class="kicker">04 · VERIFY</p><h2 id="validation-title">检查与安全动作</h2></div><button id="validate" class="quiet-button" type="button">重新检查</button></div>
+      <div class="validation-layout">
+        <div id="check-list" class="check-list" aria-live="polite"></div>
+        <div class="actions" aria-label="迁移动作">
+          <button id="migrate" class="primary" type="button">生成 V0.47 草稿</button>
+          <button id="complete-missing" type="button">补全缺失字段</button>
+          <button id="reject-checkpoint" type="button">拒绝旧检查点</button>
+          <button id="rollback" type="button">回滚到 V0.46</button>
+          <button id="reset" class="reset-button" type="button">重置演练</button>
+          <small>回滚只恢复本页创建的 V0.46 快照，不会触碰正式存档或网络服务。</small>
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="migration-footer"><span>进度迁移台 · 星灯夜航实验</span><span>expand / complete / reject / rollback</span></footer>
+  <p id="loading" class="no-script">正在加载迁移演练台……</p>
+  <noscript><p class="no-script">需要启用 JavaScript 才能查看版本对照。页面不连接远端服务。</p></noscript>
+<script defer src="./saves.js"></script><script defer src="./return-path.js"></script></body>
+</html>
