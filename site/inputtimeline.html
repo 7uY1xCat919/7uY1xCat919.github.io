@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10233a">
+  <title>输入时间轴实验台 · 阿猫的工程作品</title>
+  <meta name="description" content="把输入接收、预测、权威和渲染放到一条可回看的时间轴上。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./input-timeline.css">
+  <script defer src="./input-timeline-engine.js"></script>
+  <script defer src="./input-timeline.js"></script>
+</head>
+<body>
+  <div class="it-shell">
+    <header class="it-head">
+      <div><p class="it-kicker">CLIENT / INPUT TIMELINE</p><h1>输入时间轴实验台</h1><p class="it-lede">把一次操作从输入接收送到预测、权威和渲染。切换输入来源，找出晚到、丢失与重复，再用检查点把动作重新接回。</p></div>
+      <div class="it-head-card"><b>四轨观察</b><small>本地合成数据 · 无生产连接</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
+    </header>
+    <div id="loading" class="it-loading">正在打开输入时间轴实验台…</div>
+    <main id="app" hidden>
+      <section class="it-summary"><div><span>PHASE</span><strong id="phase">观察中</strong></div><div><span>INPUT</span><strong id="sample-input">—</strong></div><div><span>FRAME</span><strong id="cursor">—</strong></div><div><span>DIFF FRAMES</span><strong id="diff-count">—</strong></div><div><span>STRATEGY</span><strong id="strategy-name">—</strong></div></section>
+      <section class="it-panel it-hero-panel"><div><p class="it-kicker">01 / SAMPLE ROOM</p><h2 id="sample-name">键盘连按</h2><p id="sample-copy">—</p></div><div class="it-checkpoint"><span>恢复检查点</span><b id="checkpoint">—</b></div></section>
+      <section class="it-panel"><div class="it-panel-head"><div><p class="it-kicker">02 / INPUT SOURCES</p><h2>选择一段输入样本</h2></div><span>三条确定性路径</span></div><div class="it-buttons"><button type="button" data-sample="keyboard" class="is-selected">键盘连按</button><button type="button" data-sample="touch">触屏拖拽</button><button type="button" data-sample="late">延迟输入</button></div></section>
+      <section class="it-panel"><div class="it-panel-head"><div><p class="it-kicker">03 / VIEW CONTROL</p><h2>选择时间轴视图</h2></div><span>差异帧会保留状态标签</span></div><div class="it-toolbar"><div><small>筛选</small><button type="button" data-filter="all" class="is-selected">全部事件</button><button type="button" data-filter="diff">只看差异</button><button type="button" data-filter="stable">只看稳定</button></div><div><small>校正</small><button type="button" data-strategy="buffer" class="is-selected">输入缓冲</button><button type="button" data-strategy="snap">立即贴合</button><button type="button" data-strategy="replay">重放校正</button></div></div></section>
+      <section class="it-panel it-actions"><div class="it-panel-head"><div><p class="it-kicker">04 / REPLAY CONTROL</p><h2>逐帧观察输入如何抵达</h2></div><span>可以随时停下逗留</span></div><div class="it-action-buttons"><button id="play" class="primary" type="button">自动回放</button><button id="step" type="button">单步推进</button><button id="restore" type="button">恢复检查点</button><button id="prove" type="button">生成一致性证明</button><button id="reset" class="quiet" type="button">重置</button></div></section>
+      <section class="it-grid"><section class="it-panel it-timeline-panel"><div class="it-panel-head"><div><p class="it-kicker">05 / FOUR TRACKS</p><h2>输入时间轴</h2></div><span>接收 → 预测 → 权威 → 渲染</span></div><div class="it-legend"><span><i class="dot receive"></i>输入接收</span><span><i class="dot predict"></i>预测</span><span><i class="dot authority"></i>权威</span><span><i class="dot render"></i>渲染</span></div><div id="timeline" class="it-timeline"></div></section><aside class="it-panel it-detail-panel"><div class="it-panel-head"><div><p class="it-kicker">06 / FRAME DETAIL</p><h2>当前帧</h2></div><span id="proof-badge" class="it-badge">待验证</span></div><div id="frame-detail" class="it-detail"><b>等待输入</b><p>单步推进后会显示四轨的数值变化。</p></div><div class="it-track-cards"><div><span>接收</span><b id="track-receive">—</b></div><div><span>预测</span><b id="track-predict">—</b></div><div><span>权威</span><b id="track-authority">—</b></div><div><span>渲染</span><b id="track-render">—</b></div></div><h3>操作日志</h3><ol id="log" class="it-log"><li>选择样本后，操作记录会出现在这里。</li></ol></aside></section>
+      <section class="it-panel it-proof-panel"><div class="it-panel-head"><div><p class="it-kicker">07 / CONSISTENCY PROOF</p><h2>最终输入一致性</h2></div><span>恢复后再证明最完整</span></div><ul id="proof-list" class="it-proof"><li>输入 → 预测 <b>等待</b></li><li>预测 → 权威 <b>等待</b></li><li>权威 → 渲染 <b>等待</b></li><li>检查点 → 末帧 <b>等待</b></li></ul></section>
+    </main>
+    <footer>离线确定性演示 · 不连接生产服务或真实存档 · 不读取私人内容</footer>
+  </div>
+</body>
+</html>
+
+<script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+

@@ -83,6 +83,9 @@
     ,['sessionrecovery', '公开会话恢复台', '挑战', 5]
     ,['dualtrackreplay', '双轨回放台', '挑战', 6]
     ,['demoacceptance', '公开演示验收台', '进阶', 5]
+    ,['eventreconcile', '事件冲突仲裁台', '挑战', 6]
+    ,['inputtimeline', '输入时间轴实验台', '挑战', 6]
+    ,['nextrelease', '下一版本演练台', '进阶', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
