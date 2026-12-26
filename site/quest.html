@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17172f">
+  <title>任务链编排局 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="把任务依赖、前置条件和并行分支排成一支按时抵达的冒险队。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./quest.css">
+  <script defer src="./quest-engine.js"></script>
+  <script defer src="./quest.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
+</head>
+<body data-goal="让一队冒险者在期限前点亮古塔" data-start="先把营火拖进主线" data-win="两条车道衔接无冲突并在第十天前完成">
+  <header class="game-bar">
+    <h1><img src="./pixels/paw.png" width="28" height="27" alt="">任务链编排局</h1>
+    <nav aria-label="编排局导航">
+      <button id="help" class="game-help" aria-haspopup="dialog">玩法</button>
+      <button id="reset" aria-label="重置任务链">重开</button>
+      <a id="home" href="./index.html#v-hero">回大厅</a>
+    </nav>
+  </header>
+  <p id="loading">正在整理远征任务。请启用 JavaScript 后游玩。</p>
+  <main hidden>
+    <section class="brief" aria-label="目标与规则">
+      <div><span class="eyebrow">策划台 · 模拟实验</span><h2>让古塔在第十天前亮起</h2></div>
+      <div class="brief-facts"><p><b>目标</b>两条车道一起推进，不能跳过前置任务。</p><p><b>成功</b>全 8 项任务完成，最晚不超过第 10 天。</p></div>
+    </section>
+    <section id="workbench" aria-label="任务编排台">
+      <div class="workbench-head row"><div><span class="eyebrow">任务池</span><h2>先选节点，再放进车道</h2></div><p id="selection" role="status" aria-live="polite">点击或拖动节点开始安排。</p></div>
+      <div id="pool" class="pool" role="list" aria-label="尚未安排的任务"></div>
+      <div class="lanes" aria-label="主线与支线">
+        <section class="lane" data-lane="main" aria-labelledby="main-title">
+          <div class="lane-head"><div><span class="lane-kicker">A · 关键路径</span><h3 id="main-title">主线</h3></div><button class="lane-drop" data-lane="main" type="button">放到主线</button></div>
+          <ol class="lane-list" data-lane="main" aria-label="主线任务，顺序从上到下"></ol>
+          <p class="lane-empty">把节点拖到这里，或选中节点后按「放到主线」。</p>
+        </section>
+        <section class="lane" data-lane="side" aria-labelledby="side-title">
+          <div class="lane-head"><div><span class="lane-kicker">B · 并行机会</span><h3 id="side-title">支线</h3></div><button class="lane-drop" data-lane="side" type="button">放到支线</button></div>
+          <ol class="lane-list" data-lane="side" aria-label="支线任务，顺序从上到下"></ol>
+          <p class="lane-empty">把可并行的节点放到这里，减少队伍等待。</p>
+        </section>
+      </div>
+      <div class="desk-actions">
+        <button id="undo" class="text" type="button" disabled>撤销上一步</button>
+        <button id="hint" class="text" type="button">看一条提示</button>
+        <button id="run" class="gold" type="button">运行排法</button>
+      </div>
+    </section>
+    <section id="result" aria-label="运行结果">
+      <div class="result-head row"><h2>节奏回放 <b id="days">尚未运行</b></h2><button id="replay" class="text" type="button" hidden>重放这局</button></div>
+      <div id="timeline" aria-live="polite"><p class="empty-result">运行排法后，这里会显示两条车道的并行节奏。</p></div>
+      <div id="report" role="status" aria-atomic="true"><b>等待你的第一步</b><span>营火是所有任务的共同前置。先把它放进一条车道。</span></div>
+      <div id="diagnostics" aria-live="polite"></div>
+    </section>
+    <section id="attempts" aria-label="排法记录" hidden>
+      <div class="row"><h2>排法记录</h2><span id="attempt-count"></span></div>
+      <ol id="attempt-list"></ol>
+    </section>
+  </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
+  <noscript>请启用 JavaScript 开始编排任务链。</noscript>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="row"><h2 id="dialog-title">任务链编排局</h2><form method="dialog"><button type="submit">返回</button></form></div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

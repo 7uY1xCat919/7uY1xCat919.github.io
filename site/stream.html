@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1723">
+  <title>场景流式加载站 · 阿猫的客户端实验</title>
+  <meta name="description" content="规划带宽、预取距离和缓存容量，让三张游戏场景连续切换而少发生卡顿。">
+  <link rel="stylesheet" href="./stream.css">
+  <script defer src="./stream-engine.js"></script>
+  <script defer src="./stream.js"></script>
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
+</head>
+<body data-goal="让三张场景连续抵达，卡顿不超过 1 次" data-start="先把带宽、预取距离和缓存容量调到合适的组合" data-win="完成三张场景且卡顿次数不超过 1">
+<header class="topbar">
+  <a class="brand" href="./index.html#v-hero" aria-label="回到阿猫个人站首页"><span class="brand-mark" aria-hidden="true"></span><span>阿猫 / CLIENT LAB</span></a>
+  <nav aria-label="作品导航"><button id="help" type="button">玩法</button><a id="home" href="./index.html#v-hero">回大厅</a></nav>
+</header>
+<main>
+  <section class="intro" aria-labelledby="page-title">
+    <div class="kicker">INTERACTIVE CASE · STREAMING</div>
+    <div class="intro-line"><div><h1 id="page-title">场景流式加载站</h1><p class="lede">一边移动，一边决定下一批资源何时抵达。带宽、预取距离和缓存容量互相牵制，真正的目标是让玩家感觉场景一直在前方。</p></div><div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    <div class="brief-grid" aria-label="任务说明">
+      <div><b>目标</b><span>让三张场景连续抵达，卡顿不超过 1 次。</span></div>
+      <div><b>第一步</b><span>先配置三个资源旋钮，再点击“加载并前进”。</span></div>
+      <div><b>成功条件</b><span>跑完 9 个路段，最后看到流畅抵达结算。</span></div>
+    </div>
+  </section>
+
+  <section id="game" class="game-shell" aria-label="场景流式加载模拟">
+    <div class="game-head">
+      <div><span class="eyebrow">CURRENT SCENE</span><strong id="scene-label">晨雾港 · 1 / 3</strong></div>
+      <div><span class="eyebrow">MOVE</span><strong id="turn-label">0 / 9</strong></div>
+      <div><span class="eyebrow">HITCHES</span><strong id="hitch-label">0 / 1</strong></div>
+    </div>
+    <div class="route-wrap">
+      <ol id="route" aria-label="三张场景路线"></ol>
+      <div class="route-key"><span><i class="dot current"></i>当前</span><span><i class="dot done"></i>已抵达</span><span><i class="dot pending"></i>待加载</span></div>
+    </div>
+    <div class="play-grid">
+      <section class="viewport" aria-labelledby="viewport-title">
+        <div class="viewport-head"><div><span class="eyebrow">STREAM VIEW</span><h2 id="viewport-title">资源窗口</h2></div><span id="cache-label" class="cache-label">缓存 1 / 3</span></div>
+        <div id="scene-art" class="scene-art harbor" data-scene="harbor" role="img" aria-label="晨雾港的像素场景示意"><div class="sun"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div><div class="landmark"></div><div class="road"></div></div>
+        <div id="chunks" class="chunks" aria-label="当前场景的资源块"></div>
+        <div id="event" class="event" role="status"><b>等待发车</b><span>选好资源策略后，加载第一个路段。</span></div>
+      </section>
+      <aside class="control-panel" aria-label="流式加载控制台">
+        <div class="panel-title"><div><span class="eyebrow">RUNTIME PLAN</span><h2>资源策略</h2></div><span class="chip">LIVE</span></div>
+        <div class="setting" data-setting-group="bandwidth"><div class="setting-head"><h3>带宽预算</h3><span id="bandwidth-readout">2 块 / 帧</span></div><div id="bandwidth-options" class="options" role="group" aria-label="带宽预算"></div></div>
+        <div class="setting" data-setting-group="prefetch"><div class="setting-head"><h3>预取距离</h3><span id="prefetch-readout">前方 1 块</span></div><div id="prefetch-options" class="options" role="group" aria-label="预取距离"></div></div>
+        <div class="setting" data-setting-group="capacity"><div class="setting-head"><h3>缓存容量</h3><span id="capacity-readout">3 块</span></div><div id="capacity-options" class="options" role="group" aria-label="缓存容量"></div></div>
+        <div class="control-note"><span class="mini-icon" aria-hidden="true">↗</span><span>预取越远越稳，但会占满缓存。带宽不足时，当前路段会先出现一次卡顿。</span></div>
+        <button id="advance" class="advance" type="button"><span>加载并前进</span><kbd>→</kbd></button>
+        <div class="quick-actions"><button id="hint" type="button">看建议</button><button id="restart" type="button">重开</button></div>
+        <p class="keyboard-help"><b>键盘</b> 1–4 带宽 · Q/W/E 预取 · A/S/D 缓存 · 方向键前进 · R 重开</p>
+      </aside>
+    </div>
+    <section id="result" class="result" hidden aria-live="polite"><div class="result-stamp" aria-hidden="true">✓</div><div><span class="eyebrow">RUN REPORT</span><h2 id="result-title">流畅抵达</h2><p id="result-detail"></p></div><button id="retry" type="button" class="retry">再跑一轮</button></section>
+  </section>
+</main>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-head"><h2 id="help-title">怎么调度资源</h2><button id="close-help" type="button" aria-label="关闭玩法说明">×</button></div><p>每次“加载并前进”会移动一个路段。带宽决定这一帧最多能拉下多少资源，预取距离决定会提前看多远，缓存容量决定旧资源能留多久。</p><p>资源块亮起表示已经在缓存里。下一路段没有命中时会出现卡顿，卡顿后资源仍会到达，所以还能继续试。把三张场景跑完，并把卡顿压在 1 次以内，就能通过。</p><p class="dialog-keys"><b>键盘操作</b> 1–4 选择带宽，Q/W/E 选择预取，A/S/D 选择缓存，方向键或空格前进，R 重新开始。</p><button id="close-help-bottom" type="button" class="dialog-close">知道了</button></dialog>
+<noscript>需要启用 JavaScript 才能运行这个互动作品。</noscript>
+</body>
+</html>

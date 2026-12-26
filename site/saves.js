@@ -35,7 +35,13 @@
     ['ferry', '跨服迁移大作战', '挑战', 6],
     ['season', '赛季结榜夜', '挑战', 6],
     ['market', '双人交易所', '进阶', 4],
-    ['shift', '阿猫值班室', '入门', 3]
+    ['shift', '阿猫值班室', '入门', 3],
+    ['circuit', '熔断值班台', '挑战', 5],
+    ['queue', '消息队列守夜', '进阶', 4],
+    ['predict', '输入预测工坊', '进阶', 4],
+    ['stream', '场景流式加载站', '进阶', 4],
+    ['quest', '任务链编排局', '进阶', 5],
+    ['pacing', '节奏预算工坊', '进阶', 4]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

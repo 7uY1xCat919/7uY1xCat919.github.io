@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172b3a">
+  <title>输入预测工坊 · 阿猫的游戏实验室</title>
+  <meta name="description" content="切换客户端预测和输入缓冲，观察同一串输入如何在客户端与服务器之间分叉、追赶和回滚。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./predict.css">
+  <script defer src="./predict-engine.js"></script>
+  <script defer src="./predict.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./game-ui.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</head>
+<body data-goal="让三波输入都在服务器轨迹上收敛" data-start="先点右移，再逐拍跟随金色路径" data-win="三波都能稳定收敛并完成结算">
+  <header>
+    <h1><img src="./pixels/paw.png" alt="" width="29" height="28">输入预测工坊</h1>
+    <p class="strap">客户端预测 · 输入延迟 · 回滚修正</p>
+    <nav aria-label="工坊操作">
+      <button id="levels" type="button">波次</button>
+      <button id="help" type="button" aria-haspopup="dialog">玩法</button>
+      <button id="restart" type="button">重玩</button>
+      <a id="home" href="./index.html#v-hero">回大厅</a>
+    </nav>
+  </header>
+  <noscript>请启用 JavaScript 后开始实验。</noscript>
+  <main hidden>
+    <section class="mast" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">WAVE <span id="waveNo">1</span> / <span id="waveTotal">3</span></p>
+        <h2 id="title"></h2>
+        <p id="story"></p>
+      </div>
+      <div class="signal" aria-label="当前实验配置"><span id="network">网络延迟 · 1 拍</span><span id="status" role="status">准备开始</span></div>
+    </section>
+    <section class="track-panel" aria-labelledby="trackTitle">
+      <div class="panel-heading"><h3 id="trackTitle">轨迹观测台</h3><span id="tick">尚未输入</span></div>
+      <canvas id="track" width="760" height="250" aria-label="客户端与服务器轨迹对比图"></canvas>
+      <div class="legend" aria-label="轨迹图例"><span><i class="swatch target"></i>目标路径</span><span><i class="swatch server"></i>服务器</span><span><i class="swatch client"></i>客户端</span><span><i class="swatch correction"></i>回滚修正</span></div>
+    </section>
+    <section class="control-panel" aria-labelledby="controlTitle">
+      <div class="panel-heading"><h3 id="controlTitle">输入台</h3><span id="stepHint"></span></div>
+      <div class="toggles">
+        <fieldset><legend>客户端预测</legend><button id="predictionOn" type="button" aria-pressed="true">开启 · 立即跟手</button><button id="predictionOff" type="button" aria-pressed="false">关闭 · 等服务器</button></fieldset>
+        <fieldset><legend>输入缓冲</legend><div id="bufferChoices" role="group" aria-label="输入缓冲拍数"><button type="button" data-buffer="0" aria-pressed="true">0 拍</button><button type="button" data-buffer="1" aria-pressed="false">1 拍</button><button type="button" data-buffer="2" aria-pressed="false">2 拍</button></div></fieldset>
+      </div>
+      <div id="actions" role="group" aria-label="发送本拍输入"><button id="left" type="button" class="move">← <span>左移</span><kbd>←</kbd></button><button id="hold" type="button" class="move">· <span>保持</span><kbd>Space</kbd></button><button id="right" type="button" class="move">→ <span>右移</span><kbd>→</kbd></button></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="actions-bottom"><p id="tip" role="status"></p><div><button id="undo" type="button">撤回一拍</button><button id="resetWave" type="button">重置输入</button><button id="settle" type="button" class="gold" disabled>结算本波</button><button id="next" type="button" class="mint" hidden>下一波</button></div></div>
+    </section>
+  </main>
+  <div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
+  <dialog id="modal" aria-labelledby="caption"><div class="dialog-head"><h2 id="caption"></h2><form method="dialog"><button id="close" type="submit">返回</button></form></div><div id="sheet"></div></dialog>
+</body>
+</html>

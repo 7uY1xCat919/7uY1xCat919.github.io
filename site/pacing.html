@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#1e2431">
+ <title>节奏预算工坊 · 阿猫的游戏策划实验室</title>
+ <meta name="description" content="给三段流程分配引导、挑战、奖励和休息预算，比较两套节奏方案，找出中段流失点。">
+ <link rel="stylesheet" href="./pacing.css">
+ <script defer src="./pacing-engine.js"></script>
+ <script defer src="./pacing.js"></script>
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
+</head>
+<body data-goal="让玩家在中段继续留下来" data-start="选择一套方案，先看三段预算再调一格" data-win="整体分数达到 78 且中段落差不超过 18">
+ <header class="site-header">
+  <a class="brand" href="./index.html#v-hero">阿猫的游戏策划实验室</a>
+  <nav aria-label="作品导航"><a id="home" href="./index.html#v-hero">回大厅</a><a href="./case-03.html">案例</a></nav>
+ </header>
+ <main>
+  <section class="intro" aria-labelledby="page-title">
+   <p class="eyebrow">PLAY PACING · 02</p>
+   <h1 id="page-title">节奏预算工坊</h1>
+   <p class="lede">新手刚学会规则，下一段却突然变难。把一条三段流程当成 24 格预算，给引导、挑战、奖励和休息各自留出位置，再看谁在中段掉队。</p>
+   <div class="brief-grid" aria-label="任务说明">
+    <article><span class="brief-label">目标</span><strong>让玩家在中段继续留下来</strong><p>稳住第 2 段的落差，同时保持最后一段值得突破。</p></article>
+    <article><span class="brief-label">第一步</span><strong>选择一套方案</strong><p>先运行 A 或 B，读完三段柱状图，再用加减按钮挪一格预算。</p></article>
+    <article><span class="brief-label">成功条件</span><strong>整体 ≥ 78 · 中段落差 ≤ 18</strong><p>低分段还要有下一段的休息预算，失败保护才会触发。</p></article>
+   </div>
+  </section>
+
+  <section class="workshop" aria-labelledby="workshop-title">
+   <div class="section-heading">
+    <div><p class="eyebrow">BUDGET BOARD</p><h2 id="workshop-title">先排预算，再观察流失</h2></div>
+    <p class="budget-note"><b>每段 8 格</b><span>调整一个类型时，系统会从另一类型取回一格。</span></p>
+   </div>
+   <div class="scheme-tabs" aria-label="选择方案">
+    <div class="scheme-tab-list" role="tablist" aria-label="方案列表">
+     <button class="scheme-tab is-active" role="tab" aria-selected="true" aria-controls="plan-a" id="tab-a" data-select-plan="a">方案 A · 缓坡引导</button>
+     <button class="scheme-tab" role="tab" aria-selected="false" aria-controls="plan-b" id="tab-b" data-select-plan="b">方案 B · 中段冲刺</button>
+    </div>
+    <span class="selected-note" id="selected-note" role="status">当前编辑：方案 A</span>
+   </div>
+   <div class="plan-grid">
+    <article class="plan-card is-selected" id="plan-a" data-plan-card="a" aria-labelledby="plan-a-title">
+     <div class="plan-head"><div><span class="plan-kicker">PLAN A</span><h3 id="plan-a-title">缓坡引导</h3></div><span class="plan-state">可编辑</span></div>
+     <p class="plan-description">先让玩家理解，再把挑战逐段抬高。</p>
+     <div class="stage-list" data-plan-editor="a"></div>
+    </article>
+    <article class="plan-card" id="plan-b" data-plan-card="b" aria-labelledby="plan-b-title">
+     <div class="plan-head"><div><span class="plan-kicker">PLAN B</span><h3 id="plan-b-title">中段冲刺</h3></div><span class="plan-state">可编辑</span></div>
+     <p class="plan-description">第 2 段提前加压，看看奖励和休息能否接住掉队。</p>
+     <div class="stage-list" data-plan-editor="b"></div>
+    </article>
+   </div>
+   <div class="actions" aria-label="运行操作">
+    <button class="button button-primary" id="run-selected">试跑当前方案</button>
+    <button class="button button-secondary" id="compare-plans">比较 A / B</button>
+    <button class="button button-quiet" id="reset-plan">重玩当前方案</button>
+    <button class="button button-quiet" id="show-method" aria-expanded="false" aria-controls="method">看判定方法</button>
+   </div>
+   <div class="method" id="method" hidden>
+    <p><b>分数</b> 来自每段预算与目标的距离。第 1 段重视引导，第 2 段容纳试错，第 3 段用奖励回收挑战。</p>
+    <p><b>失败保护</b> 会检查下一段是否留出至少 2 格休息。低分段因此可以恢复，但无法掩盖连续陡坡。</p>
+   </div>
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+   <div class="section-heading"><div><p class="eyebrow">READ THE CURVE</p><h2 id="results-title">节奏曲线</h2></div><p class="result-status" id="result-status" role="status" aria-live="polite">先试跑一套方案，图表会显示每段留存分数。</p></div>
+   <div class="result-board" id="result-board" aria-live="polite">
+    <div class="empty-state"><span class="empty-mark">01</span><p>运行后会在这里看到每段分数、中段落差和失败保护。</p></div>
+   </div>
+  </section>
+
+  <section class="settlement" id="settlement" aria-labelledby="settlement-title" hidden>
+   <div class="settlement-mark" id="settlement-mark">!</div>
+   <div><p class="eyebrow">RUN SETTLEMENT</p><h2 id="settlement-title">还没接住中段</h2><p id="settlement-copy"></p><p class="settlement-detail" id="settlement-detail"></p></div>
+   <button class="button button-primary" id="retry">重玩当前方案</button>
+  </section>
+ </main>
+ <footer><span>节奏预算工坊 · 可离线体验</span><span>键盘 Tab / Enter 与触控均可用</span></footer>
+ <noscript><p class="noscript">请启用 JavaScript 后开始分配预算。</p></noscript>
+</body>
+</html>

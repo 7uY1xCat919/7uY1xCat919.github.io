@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111927">
+  <title>熔断值班台 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="在服务端值班台上选择限流、隔离和熔断策略，让请求潮安全穿过恢复窗口。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./circuit.css">
+  <script defer src="./circuit-engine.js"></script>
+  <script defer src="./circuit.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./game-ui.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</head>
+<body data-goal="让请求潮安全穿过 12 轮值班" data-start="先读当前负载，再选一种服务端策略" data-win="健康值保持在 0 以上并完成交接">
+<header>
+  <h1><img src="./pixels/paw.png" alt="" width="29" height="28">熔断值班台</h1>
+  <nav aria-label="值班台导航">
+    <button id="help" type="button" aria-haspopup="dialog">玩法</button>
+    <button id="report-button" type="button" aria-haspopup="dialog">交接单</button>
+    <a id="home" href="./index.html#v-hero">回大厅</a>
+  </nav>
+</header>
+<noscript>请启用 JavaScript 以启动值班台。</noscript>
+<main hidden>
+  <section id="monitor" aria-labelledby="monitor-title">
+    <div class="monitor-head">
+      <div><span class="eyebrow">EDGE / PROD-02</span><h2 id="monitor-title">订单 API</h2></div>
+      <span id="mode-chip" class="mode closed">CLOSED</span>
+    </div>
+    <div id="rack" class="rack" role="img" aria-label="服务端状态指示">
+      <canvas id="circuit-canvas" width="320" height="160" aria-label="服务端像素状态图"></canvas>
+      <div class="rack-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="rack-pulse" class="rack-pulse" aria-hidden="true"></div>
+      <div class="rack-caption"><b id="rack-title">请求入口稳定</b><span id="rack-detail">等待第一轮流量</span></div>
+    </div>
+    <div class="load-readout">
+      <div class="load-label"><span>本轮请求潮</span><strong id="load-value">—</strong></div>
+      <div class="load-track" aria-hidden="true"><span id="load-bar"></span></div>
+      <div class="load-label"><span>上游失败率</span><strong id="rate-value">—</strong></div>
+    </div>
+    <div class="signals" aria-label="实时服务读数">
+      <div><span>延迟</span><strong id="latency">—</strong></div>
+      <div><span>通过</span><strong id="accepted">—</strong></div>
+      <div><span>拒绝</span><strong id="rejected">—</strong></div>
+      <div><span>令牌</span><strong id="tokens">6</strong></div>
+    </div>
+  </section>
+  <section id="desk" aria-labelledby="desk-title">
+    <div class="desk-head">
+      <div><span class="eyebrow">NIGHT SHIFT / CIRCUIT WATCH</span><h2 id="desk-title">今天由你守住上游</h2></div>
+      <div id="round" aria-live="polite">轮次 1 / 12</div>
+    </div>
+    <div id="brief" role="status"><b id="event-name">午后导入</b><span id="brief-text">请求还没抵达。选择一种策略开始值班。</span></div>
+    <div id="strategies" role="group" aria-label="选择本轮服务端策略"></div>
+    <div id="report" role="status" aria-live="polite">
+      <div><b id="status">值班台在线</b><p id="reason">每轮只能选一种策略。拒绝一部分请求，也比拖垮上游更安全。</p></div>
+      <span id="health-badge">健康 100%</span>
+    </div>
+    <div id="history" aria-label="值班记录"></div>
+    <div id="controls">
+      <button id="reset" type="button">重开值班</button>
+      <button id="action" class="gold" type="button">查看交接单</button>
+    </div>
+  </section>
+</main>
+<div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
+<dialog id="modal" aria-labelledby="caption">
+  <div class="modal-head"><h2 id="caption"></h2><form method="dialog"><button>返回</button></form></div>
+  <div id="detail"></div>
+</dialog>
+</body>
+</html>

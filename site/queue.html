@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10182c">
+  <title>消息队列守夜 · 阿猫的游戏后端实验室</title>
+  <meta name="description" content="调度 worker、重试策略和死信阈值，在天亮前把消息积压压到安全线。">
+  <link rel="icon" href="./pixels/paw.png">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./queue.css">
+  <script defer src="./queue-engine.js"></script>
+  <script defer src="./queue.js"></script>
+  <link rel="stylesheet" href="./game-ui.css">
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+  <script defer src="./game-ui.js"></script>
+</head>
+<body data-goal="天亮前让积压低于安全线" data-start="先把 worker 调到 3，再执行第一拍" data-win="积压在安全线内且死信不超额">
+<header>
+  <h1><img src="./pixels/paw.png" width="29" height="28" alt="">消息队列守夜</h1>
+  <nav aria-label="值班台">
+    <button id="levels" aria-haspopup="dialog">选夜班</button>
+    <button id="help" aria-haspopup="dialog">玩法</button>
+    <a id="home" href="./index.html#v-hero">回大厅</a>
+  </nav>
+</header>
+<main hidden>
+  <section id="watch" aria-label="队列监控">
+    <div id="sky" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <b></b><b></b><b></b><b></b><b></b><b></b>
+    </div>
+    <div id="hud"><h2 id="title"></h2><b id="clock"></b><b id="score"></b></div>
+    <div id="queue-lights" aria-hidden="true"></div>
+    <div id="stats" role="status" aria-live="polite">
+      <span id="backlog"></span><span id="safe"></span><span id="acked"></span><span id="dead"></span>
+    </div>
+  </section>
+  <section id="desk" aria-label="值班调度">
+    <div id="brief" class="row"><p id="brief-text"></p><button id="forecast" aria-haspopup="dialog">看流水</button></div>
+    <div id="settings" aria-label="本拍调度参数">
+      <fieldset id="worker-set"><legend>Worker 数</legend><div class="choices" id="workers"></div></fieldset>
+      <fieldset id="strategy-set"><legend>重试策略</legend><div class="choices" id="strategies"></div></fieldset>
+      <fieldset id="threshold-set"><legend>死信阈值</legend><div class="choices" id="thresholds"></div></fieldset>
+    </div>
+    <div id="advice"><div role="status"><h2 id="head"></h2><p id="tip"></p></div><button id="hint" class="mint" aria-haspopup="dialog">提示</button></div>
+    <div id="batch" aria-live="polite"></div>
+    <div id="controls"><button id="undo">回退</button><button id="run" class="gold">开始守夜</button><button id="reset">重开</button></div>
+  </section>
+</main>
+<div class="game-wait" role="status"><img src="./pixels/paw.png" width="26" height="24" alt=""><span></span></div>
+<noscript>请启用 JavaScript 开始守夜。</noscript>
+<dialog id="dialog" aria-labelledby="caption">
+  <div class="row"><h2 id="caption"></h2><form method="dialog"><button id="close">返回</button></form></div>
+  <div id="sheet"></div>
+</dialog>
+</body>
+</html>
