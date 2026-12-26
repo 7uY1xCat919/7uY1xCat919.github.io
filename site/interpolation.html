@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b171d">
+  <title>插值观测台 · 阿猫的工程作品</title><meta name="description" content="观察输入采样、客户端插值、服务器快照、预测回滚和延迟切换。">
+  <link rel="stylesheet" href="./interpolation.css"><script src="./interpolation-engine.js"></script>
+</head>
+<body><div class="shell">
+  <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">≈</span><div><p class="eyebrow">CLIENT / FRAME OBSERVER</p><h1>插值观测台</h1></div></div><a class="home" id="home" href="./index.html#v-hero">回大厅</a></header>
+  <section class="hero"><div><p class="eyebrow">INPUT / INTERPOLATION / RECONCILE</p><h2>画面为什么能平滑，状态却会回弹？</h2><p class="lede">切换网络延迟，逐步执行输入采样、客户端插值、服务器快照和预测回滚。观察画面如何先顺滑，再被权威状态校正。</p></div><div class="hero-note"><b>本地模拟</b><br>这里的帧、位置和延迟由确定性引擎生成。页面不会连接线上服务，也不会保存游玩记录。</div></section>
+  <section class="latency" aria-label="延迟切换"><span>延迟预设</span><button data-latency="low" aria-pressed="false">低 · 40ms</button><button data-latency="medium" aria-pressed="true" class="selected">中 · 120ms</button><button data-latency="high" aria-pressed="false">高 · 260ms</button><span class="detail">当前 <b id="latency-readout">120 ms</b></span></section>
+  <div class="actions" role="group" aria-label="观测操作"><button id="start-observe" class="primary" type="button">开始观测</button><button id="step-observe" type="button" disabled>下一帧</button><button id="reset-observe" type="button">重置</button></div>
+  <div class="statusbar"><span>阶段</span><strong id="phase-label">待命</strong><span>延迟 <b id="delay-readout">120 ms</b></span><span>采样 <b id="input-count">0</b> / 5</span></div>
+  <main class="workspace"><section class="panel" aria-labelledby="compare-title"><div class="panel-title"><div><p class="kicker">FRAME COMPARISON</p><h2 id="compare-title">同一帧的两个答案</h2></div><span class="detail">输入 <b id="input-last">—</b></span></div><div class="state-grid"><article class="state-card"><h3>客户端显示 <span id="client-marker">待命</span></h3><div class="big-number"><span id="client-x">0.00</span> px</div><p class="detail">revision <b id="client-revision">18</b></p><div class="track" aria-label="客户端插值轨迹"><span></span><i></i></div><p class="detail">输入缓冲 <b id="input-buffer">—</b></p></article><article class="state-card authority"><h3>服务器快照 <span id="server-marker">权威</span></h3><div class="big-number"><span id="server-x">0.00</span> px</div><p class="detail">revision <b id="server-revision">18</b></p><div class="track" aria-label="服务器权威轨迹"><span style="width:42%;background:var(--blue)"></span><i style="left:42%"></i></div><p class="detail">快照按 <b>server tick</b> 抵达</p></article></div><div class="metrics"><div class="metric"><b id="metric-samples">0</b><span>输入采样</span></div><div class="metric"><b id="metric-frames">0</b><span>插值帧</span></div><div class="metric"><b id="metric-rollbacks">0</b><span>回滚次数</span></div></div><p id="snapshot-note" class="detail" role="status" aria-live="polite">所有读数只保留在当前页面内。</p></section><aside class="panel" aria-labelledby="timeline-title"><div class="panel-title"><div><p class="kicker">FRAME LOG</p><h2 id="timeline-title">观测时间线</h2></div><span class="detail">按延迟重算</span></div><ol class="timeline" id="timeline" aria-live="polite"></ol></aside></main>
+  <footer class="footer"><span>插值观测台 · 客户端原型</span><span>采样 → 插值 → 快照 → 回滚 → 收敛</span></footer>
+</div><script src="./interpolation.js"></script><script src="./saves.js"></script>
+<script src="./return-path.js"></script>
+</body></html>

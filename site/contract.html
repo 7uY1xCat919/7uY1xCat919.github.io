@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071015">
+  <title>事件契约台 · 阿猫的工程实验</title>
+  <meta name="description" content="检查事件 envelope、序号缺口、幂等键和公开可见性。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./event-contract.css">
+  <script defer src="./event-contract-engine.js"></script>
+  <script defer src="./event-contract.js"></script>
+</head>
+<body>
+  <header class="contract-header">
+    <div class="contract-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <p class="eyebrow">AMAO / CONTRACT LAB</p>
+      <h1>事件契约台</h1>
+      <p class="lede">把一条事件送进消费者以前，先检查它的 envelope、连续序号、幂等键和公开字段。</p>
+    </div>
+    <div class="header-badge"><strong>离线演示 · 纯函数校验</strong><small>amao.event/1 · 不连接远端服务</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
+  </header>
+
+  <main id="app" class="contract-main" hidden>
+    <section class="panel hero-panel" aria-labelledby="hero-title">
+      <div class="panel-head">
+        <div><p class="kicker">CONTRACT / INSPECT</p><h2 id="hero-title">先让事实连续，再让页面可见</h2></div>
+        <p class="panel-hint">选择一种故障场景，查看它怎样被拒绝、修复和重新校验。</p>
+      </div>
+      <p class="hero-copy"><strong>事件不可变，修复会生成新的演练状态。</strong> 页面展示公开投影，内部字段只用于说明为什么需要拦截。</p>
+      <div class="metrics" aria-label="契约检查摘要">
+        <div class="metric"><b id="metric-events">0</b><span>当前事件</span></div>
+        <div class="metric"><b id="metric-passed">0</b><span>通过规则</span></div>
+        <div class="metric"><b id="metric-failed">0</b><span>待处理规则</span></div>
+        <div class="metric"><b id="metric-seq">—</b><span>最后确认序号</span></div>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="事件契约检查台">
+      <aside class="panel scenario-panel" aria-labelledby="scenario-title">
+        <div class="panel-head"><div><p class="kicker">01 · SCENARIO</p><h2 id="scenario-title">选择场景</h2></div></div>
+        <div id="scenario-list" class="scenario-list" role="list"></div>
+        <p id="scenario-note" class="scenario-note" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="panel stream-panel" aria-labelledby="stream-title">
+        <div class="panel-head"><div><p class="kicker">02 · ENVELOPE</p><h2 id="stream-title">沿序号查看事件</h2></div><p class="panel-hint">点击一条事件，查看完整 envelope 和公开投影。</p></div>
+        <div class="stream-layout">
+          <div id="event-list" class="event-list" role="list" aria-label="事件流"></div>
+          <article class="inspector" aria-live="polite">
+            <div class="inspector-head"><span class="mono-label">SELECTED EVENT</span><span id="inspector-meta" class="inspector-meta">—</span></div>
+            <h3 id="inspector-title">等待事件</h3>
+            <pre id="envelope-json" class="envelope">{}</pre>
+            <p id="projection" class="projection"><strong>公开投影</strong>　等待选择事件。</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel validation" aria-labelledby="validation-title">
+      <div class="panel-head"><div><p class="kicker">03 · VALIDATE</p><h2 id="validation-title">规则结果与修复演练</h2></div><button id="validate" class="actions-button" type="button">重新校验</button></div>
+      <div class="validation-layout">
+        <div id="check-list" class="check-list" aria-live="polite"></div>
+        <div class="actions" aria-label="修复动作">
+          <button id="repair-gap" class="primary" type="button">补齐序号缺口</button>
+          <button id="repair-idempotency" type="button">生成新的幂等键</button>
+          <button id="sanitize-visibility" type="button">清洗公开字段</button>
+          <button id="reset" type="button">重置当前场景</button>
+          <small>修复动作只改变当前页面内存状态，不写入存档，也不发送网络请求。</small>
+        </div>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="contract-footer"><span>事件契约台 · 本地原型</span><span>envelope / sequence / idempotency / visibility</span></footer>
+  <p id="loading" class="no-script">正在加载契约检查台……</p>
+  <noscript><p class="no-script">需要启用 JavaScript 才能查看事件信封和校验结果。页面不连接远端服务。</p></noscript>
+<script src="./saves.js"></script>
+<script src="./return-path.js"></script>
+</body>
+</html>

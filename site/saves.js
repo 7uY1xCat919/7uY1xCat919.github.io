@@ -49,7 +49,12 @@
     ['handoff', '跨服交接台', '挑战', 6],
     ['snapshot', '状态快照实验室', '进阶', 5],
     ['ruleset', '规则集发布台', '进阶', 5],
-    ['checkpoint', '轮次检查点', '挑战', 5]
+    ['checkpoint', '轮次检查点', '挑战', 5],
+    ['incident', '事故回放台', '挑战', 5],
+    ['interpolation', '插值观测台', '进阶', 4],
+    ['metrics', '实验指标台', '进阶', 4],
+    ['statebridge', '状态桥接台', '挑战', 5],
+    ['contract', '事件契约台', '进阶', 4]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
