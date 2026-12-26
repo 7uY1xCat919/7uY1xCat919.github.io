@@ -68,6 +68,9 @@
     ,['versionedreplay', '跨版本输入回放台', '进阶', 5]
     ,['faultarchive', '多轮故障归档台', '挑战', 6]
     ,['compatmatrix', '事件流兼容性矩阵', '挑战', 5]
+    ,['budgetaudit', '长期运营预算审计台', '进阶', 5]
+    ,['rollbackrehearsal', '回滚重演诊断台', '挑战', 5]
+    ,['releasefreeze', '发布冻结演练台', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11182d">
+  <title>回滚重演诊断台 · 阿猫的工程作品</title>
+  <meta name="description" content="逐帧发现客户端和服务器偏差，回滚到权威快照，重放剩余输入并验证最终收敛。">
+  <link rel="stylesheet" href="./rollback-rehearsal.css">
+  <script defer src="./rollback-rehearsal-engine.js"></script>
+  <script defer src="./rollback-rehearsal.js"></script>
+</head>
+<body>
+  <div class="rr-shell">
+    <header class="rr-header">
+      <div>
+        <p class="rr-eyebrow">CLIENT / ROLLBACK REHEARSAL</p>
+        <h1>回滚重演诊断台</h1>
+        <p class="rr-lede">把一次网络偏差拆成可复核的帧。先看到本地预测偏离权威快照，再回滚到确认点，重放剩余输入，直到两边重新收敛。</p>
+      </div>
+      <a id="home" class="rr-home" href="./index.html#v-hero">回大厅</a>
+    </header>
+
+    <main id="app" class="rr-app" hidden>
+      <section class="rr-brief">
+        <div>
+          <p class="rr-kicker">REHEARSAL / V0.50</p>
+          <h2>诊断一段晚到输入造成的偏差</h2>
+          <p>每一步都保留帧号、权威位置和待重放输入。回滚只改变本页内存里的演练状态。</p>
+        </div>
+        <div class="rr-note"><b>本地确定性模拟</b><br>不连接线上服务，也不会写入作品存档。</div>
+      </section>
+
+      <section class="rr-toolbar" aria-label="演练操作">
+        <button id="start" class="rr-primary" type="button">开始诊断</button>
+        <button id="step" type="button" disabled>下一帧</button>
+        <button id="rollback" type="button" disabled>回滚到权威快照</button>
+        <button id="replay" type="button" disabled>重放剩余输入</button>
+        <button id="reset" class="rr-quiet" type="button">重置</button>
+      </section>
+
+      <section class="rr-stats" aria-label="当前状态">
+        <div><span>阶段</span><strong id="phase">待命</strong></div>
+        <div><span>当前帧</span><strong id="frame">0 / 8</strong></div>
+        <div><span>本地预测</span><strong id="local">0.00</strong></div>
+        <div><span>服务器快照</span><strong id="server">0.00</strong></div>
+        <div><span>偏差</span><strong id="delta">0.00</strong></div>
+        <div><span>恢复点</span><strong id="checkpoint">—</strong></div>
+      </section>
+
+      <section class="rr-layout">
+        <section class="rr-panel" aria-labelledby="frames-title">
+          <div class="rr-panel-head"><div><p class="rr-kicker">01 / FRAME TRACE</p><h3 id="frames-title">逐帧诊断</h3></div><span id="status" class="rr-status">等待开始</span></div>
+          <div class="rr-table-wrap">
+            <table>
+              <thead><tr><th>帧</th><th>输入</th><th>本地预测</th><th>服务器</th><th>状态</th></tr></thead>
+              <tbody id="frame-table"><tr><td colspan="5">开始诊断后显示输入帧。</td></tr></tbody>
+            </table>
+          </div>
+          <div class="rr-metrics">
+            <div><b id="seen">0</b><span>已检查帧</span></div>
+            <div><b id="anomalies">0</b><span>异常帧</span></div>
+            <div><b id="replayed">0</b><span>已重放帧</span></div>
+            <div><b id="converged">0</b><span>收敛次数</span></div>
+          </div>
+          <p id="notice" class="rr-notice" role="status" aria-live="polite">等待开始一次回滚重演。</p>
+        </section>
+
+        <aside class="rr-panel" aria-labelledby="timeline-title">
+          <div class="rr-panel-head"><div><p class="rr-kicker">02 / RECOVERY LOG</p><h3 id="timeline-title">恢复时间线</h3></div><span>按动作记录</span></div>
+          <ol id="timeline" class="rr-timeline" aria-live="polite"></ol>
+          <div class="rr-compare">
+            <div><span>回滚前</span><b id="before">—</b></div>
+            <div><span>回滚后</span><b id="after">—</b></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div id="loading" class="rr-loading">正在准备回滚重演诊断台…</div>
+    <footer class="rr-footer">采样 → 偏差 → 权威快照 → 回滚 → 重演 → 收敛</footer>
+  </div>
+  <noscript><p class="rr-loading">需要启用 JavaScript 才能运行诊断演练。</p></noscript>
+<script defer src="./saves.js"></script><script defer src="./return-path.js"></script></body>
+</html>
