@@ -1,0 +1,42 @@
+(() => {
+  'use strict';
+  const Engine = window.SnapshotEngine;
+  const $ = id => document.getElementById(id);
+  const engine = new Engine();
+  const labels = { idle: '待命', predicted: '本地预测', conflict: '发现冲突', merged: '差分已合并', offline: '断线缓存', recovering: '恢复中', converged: '完全收敛' };
+  const tone = phase => ['conflict'].includes(phase) ? 'warning' : ['converged'].includes(phase) ? 'success' : ['offline','recovering'].includes(phase) ? 'offline' : phase === 'predicted' ? 'prediction' : 'neutral';
+  function render(state) {
+    $('phase-label').textContent = labels[state.phase] || state.phase;
+    $('phase-label').dataset.tone = tone(state.phase);
+    $('client-revision').textContent = state.client.revision;
+    $('client-score').textContent = state.client.score;
+    $('client-status').textContent = state.client.status;
+    $('client-inventory').textContent = state.client.inventory.join(' · ') || '空';
+    $('server-revision').textContent = state.server.revision;
+    $('server-score').textContent = state.server.score;
+    $('server-inventory').textContent = state.server.inventory.join(' · ') || '空';
+    $('pending-count').textContent = state.pending.length;
+    $('metric-predicted').textContent = state.metrics.predicted;
+    $('metric-merged').textContent = state.metrics.merged;
+    $('metric-conflicts').textContent = state.metrics.conflicts;
+    $('metric-recovered').textContent = state.metrics.recovered;
+    $('checkpoint').textContent = state.phase === 'idle' ? '—' : `cp-${state.client.revision}`;
+    $('timeline').innerHTML = state.timeline.map(item => `<li data-tone="${item.tone}"><time>${item.tick}</time><div><b>${item.code}</b><p>${item.detail}</p></div></li>`).join('');
+    $('snapshot-note').textContent = state.phase === 'converged' ? '两份快照已对齐，待结算队列为空。' : '操作只改变当前页面内的确定性演示状态。';
+    $('start-snapshot').disabled = state.phase !== 'idle';
+    $('step-snapshot').disabled = !['predicted','conflict','merged','offline','recovering'].includes(state.phase);
+    $('disconnect-snapshot').disabled = state.phase !== 'merged';
+    $('merge-snapshot').disabled = state.phase !== 'conflict';
+    $('resolve-snapshot').disabled = state.phase !== 'conflict';
+    $('recover-snapshot').disabled = !['offline','recovering'].includes(state.phase);
+  }
+  engine.subscribe(render);
+  $('start-snapshot').addEventListener('click', () => engine.start());
+  $('step-snapshot').addEventListener('click', () => engine.step());
+  $('disconnect-snapshot').addEventListener('click', () => engine.disconnect());
+  $('merge-snapshot').addEventListener('click', () => engine.merge());
+  $('resolve-snapshot').addEventListener('click', () => engine.resolve());
+  $('recover-snapshot').addEventListener('click', () => engine.recover());
+  $('reset-snapshot').addEventListener('click', () => engine.reset());
+  window.SnapshotDemo = Object.freeze({ engine });
+})();

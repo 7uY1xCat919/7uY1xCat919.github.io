@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142c36">
+  <title>小镇轮次状态 · 阿猫的工程实验</title>
+  <meta name="description" content="观察阿猫小镇的轮次如何推进，建筑如何解锁，以及故障如何退回检查点。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./town-state.css">
+  <script defer src="./town-state-engine.js"></script>
+  <script defer src="./town-state.js"></script>
+</head>
+<body>
+  <header class="state-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><p class="eyebrow">AMAO TOWN / ROUND STATE</p><h1>小镇轮次状态</h1></div></div>
+    <a id="home" href="./index.html#v-hero">回大厅</a>
+  </header>
+  <main id="townStateApp" hidden>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">TOWN STATE BOARD</p><h2 id="page-title">让小镇记住发生过什么</h2><p>轮次会推进，站点会解锁。故障发生时，所有变化都从最近检查点重新开始。</p></div>
+      <div class="round-card"><span id="roundId">R01</span><strong id="roundTitle">开门检查</strong><small id="roundSummary">正在准备轮次</small></div>
+    </section>
+    <section class="control-panel" aria-label="轮次控制">
+      <div class="progress-track"><span id="progress"></span></div>
+      <div class="control-row"><div><span class="label">事件</span><code id="roundEvent">town.round.open</code><span class="label checkpoint-label">检查点</span><b id="checkpoint">CP-01</b></div><div class="actions"><button id="advance" class="button button-primary" type="button">推进一轮</button><button id="fault" class="button" type="button">注入故障</button><button id="recover" class="button button-warn" type="button" disabled>恢复检查点</button><button id="reset" class="button button-quiet" type="button">重置</button></div></div>
+      <p id="liveStatus" class="live-status" role="status" aria-live="polite">当前轮次 R01，开门检查。</p>
+    </section>
+    <section class="workspace">
+      <div class="map-panel"><div class="panel-heading"><div><p class="eyebrow">TOWN MAP / STATIONS</p><h3>轮次里的站点</h3></div><span class="map-note">点击站点查看职责</span></div><div id="stationMap" class="station-map" role="group" aria-label="小镇站点"></div><div class="legend"><span><i class="swatch swatch--locked"></i>未解锁</span><span><i class="swatch swatch--active"></i>处理中</span><span><i class="swatch swatch--done"></i>已完成</span><span><i class="swatch swatch--failed"></i>故障</span></div></div>
+      <aside class="inspector" aria-labelledby="inspectorTitle"><p class="eyebrow">STATION INSPECTOR</p><h3 id="inspectorTitle">站点详情</h3><span id="selectedLane" class="station-chip">小镇 · 处理中</span><h4 id="selectedTitle">小镇中枢</h4><p id="selectedDescription">保存当前轮次和恢复检查点。</p><p id="selectedRule" class="rule-note">当前轮次会在开门检查处理。</p><div class="checkpoint-card"><b>恢复规则</b><p>恢复只回到最近确认的检查点，已经写入的故障摘要会留在时间线里。</p></div></aside>
+    </section>
+    <section class="timeline-panel" aria-labelledby="timelineTitle"><div class="panel-heading"><div><p class="eyebrow">ROUND TIMELINE</p><h3 id="timelineTitle">轮次记录</h3></div><small>只在当前页面保留</small></div><ol id="timeline" class="timeline"></ol></section>
+  </main>
+  <div id="loading" class="loading" role="status">正在准备小镇状态…</div>
+  <noscript><p class="noscript">请启用 JavaScript 查看轮次状态。</p></noscript>
+</body>
+</html>

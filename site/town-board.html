@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173844">
+  <title>轮次公告亭 · 阿猫冒险小镇</title>
+  <meta name="description" content="查看阿猫小镇当前轮次、事件序号、恢复检查点和各个工程站的状态。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./town-board.css">
+  <script defer src="./town-board-engine.js"></script>
+  <script defer src="./town-board.js"></script>
+</head>
+<body>
+  <header class="board-header">
+    <a class="brand" href="./town.html">← 回小镇</a>
+    <div class="heading"><p class="eyebrow">AMAO TOWN · ROUND BOARD</p><h1>轮次公告亭</h1></div>
+    <div class="header-state"><span class="state-dot" aria-hidden="true"></span><strong id="header-phase">观察中</strong><small id="header-revision">revision 04</small></div>
+  </header>
+
+  <main id="board" hidden>
+    <section class="board-hero panel" aria-labelledby="board-title">
+      <div class="hero-copy">
+        <p class="kicker">小镇公共状态</p>
+        <h2 id="board-title">先看轮次，再决定去哪一站</h2>
+        <p>公告亭把服务端事实、客户端体验和策划规则放在同一张小镇布告上。点一条事件，查看它影响了谁，以及恢复后下一步该去哪里。</p>
+      </div>
+      <div class="round-ticket" aria-label="轮次信息">
+        <span>ROUND</span><b id="round-id">V043–01</b><small id="round-status">恢复窗口开放</small>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="轮次摘要">
+      <article class="metric"><span>已接入站点</span><strong id="metric-works">10</strong><small>个作品状态</small></article>
+      <article class="metric"><span>已确认序号</span><strong id="metric-seq">1048</strong><small>最后一条权威事件</small></article>
+      <article class="metric"><span>恢复检查点</span><strong id="metric-checkpoint">1046</strong><small id="metric-checkpoint-note">可从这里继续</small></article>
+      <article class="metric metric-alert"><span>待处理事件</span><strong id="metric-open">2</strong><small id="metric-open-note">需要公告亭关注</small></article>
+    </section>
+
+    <section class="board-grid">
+      <div class="event-panel panel" aria-labelledby="events-title">
+        <div class="panel-head">
+          <div><p class="kicker">01 · 轮次事件</p><h2 id="events-title">沿序号看发生了什么</h2></div>
+          <div class="filters" role="group" aria-label="事件筛选">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter" data-filter="attention" aria-pressed="false">需关注</button>
+            <button type="button" class="filter" data-filter="confirmed" aria-pressed="false">已确认</button>
+          </div>
+        </div>
+        <div id="event-list" class="event-list" role="list" aria-label="轮次事件列表"></div>
+        <p id="event-empty" class="empty" hidden>这一筛选下没有事件。</p>
+        <div class="event-actions">
+          <button id="advance-event" class="button button-accent" type="button">确认下一条</button>
+          <button id="restore-checkpoint" class="button" type="button">回到检查点</button>
+          <button id="reset-board" class="button button-quiet" type="button">重置公告亭</button>
+        </div>
+      </div>
+
+      <aside class="inspector panel" aria-labelledby="inspector-title">
+        <div class="panel-head compact"><div><p class="kicker">02 · 影响与恢复</p><h2 id="inspector-title">事件详情</h2></div><span id="inspector-state" class="badge">—</span></div>
+        <div id="inspector-empty" class="inspector-empty">从左侧选择一条事件，公告亭会标出受影响的站点。</div>
+        <div id="inspector-content" hidden>
+          <div class="detail-meta"><span id="detail-seq">#1048</span><span id="detail-time">09:42:08</span></div>
+          <h3 id="detail-title">—</h3>
+          <p id="detail-summary" class="detail-summary">—</p>
+          <dl class="facts"><div><dt>来源</dt><dd id="detail-source">—</dd></div><div><dt>下一站</dt><dd id="detail-next">—</dd></div><div><dt>检查点</dt><dd id="detail-checkpoint">—</dd></div></dl>
+          <h4>影响站点</h4><ul id="impact-list" class="impact-list"></ul>
+          <div class="recovery-note"><span class="note-mark">↺</span><div><strong>恢复提示</strong><p id="detail-recovery">—</p></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="station-panel panel" aria-labelledby="stations-title">
+      <div class="panel-head compact"><div><p class="kicker">03 · 小镇站点</p><h2 id="stations-title">每个作品都留下一张状态牌</h2></div><p class="panel-hint">状态来自本轮合成事件，不写入游戏存档。</p></div>
+      <div id="station-grid" class="station-grid" role="list" aria-label="小镇站点状态"></div>
+    </section>
+    <p id="board-notice" class="board-notice" role="status" aria-live="polite">公告亭已打开，先点一条事件。</p>
+  </main>
+  <div id="loading" class="loading" role="status">正在张贴本轮公告…</div>
+  <noscript><p class="noscript">请启用 JavaScript 查看轮次公告亭。</p></noscript>
+</body>
+</html>

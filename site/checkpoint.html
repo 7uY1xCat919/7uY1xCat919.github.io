@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c28">
+  <title>轮次检查点 · 阿猫的工程实验</title>
+  <meta name="description" content="观察跨系统轮次的序号缺口、检查点和恢复摘要。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./checkpoint.css">
+  <script defer src="./checkpoint-engine.js"></script>
+  <script defer src="./checkpoint.js"></script>
+  <script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+</head>
+<body>
+  <header class="checkpoint-head">
+    <div class="brand"><span class="brand-glyph" aria-hidden="true">◈</span><div><p>AMAO / RECOVERY LAB</p><h1>轮次检查点</h1></div></div>
+    <div class="head-meta"><span class="live-dot" aria-hidden="true"></span><span>离线演示 · 轮次 <b id="head-round">R043-12</b></span><a id="home" href="./index.html#v-hero">回大厅</a></div>
+  </header>
+
+  <main id="checkpoint-app" hidden>
+    <section class="hero-panel">
+      <div>
+        <p class="kicker">ROUND CHECKPOINT / RECOVERY SUMMARY</p>
+        <h2>先找到缺口，再决定从哪里继续</h2>
+        <p class="hero-copy">把总线、同步桥、发布编排和小镇调度放进同一个轮次。检查点记录最后确认的状态，恢复摘要说明哪些事件已经补齐。</p>
+      </div>
+      <div class="round-chip"><span id="round-status">等待检查</span><strong id="round-id">R043-12</strong><small>当前轮次</small></div>
+    </section>
+
+    <section class="metrics" aria-label="轮次摘要">
+      <article><span>事件游标</span><strong id="metric-highest">—</strong><small>最后观察到的序号</small></article>
+      <article><span>事件总数</span><strong id="metric-total">—</strong><small>同一轮次的连续记录</small></article>
+      <article class="metric-gap"><span>序号缺口</span><strong id="metric-gap">—</strong><small id="metric-gap-note">先补齐再恢复</small></article>
+      <article><span>检查点</span><strong id="metric-checkpoint">—</strong><small id="metric-checkpoint-note">尚未创建</small></article>
+      <article><span>可回放</span><strong id="metric-replay">—</strong><small>检查点之后的事件</small></article>
+    </section>
+
+    <section class="workspace">
+      <div class="timeline-panel panel">
+        <div class="panel-title"><div><p class="kicker">EVENT TIMELINE</p><h3>轮次事件</h3></div><span id="event-count">0 条</span></div>
+        <div class="lane-legend" aria-label="事件来源"><span data-source="server">服务端</span><span data-source="client">客户端</span><span data-source="design">策划</span><span data-source="recovery">恢复</span></div>
+        <ol id="event-timeline" class="event-timeline" aria-label="轮次事件时间线"></ol>
+      </div>
+      <aside class="action-panel panel" aria-labelledby="action-title">
+        <p class="kicker">CHECKPOINT CONTROL</p>
+        <h3 id="action-title">处理恢复点</h3>
+        <p id="action-copy" class="action-copy">先看序号缺口。缺口存在时，新的检查点只能记录到最后完整事件。</p>
+        <div class="action-stack">
+          <button class="primary" id="fill-gap" type="button">补齐下一个缺口</button>
+          <button id="make-checkpoint" type="button">创建当前检查点</button>
+          <button id="recover-round" type="button">执行轮次恢复</button>
+          <button id="replay-round" type="button">回放检查点之后</button>
+          <button class="quiet" id="reset-round" type="button">重置演示</button>
+        </div>
+        <div class="checkpoint-card" id="checkpoint-card"><span>最后检查点</span><strong id="checkpoint-label">尚未创建</strong><small id="checkpoint-time">—</small></div>
+        <p id="live-status" class="live-status" role="status" aria-live="polite">等待轮次状态。</p>
+      </aside>
+    </section>
+
+    <section class="recovery-panel panel" aria-labelledby="recovery-title">
+      <div class="panel-title"><div><p class="kicker">RECOVERY JOURNAL</p><h3 id="recovery-title">恢复摘要</h3></div><span id="history-count">0 步</span></div>
+      <div id="recovery-summary" class="recovery-summary"></div>
+      <ol id="recovery-history" class="history-list" aria-label="恢复操作记录"></ol>
+    </section>
+    <p class="footer-note">独立页面只在当前浏览器内计算，不连接线上服务，也不写入游戏存档。</p>
+  </main>
+  <div id="loading" class="loading" role="status">正在装载检查点模型…</div>
+  <noscript><p class="noscript">请启用 JavaScript 查看轮次检查点演示。</p></noscript>
+</body>
+</html>

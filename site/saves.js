@@ -45,7 +45,11 @@
     ['bus', '跨系统事件总线', '挑战', 5],
     ['bridge', '同步回放桥', '进阶', 4],
     ['release', '跨系统发布编排', '挑战', 6],
-    ['dispatch', '小镇调度台', '进阶', 5]
+    ['dispatch', '小镇调度台', '进阶', 5],
+    ['handoff', '跨服交接台', '挑战', 6],
+    ['snapshot', '状态快照实验室', '进阶', 5],
+    ['ruleset', '规则集发布台', '进阶', 5],
+    ['checkpoint', '轮次检查点', '挑战', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

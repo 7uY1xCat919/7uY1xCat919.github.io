@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b171d">
+  <title>状态快照实验室 · 阿猫的工程作品</title>
+  <meta name="description" content="观察客户端预测、快照差分、断线恢复和冲突解决如何让状态最终收敛。">
+  <link rel="stylesheet" href="./snapshot.css">
+  <script src="./snapshot-engine.js"></script>
+  <script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">#</span><div><p class="eyebrow">CLIENT / STATE LAB</p><h1>状态快照实验室</h1></div></div>
+      <a class="home" id="home" href="./index.html#v-hero">回大厅</a>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">SNAPSHOT / DIFF / RECOVERY</p><h2>状态会变，快照要能接上。</h2><p class="lede">客户端先写入差分，权威快照稍后抵达。逐步执行一次预测、冲突合并、断线缓存和恢复，观察两份状态怎样重新对齐。</p></div>
+      <div class="hero-note"><b>本地模拟</b><br>所有 revision、差分和恢复结果由页面内的确定性引擎生成。页面不会连接线上服务，也不会写入存档。</div>
+    </section>
+    <div class="toolbar" role="group" aria-label="快照操作">
+      <button id="start-snapshot" class="primary" type="button">开始写入差分</button>
+      <button id="step-snapshot" type="button" disabled>下一步</button>
+      <button id="disconnect-snapshot" type="button" disabled>模拟断线</button>
+      <button id="merge-snapshot" type="button" disabled>合并差分</button>
+      <button id="resolve-snapshot" type="button" disabled>解决冲突</button>
+      <button id="recover-snapshot" type="button" disabled>恢复 checkpoint</button>
+      <button id="reset-snapshot" class="quiet" type="button">重置</button>
+    </div>
+    <div class="statusbar"><span>当前阶段</span><strong id="phase-label">待命</strong><span>checkpoint <b id="checkpoint">—</b></span><span>待结算差分 <b id="pending-count">1</b></span></div>
+    <main class="workspace">
+      <section class="panel" aria-labelledby="compare-title">
+        <div class="panel-title"><div><p class="kicker">COMPARE</p><h2 id="compare-title">两份快照</h2></div><span class="detail">revision 是合并顺序的线索</span></div>
+        <div class="snapshot-grid">
+          <article class="snapshot-card" aria-label="客户端快照"><h3>客户端 <span id="client-status">已确认</span></h3><div class="big-number">r<span id="client-revision">23</span></div><p class="detail">积分 <b id="client-score">12</b></p><p class="detail">背包 <b id="client-inventory">月光石</b></p><p class="diff">本地差分会先出现，等权威版本确认。</p></article>
+          <article class="snapshot-card authority" aria-label="服务端快照"><h3>权威快照 <span>server</span></h3><div class="big-number">r<span id="server-revision">24</span></div><p class="detail">积分 <b id="server-score">12</b></p><p class="detail">背包 <b id="server-inventory">月光石</b></p><p class="diff">服务端版本决定最终可提交的状态。</p></article>
+        </div>
+        <div class="metrics" aria-label="快照指标"><div class="metric"><b id="metric-predicted">0</b><span>预测写入</span></div><div class="metric"><b id="metric-merged">0</b><span>差分合并</span></div><div class="metric"><b id="metric-conflicts">0</b><span>冲突次数</span></div><div class="metric"><b id="metric-recovered">0</b><span>恢复完成</span></div></div>
+        <p id="snapshot-note" class="detail" role="status" aria-live="polite">操作只改变当前页面内的确定性演示状态。</p>
+      </section>
+      <aside class="panel" aria-labelledby="timeline-title"><div class="panel-title"><div><p class="kicker">CHECKPOINT LOG</p><h2 id="timeline-title">快照时间线</h2></div><span class="detail">可逐格复核</span></div><ol class="timeline" id="timeline" aria-live="polite"></ol></aside>
+    </main>
+    <footer class="footer"><span>状态快照实验室 · 客户端原型</span><span>预测 → 合并 → 断线 → 恢复 → 收敛</span></footer>
+  </div>
+  <script src="./snapshot.js"></script>
+</body>
+</html>

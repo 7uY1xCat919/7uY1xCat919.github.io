@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14344c">
+<title>跨服交接台 · 阿猫的工程实验室</title>
+<meta name="description" content="在迁移、回执和旧请求之间做一次可恢复的跨服交接。">
+<link rel="stylesheet" href="../hero/tokens.css"><link rel="stylesheet" href="./handoff.css">
+<script defer src="./handoff-engine.js"></script><script defer src="./handoff.js"></script><script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+</head>
+<body>
+<div class="shell" id="app" hidden>
+  <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">⇆</span><div><p class="eyebrow">SERVER / HANDOFF CONTROL</p><h1>跨服交接台</h1></div></div><a class="home" id="home" href="./index.html#v-hero">回大厅</a></header>
+  <section class="hero"><div><p class="kicker">TRANSFER CHECKPOINT / V0.44</p><h2>把一次迁移交给<br>可以恢复的检查点</h2><p class="lede">排好停写、运送、核对、切换和上线。遇到丢回执、迟到请求或二区停机时，决定哪一个结果可以继续，哪一个必须被拒绝。</p></div><div class="scenario-box"><label for="scenario">选择交接场景</label><select id="scenario"><option value="duplicate">回执丢失</option><option value="clean">正常交接</option><option value="stale">旧请求迟到</option><option value="outage">二区交接后停机</option></select><p id="scenario-detail"></p></div></section>
+  <section class="statusbar" aria-label="交接摘要"><div class="stat"><span>当前阶段</span><strong id="phase" data-phase="ready">待命</strong></div><div class="stat"><span>交接状态</span><strong id="status">待命</strong></div><div class="stat"><span>最终归属</span><strong id="owner">一区</strong></div><div class="stat"><span>写入代次</span><strong id="epoch">v7</strong></div><div class="stat"><span>检查点</span><strong id="checkpoint">0 / 5</strong></div></section>
+  <main class="layout"><section class="panel" aria-labelledby="plan-title"><div class="panel-head"><div><p class="kicker">01 / HANDOFF PLAN</p><h3 id="plan-title">交接指令</h3></div><span class="panel-note">先排顺序，再逐步执行</span></div><div id="commands" class="commands" role="list" aria-label="交接指令顺序"></div><div class="controlbar"><button id="run" class="primary" type="button">执行下一步</button><button id="step" type="button">单步检查</button><button id="reset" class="secondary" type="button">重置本场景</button></div><div class="hint-row"><button id="hint" type="button">查看提示</button><p id="hint-text" hidden>停写是恢复点的起点。遇到没有回执时，先沿用原单号查询，再决定是否继续。</p></div><section id="decision" class="decision" hidden aria-live="polite"><h4 id="decision-title"></h4><p id="decision-detail"></p><div id="decision-options" class="decision-options"></div></section></section>
+  <aside class="panel" aria-labelledby="timeline-title"><div class="panel-head"><div><p class="kicker">02 / CHECKPOINT LOG</p><h3 id="timeline-title">交接时间线</h3></div><span class="panel-note">每条记录可回到原因</span></div><ul id="events" class="event-list" aria-live="polite"></ul><p id="event-empty" class="event-empty">执行第一条指令后，检查点记录会出现在这里。</p><div class="facts"><div class="fact"><span>一区写入</span><strong id="write-state" data-tone="warn">一区可写</strong></div><div class="fact"><span>二区状态</span><strong id="target-state" data-tone="safe">二区在线</strong></div><div class="fact"><span>迁移单</span><strong id="ticket">—</strong></div><div class="fact"><span>快照</span><strong id="snapshot">未生成</strong></div></div></aside></main>
+  <footer class="footer">离线确定性演示 · 失败会停在检查点 · 不连接生产服务或真实存档</footer>
+</div><p id="loading" class="footer">正在准备跨服交接台…</p><noscript><p class="footer">需要启用 JavaScript 才能体验交接流程。</p></noscript>
+</body></html>
