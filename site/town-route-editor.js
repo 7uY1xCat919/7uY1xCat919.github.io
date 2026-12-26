@@ -1,0 +1,13 @@
+(() => {
+  'use strict';
+  const e=window.TownRouteEditorEngine,app=document.querySelector('#editorApp');if(!e||!app)return;let state=e.createState();const $=s=>app.querySelector(s);const $all=s=>[...app.querySelectorAll(s)];
+  function fillSelect(sel){const el=$(sel);e.STATIONS.forEach(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=n.title;el.append(o)});}
+  function render(){const v=e.view(state);$('#checkpoint').textContent=v.checkpoint;$('#selection').textContent=v.selected.length?`已选 ${v.selected.map(id=>e.station(id).title).join(' + ')}`:'点击两个站点，或使用下方选择器';$('#live').textContent=v.fault?`故障停在${e.station(v.fault.station).title}，受影响的夜航关卡已标红。`:'编辑路线后，三关状态会立即重算。';$('#fault').disabled=Boolean(v.fault);$('#recover').disabled=!v.fault;
+    const map=$('#map');map.replaceChildren();v.routes.forEach(r=>{const a=e.station(r.from),b=e.station(r.to),line=document.createElement('i');line.className='edge';line.style.left=`${a.x}%`;line.style.top=`${a.y}%`;line.style.width=`${Math.hypot(b.x-a.x,b.y-a.y)}%`;line.style.transform=`rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}deg)`;map.append(line)});v.stations.forEach(n=>{const b=document.createElement('button');b.type='button';b.dataset.station=n.id;b.className=`node${n.selected?' selected':''}${n.fault?' fault':''}`;b.style.left=`${n.x}%`;b.style.top=`${n.y}%`;b.innerHTML=`<span>${n.lane}</span><strong>${n.title}</strong><small>${n.fault?'故障':n.selected?'已选择':'可连接'}</small>`;b.addEventListener('click',()=>{state=e.select(state,n.id);render()});map.append(b)});
+    $('#impact').replaceChildren(...v.impact.map(x=>{const c=document.createElement('article');c.className=`impact impact--${x.status}`;c.innerHTML=`<span>${x.lane}</span><h4>${x.title}</h4><p>${x.status==='ready'?'路线可用':x.status==='fault'?'故障影响中':'缺少依赖线路'}</p><small>${x.copy}</small>`;return c}));$('#history').replaceChildren(...v.history.slice(0,6).map(x=>{const li=document.createElement('li');li.className=`history--${x.type}`;li.textContent=x.text;return li}));
+    $('#from').value=v.selected[0]||'core';$('#to').value=v.selected[1]||'bus';
+  }
+  fillSelect('#from');fillSelect('#to');$('#connect').addEventListener('click',()=>{state=e.connect(state,$('#from').value,$('#to').value);render()});$('#advance').addEventListener('click',()=>{state=e.connect(state,$('#from').value,$('#to').value);render()});$('#fault').addEventListener('click',()=>{state=e.injectFault(state);render()});$('#recover').addEventListener('click',()=>{state=e.recover(state);render()});$('#reset').addEventListener('click',()=>{state=e.reset();render()});render();app.hidden=false;document.querySelector('#loading')?.setAttribute('hidden','');
+})();
+
+

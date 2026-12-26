@@ -58,7 +58,12 @@
     ['longmetrics', '长期指标台', '进阶', 5],
     ['devicereplay', '跨设备回放台', '进阶', 4],
     ['crossincident', '跨关事故复盘台', '挑战', 6],
-    ['migration', '进度迁移台', '挑战', 5]
+    ['migration', '进度迁移台', '挑战', 5],
+    ['opsplanner', '夜航长期运营策划台', '进阶', 5],
+    ['inputdiagnostics', '输入诊断台', '进阶', 4],
+    ['eventmigration', '跨版本事件迁移台', '挑战', 5],
+    ['servertimeline', '跨关事件时间轴', '挑战', 6],
+    ['nightfinale', '夜航终局结算', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
