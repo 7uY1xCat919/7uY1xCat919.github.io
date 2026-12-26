@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="description" content="阿猫个人站公开演示验收台，用来检查体验闭环、公开范围与移动端质量。">
+  <title>公开演示验收台 · 阿猫的个人站</title>
+  <link rel="stylesheet" href="demo-acceptance.css">
+  <script defer src="./demo-acceptance-engine.js"></script>
+  <script defer src="./demo-acceptance.js"></script>
+</head>
+<body>
+  <a class="da-skip" href="#main">跳到验收内容</a>
+  <div class="da-shell">
+    <header class="da-header">
+      <a id="home" class="da-brand" href="./index.html#v-hero" aria-label="回到阿猫个人站首页">回大厅</a>
+      <nav class="da-nav" aria-label="本页导航"><a href="#gates">验收门槛</a><a href="#history">历史记录</a><a href="./index.html#v-lab">回到小镇</a></nav>
+    </header>
+
+    <main id="main" class="da-main" hidden>
+      <section class="da-hero" aria-labelledby="page-title">
+        <div class="da-hero-copy">
+          <p class="da-kicker"><span class="da-dot" aria-hidden="true"></span>公开演示质量 · V0.54</p>
+          <h1 id="page-title">把下一次公开试玩<br><em>验收成一条可回放的路径</em></h1>
+          <p class="da-lede">这里记录一次公开演示能否从进入、操作、恢复到离开完整闭环。所有数据都是本地合成样例，不读取私有正文，也不连接线上服务。</p>
+          <div class="da-hero-meta" aria-label="验收说明"><span><strong id="hero-gates">5</strong> 个质量门</span><span><strong id="hero-evidence">0</strong> 条证据</span><span><strong id="hero-privacy">0</strong> 个公开风险</span></div>
+        </div>
+        <div class="da-hero-card" aria-label="当前验收结果">
+          <p class="da-eyebrow">当前批次</p><h2 id="batch-title">V0.54 会话闭环</h2>
+          <p id="batch-summary">选择一组样例，运行验收后查看是否可以进入公开演示。</p>
+          <div class="da-verdict da-verdict-idle" id="verdict" role="status" aria-live="polite"><span class="da-verdict-icon" aria-hidden="true">○</span><span>尚未运行验收</span></div>
+          <button id="run" class="da-button da-button-primary" type="button">运行本批次验收</button>
+        </div>
+      </section>
+
+      <section class="da-toolbar da-panel" aria-label="批次选择与操作">
+        <div class="da-toolbar-head"><div><p class="da-eyebrow">验收批次</p><h2>先选要公开的那一轮</h2></div><label class="da-select-wrap" for="batch"><span class="da-sr-only">选择验收批次</span><select id="batch" class="da-select"><option value="v054">V0.54 会话闭环</option><option value="v053">V0.53 联动路线</option><option value="v052">V0.52 状态桥接</option></select></label></div>
+        <div class="da-batch-notes" id="batch-notes"></div>
+        <div class="da-toolbar-actions"><button id="save" class="da-button da-button-secondary" type="button">保存验收记录</button><button id="reset" class="da-button da-button-ghost" type="button">重置本批次</button><span class="da-save-status" id="save-status" role="status" aria-live="polite"></span></div>
+      </section>
+
+      <section class="da-layout" aria-label="验收门槛和结果">
+        <div class="da-panel da-thresholds" id="thresholds"><div class="da-panel-heading"><div><p class="da-eyebrow">可调门槛</p><h2>决定什么算通过</h2></div><span class="da-chip">本地可回滚</span></div><p class="da-panel-intro">先设好公开标准，再逐项检查。门槛变化会在下一次运行时生效。</p>
+          <div class="da-threshold-list">
+            <label class="da-threshold"><span class="da-threshold-label"><strong>证据覆盖率</strong><small>至少要有多少路径被记录</small></span><span class="da-threshold-value"><output id="coverage-value" for="coverage">85%</output><input id="coverage" type="range" min="60" max="100" step="1" value="85"></span></label>
+            <label class="da-threshold"><span class="da-threshold-label"><strong>恢复窗口</strong><small>故障后允许的最长恢复时间</small></span><span class="da-threshold-value"><output id="recovery-value" for="recovery">30 秒</output><input id="recovery" type="range" min="10" max="60" step="1" value="30"></span></label>
+            <label class="da-threshold"><span class="da-threshold-label"><strong>公开风险</strong><small>页面上允许留下的隐私风险数量</small></span><span class="da-threshold-value"><output id="public-value" for="public-risk">0 项</output><input id="public-risk" type="range" min="0" max="3" step="1" value="0"></span></label>
+            <label class="da-threshold"><span class="da-threshold-label"><strong>移动端宽度</strong><small>最窄设备上的可用内容宽度</small></span><span class="da-threshold-value"><output id="mobile-value" for="mobile">390 px</output><input id="mobile" type="range" min="320" max="430" step="1" value="390"></span></label>
+          </div>
+          <p class="da-callout" id="threshold-callout"><span aria-hidden="true">↳</span> 调低门槛会提高通过率，也会把复查责任留给下一批次。</p>
+        </div>
+
+        <div class="da-panel da-report" aria-labelledby="report-title"><div class="da-panel-heading"><div><p class="da-eyebrow">运行摘要</p><h2 id="report-title">这次验收留下什么</h2></div><span id="report-time" class="da-muted">等待运行</span></div>
+          <div class="da-report-grid"><div class="da-metric"><span>覆盖率</span><strong id="metric-coverage">—</strong><small id="metric-coverage-note">待运行</small></div><div class="da-metric"><span>恢复窗口</span><strong id="metric-recovery">—</strong><small id="metric-recovery-note">待运行</small></div><div class="da-metric"><span>公开风险</span><strong id="metric-risk">—</strong><small id="metric-risk-note">待运行</small></div><div class="da-metric"><span>移动端</span><strong id="metric-mobile">—</strong><small id="metric-mobile-note">待运行</small></div></div>
+          <div class="da-next" id="next-plan"><span class="da-next-icon" aria-hidden="true">→</span><div><strong>下一批次计划</strong><p>运行本批次后，这里会给出最短的下一步。</p></div></div>
+        </div>
+      </section>
+
+      <section id="gates" class="da-panel da-gates" aria-labelledby="gates-title"><div class="da-panel-heading"><div><p class="da-eyebrow">五道质量门</p><h2 id="gates-title">点击一项，模拟阻断或恢复</h2></div><div class="da-gate-count"><strong id="gate-pass-count">0</strong><span>/ 5 通过</span></div></div><p class="da-panel-intro">卡片里的“模拟阻断”只改变本地验收状态，方便演练回滚建议。再次点击即可恢复。</p><div id="gate-list" class="da-gate-list" role="list"></div></section>
+
+      <section class="da-layout da-lower"><div class="da-panel da-risk-panel"><div class="da-panel-heading"><div><p class="da-eyebrow">阻断与回滚</p><h2>如果现在不能公开</h2></div></div><div id="risk-list" class="da-risk-list"><p class="da-empty">运行验收后，风险会按优先级出现在这里。</p></div><div class="da-rollback" id="rollback"><span aria-hidden="true">↩</span><div><strong>回滚建议</strong><p>运行验收后，会保留一条可执行的回滚动作。</p></div></div></div>
+        <div id="history" class="da-panel da-history-panel"><div class="da-panel-heading"><div><p class="da-eyebrow">本机记录</p><h2>最近保存的验收</h2></div><button id="clear-history" class="da-text-button" type="button">清空</button></div><ul id="history-list" class="da-history-list"><li class="da-empty">还没有保存记录。</li></ul><p class="da-history-note">记录只保存在当前浏览器的本地存储里，不会上传。</p></div>
+      </section>
+    </main>
+    <footer class="da-footer"><span>公开演示验收台 · 合成样例</span><span>给下一次公开试玩留一条可解释的路径</span></footer>
+  </div>
+</body>
+</html>

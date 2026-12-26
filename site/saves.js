@@ -80,6 +80,9 @@
     ,['releasebrief', '版本路线评审台', '进阶', 5]
     ,['authoritycompare', '权威对照台', '进阶', 5]
     ,['sessionlink', '跨作品会话联动台', '挑战', 6]
+    ,['sessionrecovery', '公开会话恢复台', '挑战', 5]
+    ,['dualtrackreplay', '双轨回放台', '挑战', 6]
+    ,['demoacceptance', '公开演示验收台', '进阶', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

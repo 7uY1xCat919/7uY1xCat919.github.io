@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101927">
+  <title>客户端服务端双轨回放 · 阿猫的工程作品</title>
+  <meta name="description" content="在同一段合成回放中切换客户端、服务器与渲染轨，观察差异、校正和最终一致性证明。">
+  <link rel="stylesheet" href="./dual-track-replay.css">
+  <script defer src="./dual-track-replay-engine.js"></script>
+</head>
+<body>
+  <div class="dtr-shell">
+    <header class="dtr-topbar">
+      <div class="dtr-brand">
+        <span class="dtr-mark" aria-hidden="true">◈</span>
+        <div>
+          <p class="dtr-eyebrow">CLIENT / SERVER / RENDER</p>
+          <h1>双轨回放</h1>
+        </div>
+      </div>
+      <a id="home" class="dtr-home" href="./index.html#v-hero">回大厅</a>
+    </header>
+
+    <section class="dtr-hero">
+      <div>
+        <p class="dtr-eyebrow">V0.54 · DUAL TRACK REPLAY</p>
+        <h2>同一场战斗，三种时间线</h2>
+        <p class="dtr-lede">客户端先预测，服务器随后确认，渲染轨把结果呈现给玩家。选择一个合成回放，切换差异筛选，暂停或单步推进，看看一次校正如何让三条轨迹重新收敛。</p>
+      </div>
+      <div class="dtr-hero-note"><b>本地合成数据</b><br>事件序列、延迟、恢复点和证明结果均由确定性引擎生成。页面不连接线上服务，也不读取私人资料。</div>
+    </section>
+
+    <section class="dtr-toolbar" aria-label="回放选择">
+      <div class="dtr-toolbar-group"><span>回放</span><button type="button" data-sample="handoff" class="is-selected">跨服交接</button><button type="button" data-sample="ambush">延迟伏击</button><button type="button" data-sample="recovery">断线恢复</button></div>
+      <div class="dtr-toolbar-group"><span>筛选</span><button type="button" data-filter="all" class="is-selected">全部事件</button><button type="button" data-filter="diff">只看差异</button><button type="button" data-filter="stable">只看稳定</button></div>
+    </section>
+    <section class="dtr-toolbar" aria-label="校正策略">
+      <div class="dtr-toolbar-group"><span>校正</span><button type="button" data-strategy="snap">立即贴合</button><button type="button" data-strategy="blend">平滑过渡</button><button type="button" data-strategy="replay" class="is-selected">重放输入</button></div>
+    </section>
+
+    <div class="dtr-actions">
+      <button id="play" class="dtr-primary" type="button">自动回放</button>
+      <button id="step" type="button">单步推进</button>
+      <button id="correct" type="button" disabled>执行校正</button>
+      <button id="restore" type="button">恢复检查点</button>
+      <button id="prove" type="button">生成一致性证明</button>
+      <button id="reset" type="button">重置</button>
+    </div>
+
+    <section class="dtr-status" aria-label="回放状态">
+      <span>阶段 <strong id="phase" data-tone="idle">待命</strong></span>
+      <span>回放 <b id="sample">跨服交接</b></span>
+      <span>帧 <b id="cursor">0 / 10</b></span>
+      <span>差异 <b id="diff-count">0</b></span>
+      <span>检查点 <b id="checkpoint">未恢复</b></span>
+      <span>证明 <b id="proof-state">待生成</b></span>
+    </section>
+
+    <main class="dtr-workspace">
+      <section class="dtr-panel dtr-stream" aria-labelledby="stream-title">
+        <div class="dtr-panel-head"><div><p class="dtr-kicker">EVENT STREAM</p><h2 id="stream-title">三轨事件序列</h2></div><span class="dtr-detail">客户端 · 服务器 · 渲染</span></div>
+        <p id="diagnosis" class="dtr-diagnosis" role="status" aria-live="polite">选择一段回放后开始观察。</p>
+        <div class="dtr-table-wrap">
+          <table aria-label="客户端服务端渲染三轨时间线">
+            <thead><tr><th>帧</th><th>输入</th><th>客户端轨</th><th>服务器轨</th><th>渲染轨</th><th>延迟</th><th>事件</th></tr></thead>
+            <tbody id="frame-table"></tbody>
+          </table>
+        </div>
+        <div class="dtr-legend"><span><i class="dtr-dot dtr-dot-client"></i>预测</span><span><i class="dtr-dot dtr-dot-server"></i>权威</span><span><i class="dtr-dot dtr-dot-render"></i>呈现</span><span><i class="dtr-dot dtr-dot-diff"></i>差异</span></div>
+        <div class="dtr-metrics"><div><b id="metric-frames">0</b><span>已处理帧</span></div><div><b id="metric-diffs">0</b><span>差异帧</span></div><div><b id="metric-corrections">0</b><span>校正次数</span></div><div><b id="metric-delta">0.00</b><span>最终偏差</span></div></div>
+      </section>
+
+      <aside class="dtr-side">
+        <section class="dtr-panel" aria-labelledby="detail-title">
+          <div class="dtr-panel-head"><div><p class="dtr-kicker">FRAME DETAIL</p><h2 id="detail-title">当前帧</h2></div><span id="detail-frame" class="dtr-detail">尚未选择</span></div>
+          <div id="frame-detail" class="dtr-frame-detail"><b>等待单步推进</b><p>时间线会记录每一次输入、权威快照和渲染结果。</p></div>
+          <div class="dtr-track-cards"><div><span>客户端</span><b id="track-client">—</b></div><div><span>服务器</span><b id="track-server">—</b></div><div><span>渲染</span><b id="track-render">—</b></div></div>
+        </section>
+        <section class="dtr-panel" aria-labelledby="timeline-title">
+          <div class="dtr-panel-head"><div><p class="dtr-kicker">REPLAY LOG</p><h2 id="timeline-title">回放日志</h2></div><span class="dtr-detail">可回看</span></div>
+          <ol id="timeline" class="dtr-timeline" aria-live="polite"></ol>
+        </section>
+        <section class="dtr-panel dtr-proof" aria-labelledby="proof-title">
+          <div class="dtr-panel-head"><div><p class="dtr-kicker">CONSISTENCY PROOF</p><h2 id="proof-title">最终一致性</h2></div><span id="proof-badge" class="dtr-badge">待验证</span></div>
+          <ul id="proof-list" class="dtr-proof-list"><li>客户端 → 服务器 <b>等待</b></li><li>服务器 → 渲染 <b>等待</b></li><li>恢复点 → 末帧 <b>等待</b></li></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="dtr-footer"><span>客户端服务端双轨回放 · V0.54</span><span>选择 → 单步 → 校正 → 恢复 → 证明</span></footer>
+  </div>
+  <script defer src="./dual-track-replay.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</body>
+</html>
+
+<script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+
