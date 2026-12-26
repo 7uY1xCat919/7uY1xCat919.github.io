@@ -74,6 +74,9 @@
     ,['capacityforecast', '容量规划台', '进阶', 5]
     ,['frameobserver', '帧观测器', '进阶', 4]
     ,['maintenancewindow', '维护窗口演练台', '挑战', 6]
+    ,['releasequality', '发布质量台', '进阶', 5]
+    ,['replayconsole', '回放观察台', '进阶', 5]
+    ,['statecontract', '共享状态契约台', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
