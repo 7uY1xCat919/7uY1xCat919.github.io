@@ -11,12 +11,16 @@
   <script defer src="./checkpoint-engine.js"></script>
   <script defer src="./checkpoint.js"></script>
   <script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-checkpoint" style="--pixel-scene-image:url('./pixels/cover-checkpoint.png')">
   <header class="checkpoint-head">
     <div class="brand"><span class="brand-glyph" aria-hidden="true">◈</span><div><p>AMAO / RECOVERY LAB</p><h1>轮次检查点</h1></div></div>
     <div class="head-meta"><span class="live-dot" aria-hidden="true"></span><span>离线演示 · 轮次 <b id="head-round">R043-12</b></span><a id="home" href="./index.html#v-hero">回大厅</a></div>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="checkpoint-app" hidden>
     <section class="hero-panel">

@@ -10,8 +10,11 @@
   <link rel="stylesheet" href="./compat-matrix.css">
   <script defer src="./compat-matrix-engine.js"></script>
   <script defer src="./compat-matrix.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-compatmatrix" style="--pixel-scene-image:url('./pixels/cover-compatmatrix.png')">
   <header class="matrix-header">
     <div class="matrix-mark" aria-hidden="true"><i></i><i></i><i></i></div>
     <div>
@@ -21,6 +24,7 @@
     </div>
     <div class="header-badge"><strong>离线演示 · 矩阵评估</strong><small>V0.47 / V0.48 / V0.49 · 不连接远端</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="app" class="matrix-main" hidden>
     <section class="panel hero-panel" aria-labelledby="hero-title">

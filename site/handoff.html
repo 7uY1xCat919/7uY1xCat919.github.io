@@ -6,10 +6,14 @@
 <meta name="description" content="在迁移、回执和旧请求之间做一次可恢复的跨服交接。">
 <link rel="stylesheet" href="../hero/tokens.css"><link rel="stylesheet" href="./handoff.css">
 <script defer src="./handoff-engine.js"></script><script defer src="./handoff.js"></script><script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-handoff" style="--pixel-scene-image:url('./pixels/cover-handoff.png')">
 <div class="shell" id="app" hidden>
   <header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">⇆</span><div><p class="eyebrow">SERVER / HANDOFF CONTROL</p><h1>跨服交接台</h1></div></div><a class="home" id="home" href="./index.html#v-hero">回大厅</a></header>
+<div class="pixel-scene" aria-hidden="true"></div>
   <section class="hero"><div><p class="kicker">TRANSFER CHECKPOINT / V0.44</p><h2>把一次迁移交给<br>可以恢复的检查点</h2><p class="lede">排好停写、运送、核对、切换和上线。遇到丢回执、迟到请求或二区停机时，决定哪一个结果可以继续，哪一个必须被拒绝。</p></div><div class="scenario-box"><label for="scenario">选择交接场景</label><select id="scenario"><option value="duplicate">回执丢失</option><option value="clean">正常交接</option><option value="stale">旧请求迟到</option><option value="outage">二区交接后停机</option></select><p id="scenario-detail"></p></div></section>
   <section class="statusbar" aria-label="交接摘要"><div class="stat"><span>当前阶段</span><strong id="phase" data-phase="ready">待命</strong></div><div class="stat"><span>交接状态</span><strong id="status">待命</strong></div><div class="stat"><span>最终归属</span><strong id="owner">一区</strong></div><div class="stat"><span>写入代次</span><strong id="epoch">v7</strong></div><div class="stat"><span>检查点</span><strong id="checkpoint">0 / 5</strong></div></section>
   <main class="layout"><section class="panel" aria-labelledby="plan-title"><div class="panel-head"><div><p class="kicker">01 / HANDOFF PLAN</p><h3 id="plan-title">交接指令</h3></div><span class="panel-note">先排顺序，再逐步执行</span></div><div id="commands" class="commands" role="list" aria-label="交接指令顺序"></div><div class="controlbar"><button id="run" class="primary" type="button">执行下一步</button><button id="step" type="button">单步检查</button><button id="reset" class="secondary" type="button">重置本场景</button></div><div class="hint-row"><button id="hint" type="button">查看提示</button><p id="hint-text" hidden>停写是恢复点的起点。遇到没有回执时，先沿用原单号查询，再决定是否继续。</p></div><section id="decision" class="decision" hidden aria-live="polite"><h4 id="decision-title"></h4><p id="decision-detail"></p><div id="decision-options" class="decision-options"></div></section></section>

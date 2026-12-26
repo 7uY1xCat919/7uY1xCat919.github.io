@@ -12,8 +12,11 @@
   <script defer src="./bus.js"></script>
   <script defer src="./saves.js"></script>
   <script defer src="./return-path.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-bus" style="--pixel-scene-image:url('./pixels/cover-bus.png')">
   <header class="topbar">
     <div class="brand-lockup">
       <span class="brand-mark" aria-hidden="true">⇄</span>
@@ -28,6 +31,7 @@
       <a href="./index.html#v-hero" id="home">回大厅</a>
     </div>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="console" class="console" hidden>
     <section class="intro" aria-labelledby="intro-title">

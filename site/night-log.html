@@ -10,13 +10,17 @@
   <link rel="stylesheet" href="./night-log.css">
   <script defer src="./night-log-engine.js"></script>
   <script defer src="./night-log.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-nightlog" style="--pixel-scene-image:url('./pixels/cover-nightfinale.png')">
   <header class="log-head">
     <a class="back" href="./town.html">← 回小镇</a>
     <div class="head-title"><p class="eyebrow">AMAO TOWN · NIGHT ROUTE</p><h1>夜航日志亭</h1></div>
     <div class="head-state"><span class="moon-dot" aria-hidden="true"></span><b id="head-state">航行记录</b><small id="head-revision">local record</small></div>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="log" hidden>
     <section class="intro panel" aria-labelledby="intro-title">

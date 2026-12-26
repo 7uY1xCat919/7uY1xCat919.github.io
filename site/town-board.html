@@ -10,13 +10,17 @@
   <link rel="stylesheet" href="./town-board.css">
   <script defer src="./town-board-engine.js"></script>
   <script defer src="./town-board.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-townboard" style="--pixel-scene-image:url('./pixels/cover-incident.png')">
   <header class="board-header">
     <a class="brand" href="./town.html">← 回小镇</a>
     <div class="heading"><p class="eyebrow">AMAO TOWN · ROUND BOARD</p><h1>轮次公告亭</h1></div>
     <div class="header-state"><span class="state-dot" aria-hidden="true"></span><strong id="header-phase">观察中</strong><small id="header-revision">revision 04</small></div>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="board" hidden>
     <section class="board-hero panel" aria-labelledby="board-title">

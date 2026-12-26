@@ -1,6 +1,10 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b171d"><title>跨设备回放台 · 阿猫的工程作品</title><meta name="description" content="把同一段夜航输入放到键盘、触屏和不同延迟下重放，比较帧序列、回滚和收敛。"><link rel="stylesheet" href="./device-replay.css"><script src="./device-replay-engine.js"></script></head>
-<body><div class="shell"><header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">↺</span><div><p class="eyebrow">CLIENT / DEVICE REPLAY</p><h1>跨设备回放台</h1></div></div><a class="home" id="home" href="./index.html#v-hero">回大厅</a></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b171d"><title>跨设备回放台 · 阿猫的工程作品</title><meta name="description" content="把同一段夜航输入放到键盘、触屏和不同延迟下重放，比较帧序列、回滚和收敛。"><link rel="stylesheet" href="./device-replay.css"><script src="./device-replay-engine.js"></script>  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
+</head>
+<body class="pixel-batch pixel-loop pixel-devicereplay" style="--pixel-scene-image:url('./pixels/cover-devicereplay.png')"><div class="shell"><header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">↺</span><div><p class="eyebrow">CLIENT / DEVICE REPLAY</p><h1>跨设备回放台</h1></div></div><a class="home" id="home" href="./index.html#v-hero">回大厅</a></header>
+<div class="pixel-scene" aria-hidden="true"></div>
 <section class="hero"><div><p class="eyebrow">KEYBOARD / TOUCH / LATENCY</p><h2>同一段输入，换设备后还会一样吗？</h2><p class="lede">选择键盘或触屏，再切换延迟档位。逐帧重放同一段夜航指令，观察输入序列、本地预测、服务器位置和回滚后的最终收敛。</p></div><div class="hero-note"><b>本地模拟</b><br>回放数据由页面内的确定性引擎生成，不连接线上服务，也不写入存档。</div></section>
 <section class="switches" aria-label="设备和延迟选择"><span>输入设备</span><button data-device="keyboard" aria-pressed="true" class="selected">键盘</button><button data-device="touch" aria-pressed="false">触屏</button><span>延迟</span><button data-latency="low" aria-pressed="false">低 · 40ms</button><button data-latency="medium" aria-pressed="true" class="selected">中 · 120ms</button><button data-latency="high" aria-pressed="false">高 · 260ms</button></section>
 <div class="actions" role="group" aria-label="回放操作"><button id="start-replay" class="primary" type="button">开始回放</button><button id="step-replay" type="button" disabled>下一帧</button><button id="reset-replay" type="button">重置</button></div>

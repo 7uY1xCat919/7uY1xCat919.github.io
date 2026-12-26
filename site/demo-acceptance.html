@@ -9,14 +9,18 @@
   <link rel="stylesheet" href="demo-acceptance.css">
   <script defer src="./demo-acceptance-engine.js"></script>
   <script defer src="./demo-acceptance.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-demoacceptance" style="--pixel-scene-image:url('./pixels/cover-statecontract.png')">
   <a class="da-skip" href="#main">跳到验收内容</a>
   <div class="da-shell">
     <header class="da-header">
       <a id="home" class="da-brand" href="./index.html#v-hero" aria-label="回到阿猫个人站首页">回大厅</a>
       <nav class="da-nav" aria-label="本页导航"><a href="#gates">验收门槛</a><a href="#history">历史记录</a><a href="./index.html#v-lab">回到小镇</a></nav>
     </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
     <main id="main" class="da-main" hidden>
       <section class="da-hero" aria-labelledby="page-title">

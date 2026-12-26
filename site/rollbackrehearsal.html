@@ -9,8 +9,11 @@
   <link rel="stylesheet" href="./rollback-rehearsal.css">
   <script defer src="./rollback-rehearsal-engine.js"></script>
   <script defer src="./rollback-rehearsal.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-rollbackrehearsal" style="--pixel-scene-image:url('./pixels/cover-rollbackrehearsal.png')">
   <div class="rr-shell">
     <header class="rr-header">
       <div>
@@ -20,6 +23,7 @@
       </div>
       <a id="home" class="rr-home" href="./index.html#v-hero">回大厅</a>
     </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
     <main id="app" class="rr-app" hidden>
       <section class="rr-brief">

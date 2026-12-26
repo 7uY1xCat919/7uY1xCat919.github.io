@@ -10,13 +10,17 @@
   <link rel="stylesheet" href="./input-timeline.css">
   <script defer src="./input-timeline-engine.js"></script>
   <script defer src="./input-timeline.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-inputtimeline" style="--pixel-scene-image:url('./pixels/cover-inputtimeline.png')">
   <div class="it-shell">
     <header class="it-head">
       <div><p class="it-kicker">CLIENT / INPUT TIMELINE</p><h1>输入时间轴实验台</h1><p class="it-lede">把一次操作从输入接收送到预测、权威和渲染。切换输入来源，找出晚到、丢失与重复，再用检查点把动作重新接回。</p></div>
       <div class="it-head-card"><b>四轨观察</b><small>本地合成数据 · 无生产连接</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
     </header>
+<div class="pixel-scene" aria-hidden="true"></div>
     <div id="loading" class="it-loading">正在打开输入时间轴实验台…</div>
     <main id="app" hidden>
       <section class="it-summary"><div><span>PHASE</span><strong id="phase">观察中</strong></div><div><span>INPUT</span><strong id="sample-input">—</strong></div><div><span>FRAME</span><strong id="cursor">—</strong></div><div><span>DIFF FRAMES</span><strong id="diff-count">—</strong></div><div><span>STRATEGY</span><strong id="strategy-name">—</strong></div></section>

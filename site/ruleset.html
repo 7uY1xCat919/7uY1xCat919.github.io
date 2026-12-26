@@ -10,13 +10,17 @@
   <script defer src="./ruleset-engine.js"></script>
   <script defer src="./ruleset.js"></script>
   <script defer src="./saves.js"></script><script defer src="./return-path.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-ruleset" style="--pixel-scene-image:url('./pixels/cover-statecontract.png')">
   <div class="shell">
     <header class="masthead">
       <div class="brand"><a id="home" href="./index.html#v-hero">回大厅</a><p class="eyebrow">DESIGN / RULESET LAB</p><h1>规则集发布台</h1><p class="lede">同一批样本，换一套规则。看奖励、成功率和风险怎样一起移动，再决定要不要锁定版本。</p></div>
       <div class="status"><span class="status-dot"></span><b>本地模拟</b><small>规则引擎 v0.1</small></div>
     </header>
+<div class="pixel-scene" aria-hidden="true"></div>
     <main id="app" hidden>
       <section class="intro"><div><p class="kicker">01 / RULESET DIFF</p><h2>先比较，再跑样本</h2><p>每次运行都使用相同种子，让差异来自规则本身。锁定后可以回滚到上一份稳定版本。</p></div><div class="seed-box"><label for="seed">样本种子</label><input id="seed" type="number" min="1" max="999" value="37"><label for="rounds">轮数</label><input id="rounds" type="number" min="4" max="12" value="8"></div></section>
       <section class="rules-grid" aria-label="规则集选择">

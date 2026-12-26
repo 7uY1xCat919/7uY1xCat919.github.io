@@ -10,8 +10,11 @@
   <link rel="stylesheet" href="./progress-migration.css">
   <script defer src="./progress-migration-engine.js"></script>
   <script defer src="./progress-migration.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-progressmigration" style="--pixel-scene-image:url('./pixels/cover-statecontract.png')">
   <header class="migration-header">
     <div class="migration-mark" aria-hidden="true"><i></i><i></i><i></i></div>
     <div>
@@ -21,6 +24,7 @@
     </div>
     <div class="header-badge"><strong>离线演示 · 内存状态</strong><small>V0.46 → V0.47 · 不读写存档</small><a href="./index.html#v-hero">回大厅</a></div>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="app" class="migration-main" hidden>
     <section class="panel hero-panel" aria-labelledby="hero-title">

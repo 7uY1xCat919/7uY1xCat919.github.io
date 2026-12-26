@@ -7,8 +7,11 @@
   <title>同步回放桥 · 阿猫个人站</title>
   <meta name="description" content="一个可操作的客户端同步回放，观察 bus 事件、预测、回滚、资源失败与最终收敛。">
   <link rel="stylesheet" href="./bridge.css">
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-bridge" style="--pixel-scene-image:url('./pixels/cover-bridge.png')">
   <div class="bridge-shell">
     <a class="back" id="home" href="./index.html#v-hero">回大厅</a>
 
@@ -18,6 +21,7 @@
       <p class="lede">一个 bus 事件从进入客户端到最终收敛，要经过预测、权威校正和资源恢复。按步骤走一遍，看看失败点如何被保留下来。</p>
       <p class="simulation-note" role="note"><span aria-hidden="true">◆</span><span><strong>本地模拟</strong> 事件、延迟和资源响应都由页面内的确定性引擎生成，不连接线上服务，也不代表真实线上数据。</span></p>
     </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
     <main class="layout">
       <section class="panel" aria-labelledby="run-title">

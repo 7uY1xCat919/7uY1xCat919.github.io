@@ -8,8 +8,11 @@
   <meta name="description" content="在同一段合成回放中切换客户端、服务器与渲染轨，观察差异、校正和最终一致性证明。">
   <link rel="stylesheet" href="./dual-track-replay.css">
   <script defer src="./dual-track-replay-engine.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-dualtrackreplay" style="--pixel-scene-image:url('./pixels/cover-dualtrackreplay.png')">
   <div class="dtr-shell">
     <header class="dtr-topbar">
       <div class="dtr-brand">
@@ -21,6 +24,7 @@
       </div>
       <a id="home" class="dtr-home" href="./index.html#v-hero">回大厅</a>
     </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
     <section class="dtr-hero">
       <div>

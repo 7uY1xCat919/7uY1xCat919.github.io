@@ -15,8 +15,11 @@
   <script defer src="./saves.js"></script>
   <script defer src="./return-path.js"></script>
   <script defer src="./game-ui.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body data-goal="天亮前让积压低于安全线" data-start="先把 worker 调到 3，再执行第一拍" data-win="积压在安全线内且死信不超额">
+<body class="pixel-batch pixel-loop pixel-queue" data-goal="天亮前让积压低于安全线" data-start="先把 worker 调到 3，再执行第一拍" data-win="积压在安全线内且死信不超额" style="--pixel-scene-image:url('./pixels/cover-queue.png')">
 <header>
   <h1><img src="./pixels/paw.png" width="29" height="28" alt="">消息队列守夜</h1>
   <nav aria-label="值班台">
@@ -25,6 +28,7 @@
     <a id="home" href="./index.html#v-hero">回大厅</a>
   </nav>
 </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 <main hidden>
   <section id="watch" aria-label="队列监控">
     <div id="sky" aria-hidden="true">

@@ -12,8 +12,11 @@
   <script defer src="./dispatch.js"></script>
   <script defer src="./saves.js"></script>
   <script defer src="./return-path.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-dispatch" style="--pixel-scene-image:url('./pixels/cover-dispatch.png')">
   <header class="dispatch-header">
     <div class="header-mark" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="header-copy">
@@ -28,6 +31,7 @@
     </div>
     <a class="dispatch-home" id="home" href="./index.html#v-hero">回大厅</a>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 
   <main id="dispatchApp" class="dispatch-shell">
     <section class="overview panel" aria-labelledby="overview-title">

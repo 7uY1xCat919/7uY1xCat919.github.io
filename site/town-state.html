@@ -10,12 +10,16 @@
   <link rel="stylesheet" href="./town-state.css">
   <script defer src="./town-state-engine.js"></script>
   <script defer src="./town-state.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body>
+<body class="pixel-batch pixel-loop pixel-townstate" style="--pixel-scene-image:url('./pixels/cover-statebridge.png')">
   <header class="state-header">
     <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><p class="eyebrow">AMAO TOWN / ROUND STATE</p><h1>小镇轮次状态</h1></div></div>
     <a id="home" href="./index.html#v-hero">回大厅</a>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
   <main id="townStateApp" hidden>
     <section class="intro" aria-labelledby="page-title">
       <div><p class="eyebrow">TOWN STATE BOARD</p><h2 id="page-title">让小镇记住发生过什么</h2><p>轮次会推进，站点会解锁。故障发生时，所有变化都从最近检查点重新开始。</p></div>

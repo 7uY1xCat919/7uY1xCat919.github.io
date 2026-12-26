@@ -15,8 +15,11 @@
   <script defer src="./saves.js"></script>
   <script defer src="./return-path.js"></script>
   <script defer src="./game-ui.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body data-goal="让一队冒险者在期限前点亮古塔" data-start="先把营火拖进主线" data-win="两条车道衔接无冲突并在第十天前完成">
+<body class="pixel-batch pixel-loop pixel-quest" data-goal="让一队冒险者在期限前点亮古塔" data-start="先把营火拖进主线" data-win="两条车道衔接无冲突并在第十天前完成" style="--pixel-scene-image:url('./pixels/cover-statecontract.png')">
   <header class="game-bar">
     <h1><img src="./pixels/paw.png" width="28" height="27" alt="">任务链编排局</h1>
     <nav aria-label="编排局导航">
@@ -25,6 +28,7 @@
       <a id="home" href="./index.html#v-hero">回大厅</a>
     </nav>
   </header>
+<div class="pixel-scene" aria-hidden="true"></div>
   <p id="loading">正在整理远征任务。请启用 JavaScript 后游玩。</p>
   <main hidden>
     <section class="brief" aria-label="目标与规则">

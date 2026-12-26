@@ -15,12 +15,16 @@
   <script defer src="./saves.js"></script>
   <script defer src="./return-path.js"></script>
   <script defer src="./game-ui.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body data-goal="让玩家在中段继续留下来" data-start="选择一套方案，先看三段预算再调一格" data-win="整体分数达到 78 且中段落差不超过 18">
+<body class="pixel-batch pixel-loop pixel-pacing" data-goal="让玩家在中段继续留下来" data-start="选择一套方案，先看三段预算再调一格" data-win="整体分数达到 78 且中段落差不超过 18" style="--pixel-scene-image:url('./pixels/cover-statecontract.png')">
  <header class="site-header">
   <a class="brand" href="./index.html#v-hero">阿猫的游戏策划实验室</a>
   <nav aria-label="作品导航"><a id="home" href="./index.html#v-hero">回大厅</a><a href="./case-03.html">案例</a></nav>
  </header>
+<div class="pixel-scene" aria-hidden="true"></div>
  <main>
   <section class="intro" aria-labelledby="page-title">
    <p class="eyebrow">PLAY PACING · 02</p>

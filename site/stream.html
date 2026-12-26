@@ -15,12 +15,16 @@
   <script defer src="./saves.js"></script>
   <script defer src="./return-path.js"></script>
   <script defer src="./game-ui.js"></script>
+  <link rel="stylesheet" href="./pixel-batch.css">
+  <link rel="stylesheet" href="./pixel-game-loop.css">
+  <script defer src="./pixel-game-loop.js"></script>
 </head>
-<body data-goal="让三张场景连续抵达，卡顿不超过 1 次" data-start="先把带宽、预取距离和缓存容量调到合适的组合" data-win="完成三张场景且卡顿次数不超过 1">
+<body class="pixel-batch pixel-loop pixel-stream" data-goal="让三张场景连续抵达，卡顿不超过 1 次" data-start="先把带宽、预取距离和缓存容量调到合适的组合" data-win="完成三张场景且卡顿次数不超过 1" style="--pixel-scene-image:url('./pixels/cover-stream.png')">
 <header class="topbar">
   <a class="brand" href="./index.html#v-hero" aria-label="回到阿猫个人站首页"><span class="brand-mark" aria-hidden="true"></span><span>阿猫 / CLIENT LAB</span></a>
   <nav aria-label="作品导航"><button id="help" type="button">玩法</button><a id="home" href="./index.html#v-hero">回大厅</a></nav>
 </header>
+<div class="pixel-scene" aria-hidden="true"></div>
 <main>
   <section class="intro" aria-labelledby="page-title">
     <div class="kicker">INTERACTIVE CASE · STREAMING</div>
