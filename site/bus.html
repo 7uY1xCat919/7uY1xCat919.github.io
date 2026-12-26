@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08131f">
+  <title>跨系统事件总线 · 阿猫的工程实验</title>
+  <meta name="description" content="把服务端、客户端与策划结果放在同一条可回放、可恢复的事件流里。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./bus.css">
+  <script defer src="./bus-engine.js"></script>
+  <script defer src="./bus.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true">⇄</span>
+      <div>
+        <p class="eyebrow">AMAO / SYSTEMS LAB</p>
+        <h1>跨系统事件总线</h1>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>离线演示 · 游标 <b id="header-cursor">1050</b></span>
+      <a href="./index.html#v-hero" id="home">回大厅</a>
+    </div>
+  </header>
+
+  <main id="console" class="console" hidden>
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">CROSS-SYSTEM EVENT STREAM</p>
+        <h2 id="intro-title">让结果沿着同一条链路被看见</h2>
+        <p class="intro-copy">服务端发布事实，客户端确认影响，策划保留意图。每一条事件都能回到序号、目标和最后一次处理。</p>
+      </div>
+      <button id="replay-all" class="button button-accent" type="button">回放未闭合事件</button>
+    </section>
+
+    <section class="summary-grid" aria-label="总线状态摘要">
+      <article class="summary-card summary-card--cursor"><span>当前游标</span><strong id="summary-cursor">1050</strong><small>最后观察到的序号</small></article>
+      <article class="summary-card"><span>事件总数</span><strong id="summary-total">0</strong><small>服务端 · 客户端 · 策划</small></article>
+      <article class="summary-card summary-card--open"><span>待处理</span><strong id="summary-open">0</strong><small id="summary-open-detail">含重试和失败</small></article>
+      <article class="summary-card summary-card--latency"><span>平均延迟</span><strong id="summary-latency">0<span>ms</span></strong><small>已记录端到端样本</small></article>
+    </section>
+
+    <section class="workspace" aria-label="事件流控制台">
+      <div class="stream-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">LIVE STREAM</p><h3>事件流</h3></div>
+          <span class="stream-count" id="stream-count">0 条</span>
+        </div>
+        <div class="toolbar" role="group" aria-label="筛选事件">
+          <label class="search-field"><span class="sr-only">搜索事件</span><input id="search" type="search" placeholder="搜序号、类型或目标" autocomplete="off"></label>
+          <div class="filter-pills" role="group" aria-label="按来源筛选">
+            <button type="button" class="filter-pill is-active" data-source="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter-pill" data-source="server" aria-pressed="false">服务端</button>
+            <button type="button" class="filter-pill" data-source="client" aria-pressed="false">客户端</button>
+            <button type="button" class="filter-pill" data-source="design" aria-pressed="false">策划</button>
+          </div>
+        </div>
+        <div id="event-list" class="event-list" role="list" aria-label="跨系统事件"></div>
+        <p id="empty-state" class="empty-state" hidden>没有符合条件的事件。换一个来源或清空搜索词。</p>
+      </div>
+
+      <aside class="inspector" aria-labelledby="inspector-title">
+        <div class="panel-heading panel-heading--inspector"><div><p class="eyebrow">INSPECTOR</p><h3 id="inspector-title">事件详情</h3></div><span id="inspector-source" class="source-badge">—</span></div>
+        <div id="inspector-empty" class="inspector-empty">从左侧事件流选择一条事件，查看它影响了谁，以及如何继续处理。</div>
+        <div id="inspector-content" hidden>
+          <div class="detail-head"><span id="detail-seq" class="detail-seq">#0000</span><span id="detail-state" class="state-badge">—</span></div>
+          <h4 id="detail-title">—</h4>
+          <p id="detail-type" class="detail-type">—</p>
+          <p id="detail-summary" class="detail-summary">—</p>
+          <dl class="detail-facts">
+            <div><dt>来源</dt><dd id="detail-source">—</dd></div>
+            <div><dt>影响目标</dt><dd id="detail-target">—</dd></div>
+            <div><dt>处理尝试</dt><dd id="detail-attempts">—</dd></div>
+            <div><dt>延迟样本</dt><dd id="detail-latency">—</dd></div>
+          </dl>
+          <div class="payload-block"><div class="payload-heading"><span>事件载荷</span><span id="detail-action-note">原始记录</span></div><pre id="detail-payload">{}</pre></div>
+          <div class="action-row" role="group" aria-label="事件操作">
+            <button id="action-retry" class="button" type="button">重试</button>
+            <button id="action-replay" class="button" type="button">回放</button>
+            <button id="action-recover" class="button button-accent" type="button">恢复</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="legend" aria-label="状态说明">
+      <span><i class="legend-swatch legend-swatch--delivered"></i>已送达</span>
+      <span><i class="legend-swatch legend-swatch--retrying"></i>重试中</span>
+      <span><i class="legend-swatch legend-swatch--recovered"></i>已恢复</span>
+      <span><i class="legend-swatch legend-swatch--failed"></i>失败</span>
+      <span class="legend-note">操作只改变本地演示状态，不发送网络请求</span>
+    </section>
+  </main>
+
+  <div class="loading" id="loading" role="status">正在装载事件流…</div>
+  <noscript><p class="noscript">请启用 JavaScript 查看事件总线演示。</p></noscript>
+</body>
+</html>

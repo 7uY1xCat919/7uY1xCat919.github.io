@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081115">
+  <title>同步回放桥 · 阿猫个人站</title>
+  <meta name="description" content="一个可操作的客户端同步回放，观察 bus 事件、预测、回滚、资源失败与最终收敛。">
+  <link rel="stylesheet" href="./bridge.css">
+</head>
+<body>
+  <div class="bridge-shell">
+    <a class="back" id="home" href="./index.html#v-hero">回大厅</a>
+
+    <header class="hero">
+      <p class="eyebrow">CLIENT / SYNC REPLAY</p>
+      <h1>同步回放桥</h1>
+      <p class="lede">一个 bus 事件从进入客户端到最终收敛，要经过预测、权威校正和资源恢复。按步骤走一遍，看看失败点如何被保留下来。</p>
+      <p class="simulation-note" role="note"><span aria-hidden="true">◆</span><span><strong>本地模拟</strong> 事件、延迟和资源响应都由页面内的确定性引擎生成，不连接线上服务，也不代表真实线上数据。</span></p>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="run-title">
+        <h2 id="run-title">动手试一次 <small>建议顺序：开始回放 → 下一步 → 失败后重试 → 下一步</small></h2>
+        <ol class="steps" id="step-map" aria-label="回放步骤">
+          <li data-step="01" data-phase="predicted">bus 进入<br>客户端先显示</li>
+          <li data-step="02" data-phase="rollback">权威校正<br>撤回预测</li>
+          <li data-step="03" data-phase="loading">资源加载<br>请求图标</li>
+          <li data-step="04" data-phase="converged">提交收敛<br>状态一致</li>
+        </ol>
+
+        <div class="controls" aria-label="回放控制">
+          <button class="button-primary" id="start-replay" type="button">开始回放</button>
+          <button id="advance-replay" type="button" disabled>下一步</button>
+          <button id="auto-replay" type="button" disabled>自动播放</button>
+          <button id="retry-resource" type="button" disabled>重试资源</button>
+          <button class="button-quiet" id="reset-replay" type="button">重置</button>
+        </div>
+        <label class="failure-switch"><input id="fail-first" type="checkbox" checked> 让资源第一次请求失败，观察可恢复的失败点</label>
+        <p class="hint">自动播放会在失败点停下，重试后再继续。键盘用户可用 Tab 聚焦每个操作。</p>
+        <p class="live-status" id="live-status" role="status" aria-live="polite">等待 bus 事件进入。</p>
+
+        <div class="state-grid" aria-label="当前状态">
+          <article class="state-card" id="client-card" data-tone="neutral">
+            <h3>客户端 <span id="client-marker">已确认</span></h3>
+            <p>revision <strong id="client-revision">12</strong></p>
+            <p>积分 <strong id="client-score">0</strong></p>
+            <p class="dim">背包 <span id="client-inventory">空</span></p>
+          </article>
+          <article class="state-card" id="server-card" data-tone="neutral">
+            <h3>权威快照 <span>server</span></h3>
+            <p>revision <strong id="server-revision">14</strong></p>
+            <p>积分 <strong id="server-score">0</strong></p>
+            <p class="dim">背包 <span id="server-inventory">空</span></p>
+          </article>
+          <article class="state-card" id="resource-card" data-tone="neutral">
+            <h3>资源桥 <span id="resource-status">missing</span></h3>
+            <p>键 <strong id="resource-key">icon-star-sand</strong></p>
+            <p>尝试次数 <strong id="resource-attempts">0</strong></p>
+            <p class="dim">失败点可重试，不会丢掉权威快照。</p>
+          </article>
+          <article class="state-card" id="event-card" data-tone="neutral">
+            <h3>bus 事件 <span id="event-status">queued</span></h3>
+            <p><strong id="event-label">领取「星砂」奖励</strong></p>
+            <p class="dim">id <span id="event-id">bus-042</span></p>
+            <p class="dim">状态 <span id="phase-badge" class="phase-badge" data-phase="idle">等待</span></p>
+          </article>
+        </div>
+
+        <div class="metric-row" aria-label="回放计数">
+          <div class="metric"><b id="metric-predictions">0</b><span>预测次数</span></div>
+          <div class="metric"><b id="metric-rollbacks">0</b><span>回滚次数</span></div>
+          <div class="metric"><b id="metric-retries">0</b><span>资源重试</span></div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">状态时间线 <small>每一格都是引擎留下的可复核记录</small></h2>
+        <ol class="timeline" id="bridge-timeline" aria-live="polite" aria-label="状态时间线">
+          <li data-tone="neutral"><span class="dot" aria-hidden="true"></span><time>0 ms</time><article><strong>桥接器已待命</strong><p>等待 bus 事件进入。</p></article></li>
+        </ol>
+        <details class="explanation" id="how-it-works">
+          <summary>为什么要先预测再回滚？</summary>
+          <p>客户端先把输入变成可见反馈，玩家不会因为网络往返而停住。权威快照到达后，版本不一致就撤回本地预测，再加载缺失资源，最后把可见状态提交为同一份快照。</p>
+          <p>这里的 <code>asset.timeout</code> 是故意注入的失败。重试只会重新请求资源，不会重新发放奖励。</p>
+        </details>
+      </aside>
+    </main>
+
+    <p class="footer-note">独立客户端演示 · 可离线打开 · 无外部字体、网络请求或持久化存档</p>
+  </div>
+
+  <script src="./bridge-engine.js"></script>
+  <script src="./bridge.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</body>
+</html>

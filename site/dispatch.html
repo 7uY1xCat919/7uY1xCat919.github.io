@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1317">
+  <title>小镇调度台 · V0.42 工作流原型</title>
+  <meta name="description" content="把六个 V0.42 候选作品放进一条离线事件工作流，观察服务端、客户端和策划之间的影响链与恢复点。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./dispatch.css">
+  <script defer src="./dispatch-engine.js"></script>
+  <script defer src="./dispatch.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</head>
+<body>
+  <header class="dispatch-header">
+    <div class="header-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="header-copy">
+      <p class="eyebrow">TOWN DISPATCH · V0.42</p>
+      <h1>小镇调度台</h1>
+      <p class="lede">六个候选作品沿着同一条事件工作流抵达小镇。选一张卡，看看规则怎样传到服务端、客户端和策划。</p>
+    </div>
+    <div class="header-status" aria-label="演示状态">
+      <span class="status-dot" aria-hidden="true"></span>
+      <strong>离线演示</strong>
+      <small>事件总线 · 预览</small>
+    </div>
+    <a class="dispatch-home" id="home" href="./index.html#v-hero">回大厅</a>
+  </header>
+
+  <main id="dispatchApp" class="dispatch-shell">
+    <section class="overview panel" aria-labelledby="overview-title">
+      <div class="panel-head">
+        <div>
+          <p class="kicker">工作流总览</p>
+          <h2 id="overview-title">六作 · 一条可恢复的链</h2>
+        </div>
+        <div class="round-readout" aria-label="当前轮次摘要">
+          <span>ROUND</span><b>V042–07</b><small>revision 03</small>
+        </div>
+      </div>
+      <div class="overview-strip" role="list" aria-label="工作流指标">
+        <div role="listitem"><b>06</b><span>候选作品</span></div>
+        <div role="listitem"><b>03</b><span>职责泳道</span></div>
+        <div role="listitem"><b>06</b><span>事件节点</span></div>
+        <div role="listitem"><b id="confirmedCount">05</b><span>已确认序号</span></div>
+      </div>
+    </section>
+
+    <section class="works panel" aria-labelledby="works-title">
+      <div class="panel-head compact">
+        <div>
+          <p class="kicker">01 · 选择焦点</p>
+          <h2 id="works-title">V0.42 作品工作流</h2>
+        </div>
+        <p class="panel-hint">点击卡片，或用 Tab、Enter、空格选择。</p>
+      </div>
+      <div id="workGrid" class="work-grid" role="list" aria-label="六个候选作品">
+        <button class="work-card is-selected" type="button" data-work="circuit" aria-pressed="true">
+          <span class="work-index">01</span><span class="work-lane">服务端</span><strong>熔断值班台</strong><small>在请求潮里保护关键路径 · 工作流起点</small>
+        </button>
+        <button class="work-card" type="button" data-work="queue" aria-pressed="false">
+          <span class="work-index">02</span><span class="work-lane">服务端</span><strong>消息队列守夜</strong><small>让入场、重试和死信有序流动 · 接在 circuit 之后</small>
+        </button>
+        <button class="work-card" type="button" data-work="predict" aria-pressed="false">
+          <span class="work-index">03</span><span class="work-lane">客户端</span><strong>输入预测工坊</strong><small>让预演和权威状态对齐 · 接在 queue 之后</small>
+        </button>
+        <button class="work-card" type="button" data-work="stream" aria-pressed="false">
+          <span class="work-index">04</span><span class="work-lane">客户端</span><strong>场景流式加载站</strong><small>在事件缺口出现时保留连续体验 · 接在 predict 之后</small>
+        </button>
+        <button class="work-card" type="button" data-work="quest" aria-pressed="false">
+          <span class="work-index">05</span><span class="work-lane">策划</span><strong>任务链编排局</strong><small>把前置、验收和奖励排成一条链 · 接在 stream 之后</small>
+        </button>
+        <button class="work-card" type="button" data-work="pacing" aria-pressed="false">
+          <span class="work-index">06</span><span class="work-lane">策划</span><strong>节奏预算工坊</strong><small>让服务端节拍和玩法窗口对齐 · 接在 quest、stream 之后</small>
+        </button>
+      </div>
+      <div class="selection-note" id="selectionNote" role="status" aria-live="polite">先选一项作品，或从事件卡开始观察影响链。</div>
+    </section>
+
+    <section class="lanes" aria-labelledby="lanes-title">
+      <div class="section-lead">
+        <p class="kicker">02 · 三条职责泳道</p>
+        <h2 id="lanes-title">同一事件，三种责任</h2>
+      </div>
+      <div id="laneGrid" class="lane-grid">
+        <article class="lane lane-server" data-lane="server">
+          <div class="lane-head"><div><span class="lane-chip">SERVER</span><h3>服务端</h3></div><span class="lane-state">权威状态</span></div>
+          <p>接收入场和命令，维护顺序、幂等与结算。</p>
+          <ol class="lane-steps"><li>清单校验</li><li>轮次快照</li><li>命令账本</li><li>事件广播</li><li>结算回执</li></ol>
+        </article>
+        <article class="lane lane-client" data-lane="client">
+          <div class="lane-head"><div><span class="lane-chip">CLIENT</span><h3>客户端</h3></div><span class="lane-state">体验状态</span></div>
+          <p>采集输入，展示预演，接收确认并保留检查点。</p>
+          <ol class="lane-steps"><li>进入分区</li><li>输入预演</li><li>顺序对齐</li><li>检查点</li><li>可见摘要</li></ol>
+        </article>
+        <article class="lane lane-planner" data-lane="planner">
+          <div class="lane-head"><div><span class="lane-chip">PLANNER</span><h3>策划</h3></div><span class="lane-state">规则状态</span></div>
+          <p>维护目标、依赖、验收门槛和可回滚清单。</p>
+          <ol class="lane-steps"><li>目标清单</li><li>依赖图</li><li>验收门槛</li><li>回滚标记</li><li>复盘摘要</li></ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="event-section panel" aria-labelledby="events-title">
+      <div class="panel-head compact event-head">
+        <div>
+          <p class="kicker">03 · 未来事件总线预览</p>
+          <h2 id="events-title">沿序号追踪影响</h2>
+        </div>
+        <div class="event-actions">
+          <div class="filter-group" role="group" aria-label="事件筛选">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter" data-filter="attention" aria-pressed="false">需关注</button>
+            <button type="button" class="filter" data-filter="confirmed" aria-pressed="false">已确认</button>
+          </div>
+          <button type="button" class="advance" id="advanceEvent">下一事件 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="event-layout">
+        <div id="eventCards" class="event-cards" aria-live="polite">
+          <button class="event-card is-selected" type="button" data-event="round-created" aria-pressed="true">
+            <span class="event-seq">01</span><span class="event-type">round.created</span><strong>轮次清单已生成</strong><small>六作清单带着版本指纹进入校验。</small>
+          </button>
+          <button class="event-card" type="button" data-event="queue-admitted" aria-pressed="false"><span class="event-seq">02</span><span class="event-type">queue.admitted</span><strong>入场队列已放行</strong><small>同一轮次拿到入场票据，重试沿用命令键。</small></button>
+          <button class="event-card" type="button" data-event="prediction-sent" aria-pressed="false"><span class="event-seq">03</span><span class="event-type">client.predicted</span><strong>预演操作已送出</strong><small>本地先绘制一步，等待权威事件。</small></button>
+          <button class="event-card is-warning" type="button" data-event="stream-gap" aria-pressed="false"><span class="event-seq">04</span><span class="event-type">stream.gap</span><strong>事件流出现缺口</strong><small>收到第 05 条，仍在等待第 04 条补发。</small></button>
+          <button class="event-card" type="button" data-event="quest-opened" aria-pressed="false"><span class="event-seq">05</span><span class="event-type">quest.accepted</span><strong>委托前置已满足</strong><small>事件链恢复连续后，第一项任务开放验收。</small></button>
+          <button class="event-card" type="button" data-event="window-aligned" aria-pressed="false"><span class="event-seq">06</span><span class="event-type">window.aligned</span><strong>节拍窗口已对齐</strong><small>服务端时钟校正完成，当前窗口允许继续推进。</small></button>
+        </div>
+        <aside id="impactPanel" class="impact-panel" aria-labelledby="impact-title">
+          <div class="impact-kicker"><span class="impact-dot" aria-hidden="true"></span><span id="impactType">round.created</span></div>
+          <h3 id="impact-title">轮次清单已生成</h3>
+          <p id="impactDetail">六作清单带着版本指纹进入校验。</p>
+          <ol id="impactChain" class="impact-chain"><li>策划发布 V0.42 清单</li><li>服务端生成轮次快照</li><li>客户端等待入场确认</li></ol>
+          <div class="impact-footer"><span>恢复提示</span><strong id="impactRecovery">若清单字段缺失，停在校验门前并指出具体字段。</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="recovery panel" aria-labelledby="recovery-title">
+      <div class="panel-head compact">
+        <div>
+          <p class="kicker">04 · 恢复摘要</p>
+          <h2 id="recovery-title">从检查点继续，而不是猜测现状</h2>
+        </div>
+        <div class="recovery-actions">
+          <button type="button" id="recover" class="primary">执行恢复演练</button>
+          <button type="button" id="reset" class="quiet">重置</button>
+        </div>
+      </div>
+      <div class="recovery-grid" id="recoveryGrid">
+        <div class="recovery-card"><span>状态</span><strong id="recoveryLabel">等待一次恢复演练</strong></div>
+        <div class="recovery-card"><span>检查点</span><strong id="recoveryCheckpoint">event_seq 00</strong></div>
+        <div class="recovery-card wide"><span>发生什么</span><strong id="recoveryDetail">触发演练后，会回到最近确认序号并保留影响链。</strong></div>
+        <div class="recovery-card wide"><span>下一步</span><strong id="recoveryNext">可先选「事件流出现缺口」查看恢复理由。</strong></div>
+      </div>
+      <p class="dispatch-note" id="dispatchNote" role="status" aria-live="polite">原型只在当前页面内演示状态转换，不写入游戏存档。</p>
+    </section>
+  </main>
+
+  <footer class="dispatch-footer"><span>小镇调度台 · 本地原型</span><span>六个 V0.42 候选作品 · 事件总线草图</span></footer>
+  <noscript><p class="no-script">需要启用 JavaScript 才能查看事件卡片和恢复演练。页面不连接远端服务。</p></noscript>
+</body>
+</html>

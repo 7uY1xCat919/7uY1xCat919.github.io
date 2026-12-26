@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171522">
+  <meta name="description" content="跨系统发布编排。把服务端事件、客户端状态和策划预算翻译成一条可复核的发布路径。">
+  <title>跨系统发布编排 · 阿猫的工程作品</title>
+  <link rel="stylesheet" href="release.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <a class="back-link" id="home" href="./index.html#v-hero" aria-label="返回游戏大厅">回大厅</a>
+        <p class="eyebrow">SYSTEMS / RELEASE ORCHESTRATION</p>
+        <h1>跨系统发布编排</h1>
+        <p class="lede">把服务端事件、客户端状态和策划预算翻译成一条能停、能退、可复核的发布路径。</p>
+      </div>
+      <div class="masthead-meta" aria-label="页面信息">
+        <span class="local-chip"><i aria-hidden="true"></i>本地模拟</span>
+        <span class="version">引擎 v0.1</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-band" aria-labelledby="intro-title">
+        <div>
+          <p class="section-kicker">01 / 输入条件</p>
+          <h2 id="intro-title">先对齐三个世界，再决定放大多少</h2>
+        </div>
+        <p class="intro-note">所有读数只在当前浏览器内计算。改动条件后，门槛、风险与路径会一起重算。</p>
+      </section>
+
+      <div class="workspace">
+        <section class="controls" aria-label="发布输入和编排策略">
+          <article class="input-card server-card">
+            <div class="card-heading">
+              <span class="card-index">A</span>
+              <div>
+                <p class="card-kicker">EVENT STREAM</p>
+                <h2>服务端事件</h2>
+              </div>
+              <span class="card-state" id="server-state">计算中</span>
+            </div>
+            <p class="card-description">看事件是否在可控范围内流动，迁移是否留下回退余地。</p>
+            <div class="field-list">
+              <label class="range-field" for="server-health">
+                <span><b>健康度</b><output id="server-health-output">96%</output></span>
+                <input id="server-health" data-path="server.health" type="range" min="70" max="100" step="1" value="96">
+                <small>服务探针和关键依赖的综合通过率</small>
+              </label>
+              <label class="range-field" for="server-error">
+                <span><b>错误率</b><output id="server-error-output">0.6%</output></span>
+                <input id="server-error" data-path="server.errorRate" type="range" min="0" max="5" step="0.1" value="0.6">
+                <small>最近观测窗口的请求错误率</small>
+              </label>
+              <label class="range-field" for="server-latency">
+                <span><b>p95 延迟</b><output id="server-latency-output">280ms</output></span>
+                <input id="server-latency" data-path="server.latency" type="range" min="100" max="1200" step="10" value="280">
+                <small>长尾延迟决定灰度时要留多少余量</small>
+              </label>
+              <label class="range-field" for="server-backlog">
+                <span><b>事件积压</b><output id="server-backlog-output">18%</output></span>
+                <input id="server-backlog" data-path="server.backlog" type="range" min="0" max="100" step="1" value="18">
+                <small>队列水位超过 35% 时暂停放大</small>
+              </label>
+              <label class="check-field" for="migration-ready">
+                <input id="migration-ready" data-path="server.migrationReady" type="checkbox" checked>
+                <span><b>迁移可回退</b><small>回退脚本已演练并能定位最后稳定版本</small></span>
+              </label>
+            </div>
+          </article>
+
+          <article class="input-card client-card">
+            <div class="card-heading">
+              <span class="card-index">B</span>
+              <div>
+                <p class="card-kicker">CLIENT STATE</p>
+                <h2>客户端状态</h2>
+              </div>
+              <span class="card-state" id="client-state">计算中</span>
+            </div>
+            <p class="card-description">看版本进入真实设备后，用户的状态能否续上，能否安全回到旧版本。</p>
+            <div class="field-list">
+              <label class="range-field" for="client-crash">
+                <span><b>无崩溃率</b><output id="client-crash-output">99.4%</output></span>
+                <input id="client-crash" data-path="client.crashFree" type="range" min="95" max="100" step="0.1" value="99.4">
+                <small>安装后仍可正常使用的会话占比</small>
+              </label>
+              <label class="range-field" for="client-sync">
+                <span><b>状态同步</b><output id="client-sync-output">98.2%</output></span>
+                <input id="client-sync" data-path="client.stateSync" type="range" min="85" max="100" step="0.1" value="98.2">
+                <small>本地状态和服务端状态完成对齐的占比</small>
+              </label>
+              <label class="range-field" for="client-sessions">
+                <span><b>活跃会话</b><output id="client-sessions-output">1,800</output></span>
+                <input id="client-sessions" data-path="client.activeSessions" type="range" min="0" max="10000" step="100" value="1800">
+                <small>正在使用旧版本或新版本的会话量</small>
+              </label>
+              <label class="check-field" for="offline-recovery">
+                <input id="offline-recovery" data-path="client.offlineRecovery" type="checkbox" checked>
+                <span><b>离线续接</b><small>断网后重连可以恢复到最近一次有效状态</small></span>
+              </label>
+            </div>
+          </article>
+
+          <article class="input-card budget-card">
+            <div class="card-heading">
+              <span class="card-index">C</span>
+              <div>
+                <p class="card-kicker">DESIGN BUDGET</p>
+                <h2>策划预算</h2>
+              </div>
+              <span class="card-state" id="budget-state">计算中</span>
+            </div>
+            <p class="card-description">把可承受的风险、观测时间和回退余量变成可执行的节奏。</p>
+            <div class="field-list">
+              <label class="range-field" for="risk-tolerance">
+                <span><b>风险预算</b><output id="risk-tolerance-output">4.5 分</output></span>
+                <input id="risk-tolerance" data-path="budget.riskTolerance" type="range" min="0.5" max="10" step="0.5" value="4.5">
+                <small>允许的综合风险上限，越低越谨慎</small>
+              </label>
+              <label class="range-field" for="observation">
+                <span><b>观测时长</b><output id="observation-output">20 分钟</output></span>
+                <input id="observation" data-path="budget.observation" type="range" min="5" max="60" step="5" value="20">
+                <small>每一段灰度完成后留出的观察时间</small>
+              </label>
+              <label class="range-field" for="rollback-window">
+                <span><b>回滚窗口</b><output id="rollback-window-output">8 分钟</output></span>
+                <input id="rollback-window" data-path="budget.rollbackWindow" type="range" min="1" max="30" step="1" value="8">
+                <small>发现异常后还能安全回退的时间</small>
+              </label>
+              <label class="range-field" for="max-gray">
+                <span><b>最大灰度</b><output id="max-gray-output">25%</output></span>
+                <input id="max-gray" data-path="budget.maxGray" type="range" min="5" max="75" step="5" value="25">
+                <small>全量前最多让多少用户进入新版本</small>
+              </label>
+            </div>
+          </article>
+
+          <article class="policy-card">
+            <div class="card-heading">
+              <span class="card-index">D</span>
+              <div>
+                <p class="card-kicker">ORCHESTRATOR</p>
+                <h2>编排策略</h2>
+              </div>
+            </div>
+            <p class="card-description">门槛决定能不能继续，灰度比例决定走多快，回滚方案决定如何止损。</p>
+            <div class="policy-grid">
+              <label class="range-field" for="health-floor"><span><b>健康度门槛</b><output id="health-floor-output">90%</output></span><input id="health-floor" data-path="policy.healthFloor" type="range" min="80" max="99" step="1" value="90"></label>
+              <label class="range-field" for="error-ceiling"><span><b>错误率上限</b><output id="error-ceiling-output">1.5%</output></span><input id="error-ceiling" data-path="policy.errorCeiling" type="range" min="0.5" max="4" step="0.1" value="1.5"></label>
+              <label class="range-field" for="latency-ceiling"><span><b>延迟上限</b><output id="latency-ceiling-output">500ms</output></span><input id="latency-ceiling" data-path="policy.latencyCeiling" type="range" min="200" max="1200" step="50" value="500"></label>
+              <label class="range-field" for="sync-floor"><span><b>同步门槛</b><output id="sync-floor-output">96%</output></span><input id="sync-floor" data-path="policy.syncFloor" type="range" min="90" max="100" step="0.5" value="96"></label>
+              <label class="range-field" for="crash-floor"><span><b>无崩溃门槛</b><output id="crash-floor-output">98.5%</output></span><input id="crash-floor" data-path="policy.crashFloor" type="range" min="95" max="100" step="0.1" value="98.5"></label>
+              <label class="range-field" for="gray-step"><span><b>灰度步长</b><output id="gray-step-output">10%</output></span><input id="gray-step" data-path="policy.grayStep" type="range" min="5" max="50" step="5" value="10"></label>
+            </div>
+            <div class="select-grid">
+              <label for="rollback-trigger"><span>触发条件</span><select id="rollback-trigger" data-path="policy.rollbackTrigger"><option value="combined">错误率或同步任一越线</option><option value="error-rate">错误率连续越线</option><option value="client-sync">状态同步跌破门槛</option></select></label>
+              <label for="rollback-mode"><span>执行方式</span><select id="rollback-mode" data-path="policy.rollbackMode"><option value="automatic">自动回退</option><option value="assisted">值班人确认后回退</option><option value="manual">人工执行回退脚本</option></select></label>
+            </div>
+          </article>
+
+          <div class="control-actions">
+            <button class="button ghost" id="reset-plan" type="button">恢复默认条件</button>
+            <button class="button primary" id="copy-summary" type="button">复制复核摘要</button>
+          </div>
+        </section>
+
+        <section class="path-panel" aria-labelledby="path-title">
+          <div class="path-heading">
+            <div>
+              <p class="section-kicker">02 / 输出路径</p>
+              <h2 id="path-title">发布路径</h2>
+            </div>
+            <div class="path-id"><span>路径指纹</span><b id="fingerprint">RP-————————</b></div>
+          </div>
+          <div class="decision" id="decision" role="status" aria-live="polite">
+            <span class="decision-dot" aria-hidden="true"></span>
+            <div><strong id="decision-title">正在计算</strong><p id="decision-copy">根据三类输入生成门槛结果。</p></div>
+          </div>
+          <div class="metric-strip" aria-label="发布读数">
+            <div><span>综合风险</span><strong id="risk-score">—</strong><small id="risk-band">—</small></div>
+            <div><span>风险余量</span><strong id="risk-margin">—</strong><small>预算减去当前风险</small></div>
+            <div><span>灰度上限</span><strong id="gray-cap">—</strong><small>全量前的最大比例</small></div>
+            <div><span>观察窗口</span><strong id="observe-window">—</strong><small>每段灰度持续时间</small></div>
+          </div>
+          <div class="path-scroll">
+            <ol class="path-list" id="path-list" aria-label="发布步骤"></ol>
+          </div>
+          <div class="review-grid">
+            <article class="review-card">
+              <div class="review-heading"><h3>门槛复核</h3><span id="gate-count">—</span></div>
+              <ul class="gate-list" id="gate-list"></ul>
+            </article>
+            <article class="review-card rollback-card">
+              <div class="review-heading"><h3>回滚手册</h3><span id="rollback-window-readout">—</span></div>
+              <p class="rollback-trigger" id="rollback-trigger-readout">—</p>
+              <ol class="rollback-list" id="rollback-list"></ol>
+            </article>
+          </div>
+          <div class="path-footer">
+            <p><span class="footer-mark">↳</span><span id="summary">路径会随输入变化。</span></p>
+            <button class="button outline" id="download-json" type="button">导出路径 JSON</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span>跨系统发布编排</span>
+      <span>输入 → 门槛 → 灰度 → 回滚</span>
+      <span>离线可用，不连接生产系统</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script>
+  <script src="release.js"></script>
+  <script defer src="./saves.js"></script>
+  <script defer src="./return-path.js"></script>
+</body>
+</html>

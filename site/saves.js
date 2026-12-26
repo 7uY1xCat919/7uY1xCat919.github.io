@@ -41,7 +41,11 @@
     ['predict', '输入预测工坊', '进阶', 4],
     ['stream', '场景流式加载站', '进阶', 4],
     ['quest', '任务链编排局', '进阶', 5],
-    ['pacing', '节奏预算工坊', '进阶', 4]
+    ['pacing', '节奏预算工坊', '进阶', 4],
+    ['bus', '跨系统事件总线', '挑战', 5],
+    ['bridge', '同步回放桥', '进阶', 4],
+    ['release', '跨系统发布编排', '挑战', 6],
+    ['dispatch', '小镇调度台', '进阶', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
