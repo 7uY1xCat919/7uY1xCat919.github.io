@@ -86,6 +86,9 @@
     ,['eventreconcile', '事件冲突仲裁台', '挑战', 6]
     ,['inputtimeline', '输入时间轴实验台', '挑战', 6]
     ,['nextrelease', '下一版本演练台', '进阶', 5]
+    ,['migrationdrill', '跨服迁移恢复台', '挑战', 6]
+    ,['predictionlab', '预测回滚实验台', '挑战', 6]
+    ,['releasematrix', '多版本发布矩阵台', '进阶', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));

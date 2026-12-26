@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16162b">
+  <title>预测回滚实验台 · 阿猫的工程作品</title>
+  <meta name="description" content="用合成操作样本观察客户端预测、服务器权威和回滚校正如何重新收敛。">
+  <link rel="stylesheet" href="../hero/tokens.css">
+  <link rel="stylesheet" href="./prediction-lab.css">
+  <script defer src="./prediction-lab-engine.js"></script>
+  <script defer src="./prediction-lab.js"></script>
+</head>
+<body>
+  <div class="pl-shell">
+    <header class="pl-head">
+      <div><p class="pl-kicker">CLIENT / PREDICTION ROLLBACK</p><h1>预测回滚实验台</h1><p class="pl-lede">把一次操作拆成输入、预测、权威和渲染四轨。注入丢包与晚到帧，选择校正方式，再观察动作怎样回到同一条路线上。</p></div>
+      <div class="pl-head-card"><b>四轨观察</b><small>本地合成数据 · 无生产连接</small><a id="home" href="./index.html#v-hero">回大厅</a></div>
+    </header>
+    <div id="loading" class="pl-loading">正在打开预测回滚实验台…</div>
+    <main id="app" hidden>
+      <section class="pl-summary"><div><span>PHASE</span><strong id="phase">观察中</strong></div><div><span>PREDICTION</span><strong id="prediction">开启</strong></div><div><span>FRAME</span><strong id="cursor">—</strong></div><div><span>DIFF</span><strong id="diff-count">—</strong></div><div><span>CHECKPOINT</span><strong id="checkpoint">—</strong></div></section>
+      <section class="pl-panel pl-hero"><div><p class="pl-kicker">01 / OPERATION SAMPLE</p><h2 id="sample-name">追击</h2><p id="sample-copy">—</p></div><div class="pl-proof"><span>当前校正</span><b id="strategy-name">重放输入</b><small id="buffer-name">输入缓冲 2 帧</small></div></section>
+      <section class="pl-panel"><div class="pl-panel-head"><div><p class="pl-kicker">02 / PREDICTION CONTROL</p><h2>选择操作样本与修正方式</h2></div><span>三条确定性路径</span></div><div class="pl-buttons" id="sample-list"></div><div class="pl-toolbar"><div><small>预测</small><button id="prediction-toggle" type="button">预测开启</button></div><div><small>输入缓冲</small><button data-buffer="0" type="button">0</button><button data-buffer="2" type="button" class="is-selected">2</button><button data-buffer="4" type="button">4</button></div><div><small>校正</small><button data-strategy="snap" type="button">立即贴合</button><button data-strategy="blend" type="button">平滑过渡</button><button data-strategy="replay" type="button" class="is-selected">重放输入</button></div></div></section>
+      <section class="pl-panel pl-actions"><div class="pl-panel-head"><div><p class="pl-kicker">03 / REPLAY CONTROL</p><h2>把异常走完，再证明收敛</h2></div><span>可暂停逐帧查看</span></div><div class="pl-action-buttons"><button id="inject" type="button" class="pl-alert">注入丢包与晚到</button><button id="play" type="button" class="pl-primary">自动回放</button><button id="step" type="button">单步推进</button><button id="restore" type="button">恢复检查点</button><button id="prove" type="button">生成收敛证明</button><button id="reset" type="button" class="pl-quiet">重置</button></div><p id="notice" class="pl-notice" role="status" aria-live="polite">先选择样本，观察四条轨道的差异。</p></section>
+      <section class="pl-grid"><section class="pl-panel"><div class="pl-panel-head"><div><p class="pl-kicker">04 / FOUR TRACKS</p><h2>逐帧差异</h2></div><div class="pl-filters"><button data-filter="all" type="button" class="is-selected">全部帧</button><button data-filter="diff" type="button">只看差异</button><button data-filter="stable" type="button">只看稳定</button></div></div><div class="pl-table-wrap"><table><thead><tr><th>帧</th><th>输入</th><th>接收</th><th>预测</th><th>权威</th><th>渲染</th><th>状态</th></tr></thead><tbody id="timeline"></tbody></table></div></section><aside class="pl-side"><section class="pl-panel"><div class="pl-panel-head"><div><p class="pl-kicker">05 / FRAME DETAIL</p><h2>当前帧</h2></div><span id="proof-badge" class="pl-badge">待验证</span></div><div id="frame-detail" class="pl-detail"><b>等待输入</b><p>推进后会显示四轨的数值变化。</p></div><div class="pl-track-cards"><div><span>接收</span><b id="track-received">—</b></div><div><span>预测</span><b id="track-predicted">—</b></div><div><span>权威</span><b id="track-authority">—</b></div><div><span>渲染</span><b id="track-render">—</b></div></div></section><section class="pl-panel"><div class="pl-panel-head"><div><p class="pl-kicker">06 / ROLLBACK LOG</p><h2>操作日志</h2></div><span>最新在前</span></div><ol id="log" class="pl-log"><li>选择样本后，操作记录会出现在这里。</li></ol></section></aside></section>
+      <section class="pl-panel"><div class="pl-panel-head"><div><p class="pl-kicker">07 / CONVERGENCE PROOF</p><h2>最终收敛证明</h2></div><span>恢复检查点后最完整</span></div><ul id="proof-list" class="pl-proof-list"><li><span>预测 → 权威</span><b>等待</b></li><li><span>权威 → 渲染</span><b>等待</b></li><li><span>检查点 → 末帧</span><b>等待</b></li><li><span>公开边界</span><b>等待</b></li></ul></section>
+    </main>
+    <footer>离线确定性演示 · 不连接生产服务或真实存档 · 不读取私人内容</footer>
+  </div>
+</body>
+</html>
