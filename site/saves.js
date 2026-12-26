@@ -89,6 +89,9 @@
     ,['migrationdrill', '跨服迁移恢复台', '挑战', 6]
     ,['predictionlab', '预测回滚实验台', '挑战', 6]
     ,['releasematrix', '多版本发布矩阵台', '进阶', 6]
+    ,['releasecockpit', '发布驾驶舱', '挑战', 6]
+    ,['renderaudit', '渲染一致性审计台', '挑战', 6]
+    ,['checkpointlineage', '检查点谱系追踪台', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
