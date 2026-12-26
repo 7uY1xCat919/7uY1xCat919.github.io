@@ -77,6 +77,9 @@
     ,['releasequality', '发布质量台', '进阶', 5]
     ,['replayconsole', '回放观察台', '进阶', 5]
     ,['statecontract', '共享状态契约台', '挑战', 6]
+    ,['releasebrief', '版本路线评审台', '进阶', 5]
+    ,['authoritycompare', '权威对照台', '进阶', 5]
+    ,['sessionlink', '跨作品会话联动台', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
