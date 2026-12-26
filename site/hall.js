@@ -88,7 +88,9 @@
       inputheat:'./pixels/cover-inputheat.png',
       gesturereplay:'./pixels/cover-gesturereplay.png'
     };
-    return unique[id]||'';
+    // Bump the asset URL when a cover is regenerated so deployed browsers do
+    // not keep an older, stretched PNG from their cache.
+    return unique[id]?unique[id]+'?v=ratio-2':'';
   };
   const titles={recommended:'初玩精选',special:'联动挑战',recent:'最近玩过',favorites:'我的收藏'};
   const picks=['gate','combo','economy','arena','growth','shift'];
