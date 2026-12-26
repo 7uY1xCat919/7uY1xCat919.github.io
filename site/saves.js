@@ -36,70 +36,70 @@
     ['season', '赛季结榜夜', '挑战', 6],
     ['market', '双人交易所', '进阶', 4],
     ['shift', '阿猫值班室', '入门', 3],
-    ['circuit', '熔断值班台', '挑战', 5],
+    ['circuit', '熔断值班', '挑战', 5],
     ['queue', '消息队列守夜', '进阶', 4],
-    ['predict', '输入预测工坊', '进阶', 4],
+    ['predict', '输入预测沙盘', '进阶', 4],
     ['stream', '场景流式加载站', '进阶', 4],
     ['quest', '任务链编排局', '进阶', 5],
     ['pacing', '节奏预算工坊', '进阶', 4],
     ['bus', '跨系统事件总线', '挑战', 5],
     ['bridge', '同步回放桥', '进阶', 4],
     ['release', '跨系统发布编排', '挑战', 6],
-    ['dispatch', '小镇调度台', '进阶', 5],
-    ['handoff', '跨服交接台', '挑战', 6],
+    ['dispatch', '小镇调度图', '进阶', 5],
+    ['handoff', '跨服交接簿', '挑战', 6],
     ['snapshot', '状态快照实验室', '进阶', 5],
-    ['ruleset', '规则集发布台', '进阶', 5],
+    ['ruleset', '规则熔炉', '进阶', 5],
     ['checkpoint', '轮次检查点', '挑战', 5],
-    ['incident', '事故回放台', '挑战', 5],
-    ['interpolation', '插值观测台', '进阶', 4],
-    ['metrics', '实验指标台', '进阶', 4],
-    ['statebridge', '状态桥接台', '挑战', 5],
-    ['contract', '事件契约台', '进阶', 4],
-    ['longmetrics', '长期指标台', '进阶', 5],
-    ['devicereplay', '跨设备回放台', '进阶', 4],
-    ['crossincident', '跨关事故复盘台', '挑战', 6],
-    ['migration', '进度迁移台', '挑战', 5],
-    ['opsplanner', '夜航长期运营策划台', '进阶', 5],
-    ['inputdiagnostics', '输入诊断台', '进阶', 4],
-    ['eventmigration', '跨版本事件迁移台', '挑战', 5],
+    ['incident', '事故回放本', '挑战', 5],
+    ['interpolation', '延迟画面观测', '进阶', 4],
+    ['metrics', '成果仪表', '进阶', 4],
+    ['statebridge', '状态桥接', '挑战', 5],
+    ['contract', '事件契约清单', '进阶', 4],
+    ['longmetrics', '六夜航海日志', '进阶', 5],
+    ['devicereplay', '跨设备同帧', '进阶', 4],
+    ['crossincident', '跨关事故链', '挑战', 6],
+    ['migration', '进度搬迁车', '挑战', 5],
+    ['opsplanner', '夜航排班簿', '进阶', 5],
+    ['inputdiagnostics', '输入寻迹', '进阶', 4],
+    ['eventmigration', '事件升版检验', '挑战', 5],
     ['servertimeline', '跨关事件时间轴', '挑战', 6],
     ['nightfinale', '夜航终局结算', '挑战', 6]
-    ,['planreview', '夜航方案评审台', '进阶', 5]
-    ,['versionedreplay', '跨版本输入回放台', '进阶', 5]
-    ,['faultarchive', '多轮故障归档台', '挑战', 6]
+    ,['planreview', '三案评审桌', '进阶', 5]
+    ,['versionedreplay', '旧帧兼容试验', '进阶', 5]
+    ,['faultarchive', '多轮故障卷宗', '挑战', 6]
     ,['compatmatrix', '事件流兼容性矩阵', '挑战', 5]
-    ,['budgetaudit', '长期运营预算审计台', '进阶', 5]
-    ,['rollbackrehearsal', '回滚重演诊断台', '挑战', 5]
-    ,['releasefreeze', '发布冻结演练台', '挑战', 6]
-    ,['capacityforecast', '容量规划台', '进阶', 5]
+    ,['budgetaudit', '运营预算体检', '进阶', 5]
+    ,['rollbackrehearsal', '回滚排练', '挑战', 5]
+    ,['releasefreeze', '冻结窗口排演', '挑战', 6]
+    ,['capacityforecast', '容量压力图', '进阶', 5]
     ,['frameobserver', '帧观测器', '进阶', 4]
-    ,['maintenancewindow', '维护窗口演练台', '挑战', 6]
-    ,['releasequality', '发布质量台', '进阶', 5]
-    ,['replayconsole', '回放观察台', '进阶', 5]
-    ,['statecontract', '共享状态契约台', '挑战', 6]
-    ,['releasebrief', '版本路线评审台', '进阶', 5]
-    ,['authoritycompare', '权威对照台', '进阶', 5]
-    ,['sessionlink', '跨作品会话联动台', '挑战', 6]
-    ,['sessionrecovery', '公开会话恢复台', '挑战', 5]
-    ,['dualtrackreplay', '双轨回放台', '挑战', 6]
-    ,['demoacceptance', '公开演示验收台', '进阶', 5]
-    ,['eventreconcile', '事件冲突仲裁台', '挑战', 6]
-    ,['inputtimeline', '输入时间轴实验台', '挑战', 6]
-    ,['nextrelease', '下一版本演练台', '进阶', 5]
-    ,['migrationdrill', '跨服迁移恢复台', '挑战', 6]
-    ,['predictionlab', '预测回滚实验台', '挑战', 6]
-    ,['releasematrix', '多版本发布矩阵台', '进阶', 6]
+    ,['maintenancewindow', '维护窗口换班', '挑战', 6]
+    ,['releasequality', '发布验收门', '进阶', 5]
+    ,['replayconsole', '回放放映室', '进阶', 5]
+    ,['statecontract', '状态契约清单', '挑战', 6]
+    ,['releasebrief', '版本路线图', '进阶', 5]
+    ,['authoritycompare', '权威双屏', '进阶', 5]
+    ,['sessionlink', '四桌联动会', '挑战', 6]
+    ,['sessionrecovery', '公开会话救援', '挑战', 5]
+    ,['dualtrackreplay', '三轨回放', '挑战', 6]
+    ,['demoacceptance', '试玩验收门', '进阶', 5]
+    ,['eventreconcile', '事件仲裁桌', '挑战', 6]
+    ,['inputtimeline', '输入四轨时间轴', '挑战', 6]
+    ,['nextrelease', '下一版放行闸', '进阶', 5]
+    ,['migrationdrill', '跨服迁移救援', '挑战', 6]
+    ,['predictionlab', '预测回滚沙盘', '挑战', 6]
+    ,['releasematrix', '多版本交叉盘', '进阶', 6]
     ,['releasecockpit', '发布驾驶舱', '挑战', 6]
-    ,['renderaudit', '渲染一致性审计台', '挑战', 6]
-    ,['checkpointlineage', '检查点谱系追踪台', '挑战', 6]
-    ,['incidentchain', '事故链复盘台', '挑战', 6]
-    ,['framebudget', '帧预算诊断台', '挑战', 6]
+    ,['renderaudit', '画面一致性检视', '挑战', 6]
+    ,['checkpointlineage', '检查点家谱', '挑战', 6]
+    ,['incidentchain', '事故因果链', '挑战', 6]
+    ,['framebudget', '帧预算体检', '挑战', 6]
     ,['releasewarroom', '发布战情室', '挑战', 6]
-    ,['recoverywindow', '恢复窗口压测台', '挑战', 6]
-    ,['inputheat', '输入热力回放台', '挑战', 6]
-    ,['changecommand', '变更指挥台', '进阶', 5]
-    ,['faultinjection', '故障注入演练台', '挑战', 6]
-    ,['gesturereplay', '触控手势回放台', '进阶', 5]
+    ,['recoverywindow', '恢复窗口压测', '挑战', 6]
+    ,['inputheat', '输入热力图', '挑战', 6]
+    ,['changecommand', '变更决策室', '进阶', 5]
+    ,['faultinjection', '故障注入排演', '挑战', 6]
+    ,['gesturereplay', '触控寻迹', '进阶', 5]
     ,['releasedecisiontree', '发布决策树', '挑战', 6]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')

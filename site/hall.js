@@ -6,14 +6,23 @@
     recommended:'推荐', server:'服务端', client:'客户端', design:'策划',
     special:'特别玩法', all:'全部', recent:'最近', favorites:'收藏'
   };
+  const familyLabels={
+    design:'策划现场', client:'客户端手感', data:'跨服数据', ops:'运维调度',
+    party:'组队对战', archive:'资产存档', special:'合服首战', server:'服务端现场'
+  };
+  const familyMap={
+    '策划工坊':'design','客户端':'client','跨服与数据':'data','运维调度':'ops',
+    '组队对战':'party','资产存档':'archive','合服首战':'special'
+  };
   const titles={recommended:'初玩精选',special:'联动挑战',recent:'最近玩过',favorites:'我的收藏'};
   const picks=['gate','combo','economy','arena','growth','shift'];
   const entries=new Map();
   for(const [group,items] of shelves){
     const tab=group==='策划工坊'?'design':group==='客户端'?'client':group==='合服首战'?'special':'server';
+    const family=familyMap[group]||'server';
     const genre={server:'服务端 后端',client:'客户端',design:'策划 策划手册',special:'特别玩法 联动挑战'}[tab];
     for(const item of items){
-      entries.set(item[0],{item,tab,tags:[genre,group,...item.slice(0,3)].join(' ').toLowerCase()});
+      entries.set(item[0],{item,tab,family,group,familyLabel:familyLabels[family]||'服务端现场',tags:[genre,group,...item.slice(0,3)].join(' ').toLowerCase()});
     }
   }
   const extras=[...activities.querySelectorAll('a')].map(link=>{
@@ -44,6 +53,9 @@
   function card(entry){
     const [id,title]=entry.item;
     const node=create('div','','cartridge');
+    node.dataset.family=entry.family;
+    node.dataset.familyLabel=entry.familyLabel;
+    node.dataset.group=entry.group;
     const link=gameCard(entry.item);
     link.dataset.game=id;
     link.querySelector('em')?.remove();

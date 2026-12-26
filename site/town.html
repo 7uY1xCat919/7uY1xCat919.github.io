@@ -53,31 +53,51 @@
     <div class="message" role="status"><strong id="title"></strong><span id="desc"></span></div>
     <button class="sunny" id="action"></button>
   </div>
-  <div class="town-tools" aria-label="小镇状态工具">
-    <span>轮次工具</span>
-    <a class="button" href="./town-board.html">轮次公告板</a>
-    <a class="button" href="./town-state.html">小镇轮次状态</a>
-    <a class="button" href="./town-command.html">小镇指挥台</a>
-    <a class="button" href="./town-route.html">小镇线路图</a>
-    <a class="button" href="./starlight.html">星灯夜航</a>
-    <a class="button" href="./night-log.html">夜航日志亭</a>
-    <a class="button" href="./night-route-bridge.html">夜航路线桥</a>
-    <a class="button" href="./town-night-ops.html">夜航值班台</a>
-    <a class="button" href="./town-route-editor.html">路线编辑器</a>
-    <a class="button" href="./town-night-archive.html">夜航长期日志馆</a>
-    <a class="button" href="./town-context.html">小镇路线上下文台</a>
-    <a class="button" href="./night-gallery.html">夜航终局展厅</a>
-    <a class="button" href="./town-handoff.html">值班交接广场</a>
-    <a class="button" href="./town-control-room.html">小镇控制室</a>
-    <a class="button" href="./town-data-bridge.html">小镇数据桥</a>
-    <a class="button" href="./town-route-archive.html">小镇路线归档馆</a>
-    <a class="button" href="./town-route-loop.html">小镇路线闭环台</a>
-    <a class="button" href="./town-observatory.html">小镇路线观测台</a>
-    <a class="button" href="./town-season-report.html">小镇班次季报台</a>
-    <a class="button" href="./town-route-planner.html">小镇路线策划台</a>
-    <a class="button" href="./town-incident-desk.html">小镇事故值班台</a>
-    <a class="button" href="./town-recovery-dispatch.html">小镇恢复调度台</a>
-    <a class="button" href="./town-resident-report.html">小镇居民恢复报告台</a>
+  <div class="town-tools" aria-label="小镇工作台">
+    <div class="town-tools__head">
+      <div><span class="town-tools__eyebrow">小镇工作台</span><strong>主线、值班与夜航</strong></div>
+      <span class="town-tools__count">12 个核心入口</span>
+    </div>
+    <div class="town-tools__grid">
+      <section class="town-tools__group" aria-labelledby="town-main-tools">
+        <h3 id="town-main-tools">主线 · 值班</h3>
+        <div class="town-tools__links">
+          <a class="button town-tools__link" data-mark="板" href="./town-board.html">轮次公告板</a>
+          <a class="button town-tools__link" data-mark="态" href="./town-state.html">小镇轮次状态</a>
+          <a class="button town-tools__link" data-mark="令" href="./town-command.html">小镇指挥室</a>
+          <a class="button town-tools__link" data-mark="图" href="./town-route.html">小镇线路图</a>
+          <a class="button town-tools__link" data-mark="交" href="./town-handoff.html">值班交接广场</a>
+          <a class="button town-tools__link" data-mark="控" href="./town-control-room.html">小镇控制室</a>
+        </div>
+      </section>
+      <section class="town-tools__group" aria-labelledby="town-night-tools">
+        <h3 id="town-night-tools">夜航 · 恢复</h3>
+        <div class="town-tools__links">
+          <a class="button town-tools__link" data-mark="灯" href="./starlight.html">星灯夜航</a>
+          <a class="button town-tools__link" data-mark="志" href="./night-log.html">夜航日志亭</a>
+          <a class="button town-tools__link" data-mark="班" href="./town-night-ops.html">夜航值班室</a>
+          <a class="button town-tools__link" data-mark="救" href="./town-recovery-dispatch.html">恢复调度室</a>
+          <a class="button town-tools__link" data-mark="人" href="./town-resident-report.html">居民恢复报告</a>
+          <a class="button town-tools__link" data-mark="终" href="./night-gallery.html">夜航终局展厅</a>
+        </div>
+      </section>
+    </div>
+    <details class="town-tools__archive">
+      <summary><span>历史轮次与归档</span><small>11 个辅助入口，按需展开</small></summary>
+      <div class="town-tools__links town-tools__links--archive">
+        <a class="button town-tools__link" data-mark="桥" href="./night-route-bridge.html">夜航路线桥</a>
+        <a class="button town-tools__link" data-mark="编" href="./town-route-editor.html">路线编辑器</a>
+        <a class="button town-tools__link" data-mark="馆" href="./town-night-archive.html">夜航长期日志馆</a>
+        <a class="button town-tools__link" data-mark="文" href="./town-context.html">小镇路线上下文</a>
+        <a class="button town-tools__link" data-mark="桥" href="./town-data-bridge.html">小镇数据桥</a>
+        <a class="button town-tools__link" data-mark="档" href="./town-route-archive.html">小镇路线归档馆</a>
+        <a class="button town-tools__link" data-mark="环" href="./town-route-loop.html">小镇路线闭环</a>
+        <a class="button town-tools__link" data-mark="观" href="./town-observatory.html">小镇路线观测</a>
+        <a class="button town-tools__link" data-mark="季" href="./town-season-report.html">小镇班次季报</a>
+        <a class="button town-tools__link" data-mark="策" href="./town-route-planner.html">小镇路线策划</a>
+        <a class="button town-tools__link" data-mark="事" href="./town-incident-desk.html">小镇事故值班</a>
+      </div>
+    </details>
   </div>
 </main>
 <section id="fallback" aria-label="游戏直达链接">

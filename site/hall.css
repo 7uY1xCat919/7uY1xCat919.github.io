@@ -189,3 +189,43 @@
   #shelf #activities a img,#shelf #activities #dispatch svg {width:20%}
   #shelf #groups [data-tab="recent"]:before, #shelf #groups [data-tab="favorites"]:before {display:none}
 }
+
+/* Every card now carries its working context so the catalogue reads as routes, not a wall of identical stations. */
+#shelf #games .cartridge[data-family]::before {
+  content:attr(data-family-label);
+  position:absolute;
+  z-index:3;
+  top:10px;
+  left:10px;
+  padding:3px 7px 4px;
+  border:2px solid #15142f;
+  color:#17142d;
+  background:#fff1bf;
+  box-shadow:0 2px #15142f;
+  font-size:.72rem;
+  line-height:1;
+  letter-spacing:.04em;
+  pointer-events:none;
+}
+#shelf #games .cartridge[data-family] .game {border-left:5px solid var(--card-accent,#70e0c5)}
+#shelf #games .cartridge[data-family] .strip {border-top-color:var(--card-accent,#70e0c5)}
+#shelf #games .cartridge[data-family="design"] {--card-accent:#ffad5b}
+#shelf #games .cartridge[data-family="client"] {--card-accent:#70d7ff}
+#shelf #games .cartridge[data-family="data"] {--card-accent:#d18bff}
+#shelf #games .cartridge[data-family="ops"] {--card-accent:#79e4bd}
+#shelf #games .cartridge[data-family="party"] {--card-accent:#ff8fba}
+#shelf #games .cartridge[data-family="archive"] {--card-accent:#b5b9ff}
+#shelf #games .cartridge[data-family="special"] {--card-accent:#ffd15f}
+#shelf #games .cartridge[data-family="server"] {--card-accent:#74e4d1}
+#shelf #games .cartridge[data-family="design"]::before {background:#ffd39a}
+#shelf #games .cartridge[data-family="client"]::before {background:#bfeeff}
+#shelf #games .cartridge[data-family="data"]::before {background:#eed2ff}
+#shelf #games .cartridge[data-family="ops"]::before {background:#c9f5df}
+#shelf #games .cartridge[data-family="party"]::before {background:#ffc5d9}
+#shelf #games .cartridge[data-family="archive"]::before {background:#d7d9ff}
+#shelf #games .cartridge[data-family="special"]::before {background:#ffe39a}
+#shelf #games .cartridge[data-family="server"]::before {background:#c2f5ea}
+@media(max-width:680px){
+  #shelf #games .cartridge[data-family]::before {top:7px;left:7px;font-size:.64rem;padding:3px 5px}
+  #shelf #games .cartridge[data-family] .game {border-left-width:4px}
+}
