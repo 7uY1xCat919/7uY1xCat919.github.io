@@ -26,7 +26,20 @@
       devicereplay:'./pixels/cover-devicereplay.png',
       inputdiagnostics:'./pixels/cover-inputdiagnostics.png',
       versionedreplay:'./pixels/cover-versionedreplay.png',
-      rollbackrehearsal:'./pixels/cover-rollbackrehearsal.png'
+      rollbackrehearsal:'./pixels/cover-rollbackrehearsal.png',
+      predict:'./pixels/cover-predict.png',
+      stream:'./pixels/cover-stream.png',
+      bridge:'./pixels/cover-bridge.png',
+      frameobserver:'./pixels/cover-frameobserver.png',
+      replayconsole:'./pixels/cover-replayconsole.png',
+      authoritycompare:'./pixels/cover-authoritycompare.png',
+      dualtrackreplay:'./pixels/cover-dualtrackreplay.png',
+      inputtimeline:'./pixels/cover-inputtimeline.png',
+      predictionlab:'./pixels/cover-predictionlab.png',
+      renderaudit:'./pixels/cover-renderaudit.png',
+      framebudget:'./pixels/cover-framebudget.png',
+      inputheat:'./pixels/cover-inputheat.png',
+      gesturereplay:'./pixels/cover-gesturereplay.png'
     };
     return unique[id]||'';
   };
