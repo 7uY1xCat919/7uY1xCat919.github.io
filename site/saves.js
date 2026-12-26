@@ -95,6 +95,9 @@
     ,['incidentchain', '事故链复盘台', '挑战', 6]
     ,['framebudget', '帧预算诊断台', '挑战', 6]
     ,['releasewarroom', '发布战情室', '挑战', 6]
+    ,['recoverywindow', '恢复窗口压测台', '挑战', 6]
+    ,['inputheat', '输入热力回放台', '挑战', 6]
+    ,['changecommand', '变更指挥台', '进阶', 5]
   ].map(([id, title, difficulty, minutes]) => [id, Object.freeze({
     title, difficulty, minutes, href: './' + id + '.html' + (id === 'replay' ? '#client' : '')
   })]));
